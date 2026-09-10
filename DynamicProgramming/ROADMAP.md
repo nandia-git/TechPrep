@@ -1,0 +1,54 @@
+# Dynamic Programming Mastery Curriculum & Progress Tracker
+
+> **Core Philosophy:** Dynamic Programming is not memorizing 200 state transitions. Mastery is recognizing the underlying subproblem DAG within 5 minutes:
+> **What is the state tuple? What are the choices from this state? What is the recurrence relation? What are the base cases? Can we optimize space by dropping dimensions?**
+
+---
+
+## The 4 Universal DP Transitions
+
+### 1. 1D Linear Recurrence (Fibonacci / Choice of Previous $k$)
+$$dp[i] = \text{combine}(dp[i - 1], dp[i - 2], \dots, dp[i - k])$$
+
+### 2. 0/1 Knapsack & Unbounded Knapsack
+$$dp[i][w] = \max(dp[i - 1][w], \text{val}[i] + dp[i - 1][w - \text{wt}[i]])$$
+
+### 3. Longest Common Subsequence / Edit Distance (2-Sequence Alignment)
+$$dp[i][j] = \begin{cases} 1 + dp[i - 1][j - 1] & \text{if } s1[i] == s2[j] \\ \max(dp[i - 1][j], dp[i][j - 1]) & \text{otherwise} \end{cases}$$
+
+### 4. Interval DP (Split Point Optimization)
+$$dp[i][j] = \min_{i \le k < j} (dp[i][k] + dp[k + 1][j] + \text{cost}(i, j, k))$$
+
+---
+
+## Curriculum & Progress Tracker
+
+### Phase 1: 1D Dynamic Programming & Linear Recurrences
+*Target: Master state transitions, memoization, tabulation, and rolling variable space optimization.*
+
+| # | LC # | Problem Name | Pattern Folder | Difficulty | Status | RDCE | Solution Link |
+|---|---|---|---|---|---|---|---|
+| 01 | 70 | Climbing Stairs | `Pattern01_1D_DP` | Easy | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem01_ClimbingStairs](file:///c:/Study/DSA/DynamicProgramming/Pattern01_1D_DP/Problem01_ClimbingStairs) |
+| 02 | — | Frog Jump (GfG / AtCoder Frog 1) | `Pattern01_1D_DP` | Easy/Med | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem02_FrogJump](file:///c:/Study/DSA/DynamicProgramming/Pattern01_1D_DP/Problem02_FrogJump) |
+| 03 | — | Frog Jump with K Jumps (GfG / AtCoder Frog 2) | `Pattern01_1D_DP` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem03_FrogJumpWithKJumps](file:///c:/Study/DSA/DynamicProgramming/Pattern01_1D_DP/Problem03_FrogJumpWithKJumps) |
+| 04 | 746 | Min Cost Climbing Stairs | `Pattern01_1D_DP` | Easy | ⬜ | `----` | |
+| 05 | 198 | House Robber | `Pattern01_1D_DP` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem05_HouseRobber](file:///c:/Study/DSA/DynamicProgramming/Pattern01_1D_DP/Problem05_HouseRobber) |
+| 06 | 213 | House Robber II (Circular) | `Pattern01_1D_DP` | Medium | ⬜ | `----` | |
+| 07 | 91 | Decode Ways | `Pattern01_1D_DP` | Medium | ⬜ | `----` | |
+| 08 | 139 | Word Break | `Pattern01_1D_DP` | Medium | ⬜ | `----` | |
+| 09 | 300 | Longest Increasing Subsequence (LIS) | `Pattern01_1D_DP` | Medium | ⬜ | `----` | |
+| 10 | 322 | Coin Change (Fewest Coins) | `Pattern01_1D_DP` | Medium | ⬜ | `----` | |
+| 11 | 518 | Coin Change II (Total Ways) | `Pattern01_1D_DP` | Medium | ⬜ | `----` | |
+| 12 | 152 | Maximum Product Subarray | `Pattern01_1D_DP` | Medium | ⬜ | `----` | |
+
+---
+
+## Pattern Mastery Checkpoints
+
+| Pattern | Phase | Mastery Condition | Verified Date |
+|---|---|---|---|
+| **1D Linear DP** | Phase 1 | Can write top-down, bottom-up, and space-optimized $O(1)$ without hesitation. | 🟡 In Progress (4/12) |
+| **2D Grid DP** | Phase 2 | Can navigate grid boundaries and space-optimize to 1 row. | ⬜ |
+| **Knapsack Variants** | Phase 3 | Identifies 0/1 vs unbounded knapsack and direction of inner loop iteration. | ⬜ |
+| **LCS & String DP** | Phase 4 | Can derive 2D table transitions and reconstruct optimal path. | ⬜ |
+| **Interval DP** | Phase 5 | Can order loops by interval length and find split point $k$. | ⬜ |

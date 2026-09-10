@@ -1,0 +1,26 @@
+# Compiled Java class files
+*.class
+
+# Build and output directories
+out/
+bin/
+target/
+build/
+
+# IntelliJ IDEA workspace & local cache
+.idea/workspace.xml
+.idea/shelf/
+.idea/tasks.xml
+.idea/usage.statistics.xml
+.idea/sonarlint/
+.idea/httpRequests/
+*.iws
+
+# Operating System files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary or scratch files
+*.log
+*.tmp

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<module type="JAVA_MODULE" version="4">
+  <component name="NewModuleRootManager" inherit-compiler-output="true">
+    <exclude-output />
+    <content url="file://$MODULE_DIR$">
+      <!-- Pattern 01: Exact Search -->
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem01_BinarySearch" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem02_SearchInsertPosition" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem03_SqrtX" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem04_ValidPerfectSquare" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem05_FindSmallestLetterGreaterThanTarget" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem06_ArrangingCoins" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem07_GuessNumberHigherOrLower" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem08_MissingNumber" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem09_IntersectionOfTwoArrays" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem10_IntersectionOfTwoArraysII" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem11_FairCandySwap" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem12_CheckIfNAndItsDoubleExist" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem13_MinimumCommonValue" isTestSource="false" />
+
+      <!-- Pattern 02: Boundary Search -->
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem01_FirstBadVersion" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem02_FindTheDistanceValueBetweenTwoArrays" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem03_KthMissingPositiveNumber" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem04_FindTargetIndicesAfterSortingArray" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem05_LongestSubsequenceWithLimitedSum" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem06_MaximumCountOfPositiveIntegerAndNegativeInteger" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem07_CountPairsWhoseSumIsLessThanTarget" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem08_FindFirstAndLastPositionOfElement" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem09_FindRightInterval" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem10_Heaters" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem11_HIndexII" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem12_FindKClosestElements" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem13_TwoSumIIInputArrayIsSorted" isTestSource="false" />
+
+      <!-- Pattern 03: Rotated Sorted Array -->
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern03_RotatedSortedArray/Problem15_SearchInRotatedSortedArray" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern03_RotatedSortedArray/Problem16_FindMinimumInRotatedSortedArray" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern03_RotatedSortedArray/Problem17_SearchInRotatedSortedArrayII" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern03_RotatedSortedArray/Problem18_FindMinimumInRotatedSortedArrayII" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern03_RotatedSortedArray/Problem19_SingleElementInASortedArray" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern03_RotatedSortedArray/Problem20_FindRotationCountInRotatedSortedArray" isTestSource="false" />
+
+      <!-- Pattern 04: Peak & Mountain -->
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern04_PeakAndMountain/Problem21_FindPeakElement" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern04_PeakAndMountain/Problem22_PeakIndexInAMountainArray" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern04_PeakAndMountain/Problem23_FindInMountainArray" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern04_PeakAndMountain/Problem24_MaximumValueAtAGivenIndexInABoundedArray" isTestSource="false" />
+
+      <!-- Pattern 05: Answer Space -->
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern05_AnswerSpace/Problem01_SpecialArrayWithXElementsGreaterThanOrEqualX" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern05_AnswerSpace/Problem25_KokoEatingBananas" isTestSource="false" />
+
+      <!-- Pattern 07: Matrix 2D -->
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern07_Matrix2D/Problem01_TheKWeakestRowsInAMatrix" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern07_Matrix2D/Problem02_CountNegativeNumbersInASortedMatrix" isTestSource="false" />
+
+      <!-- Dynamic Programming -->
+      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern01_1D_DP/Problem01_ClimbingStairs" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern01_1D_DP/Problem02_FrogJump" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern01_1D_DP/Problem03_FrogJumpWithKJumps" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern01_1D_DP/Problem05_HouseRobber" isTestSource="false" />
+    </content>
+    <orderEntry type="inheritedJdk" />
+    <orderEntry type="sourceFolder" forTests="false" />
+  </component>
+</module>
