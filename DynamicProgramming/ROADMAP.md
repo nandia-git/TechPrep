@@ -33,7 +33,7 @@ $$dp[i][j] = \min_{i \le k < j} (dp[i][k] + dp[k + 1][j] + \text{cost}(i, j, k))
 | 03 | — | Frog Jump with K Jumps (GfG / AtCoder Frog 2) | `Pattern01_1D_DP` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem03_FrogJumpWithKJumps](file:///c:/Study/DSA/DynamicProgramming/Pattern01_1D_DP/Problem03_FrogJumpWithKJumps) |
 | 04 | 746 | Min Cost Climbing Stairs | `Pattern01_1D_DP` | Easy | ⬜ | `----` | |
 | 05 | 198 | House Robber | `Pattern01_1D_DP` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem05_HouseRobber](file:///c:/Study/DSA/DynamicProgramming/Pattern01_1D_DP/Problem05_HouseRobber) |
-| 06 | 213 | House Robber II (Circular) | `Pattern01_1D_DP` | Medium | ⬜ | `----` | |
+| 06 | 213 | House Robber II (Circular) | `Pattern01_1D_DP` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem06_HouseRobberII](file:///c:/Study/DSA/DynamicProgramming/Pattern01_1D_DP/Problem06_HouseRobberII) |
 | 07 | 91 | Decode Ways | `Pattern01_1D_DP` | Medium | ⬜ | `----` | |
 | 08 | 139 | Word Break | `Pattern01_1D_DP` | Medium | ⬜ | `----` | |
 | 09 | 300 | Longest Increasing Subsequence (LIS) | `Pattern01_1D_DP` | Medium | ⬜ | `----` | |
@@ -47,7 +47,7 @@ $$dp[i][j] = \min_{i \le k < j} (dp[i][k] + dp[k + 1][j] + \text{cost}(i, j, k))
 
 | Pattern | Phase | Mastery Condition | Verified Date |
 |---|---|---|---|
-| **1D Linear DP** | Phase 1 | Can write top-down, bottom-up, and space-optimized $O(1)$ without hesitation. | 🟡 In Progress (4/12) |
+| **1D Linear DP** | Phase 1 | Can write top-down, bottom-up, and space-optimized $O(1)$ without hesitation. | 🟡 In Progress (5/12) |
 | **2D Grid DP** | Phase 2 | Can navigate grid boundaries and space-optimize to 1 row. | ⬜ |
 | **Knapsack Variants** | Phase 3 | Identifies 0/1 vs unbounded knapsack and direction of inner loop iteration. | ⬜ |
 | **LCS & String DP** | Phase 4 | Can derive 2D table transitions and reconstruct optimal path. | ⬜ |
