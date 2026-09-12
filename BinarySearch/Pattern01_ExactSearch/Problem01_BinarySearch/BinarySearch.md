@@ -29,7 +29,7 @@
 
 Given an array of integers `nums` which is sorted in ascending order, and an integer `target`, write a function to search `target` in `nums`. If `target` exists, then return its index. Otherwise, return `-1`.
 
-You must write an algorithm with **$O(\log n)$ runtime complexity**.
+You must write an algorithm with **O(log n) runtime complexity**.
 
 ### Example 1
 ```text
@@ -46,8 +46,8 @@ Explanation: 2 does not exist in nums so return -1.
 ```
 
 ### Constraints:
-* $1 \le \text{nums.length} \le 10^4$
-* $-10^4 < \text{nums}[i], \text{target} < 10^4$
+* 1 <= nums.length <= 10^4
+* -10^4 < nums[i], target < 10^4
 * All integers in `nums` are **unique**.
 * `nums` is sorted in ascending order.
 
@@ -114,9 +114,9 @@ class Solution {
    - Formula: `int mid = low + (high - low) / 2;`
    - Using `(low + high) / 2` is a famous bug first described by Joshua Bloch (author of *Effective Java*). When `low + high > 2^{31} - 1`, the addition wraps into negative numbers.
 2. **Strictly Halving the Search Space:**
-   - Each iteration cuts the remaining range by half: $n \to \frac{n}{2} \to \frac{n}{4} \dots \to 1$.
-   - Maximum iterations: $\lfloor \log_2(n) \rfloor + 1$.
-   - For $n = 10,000$, it takes at most **14 comparisons**!
+   - Each iteration cuts the remaining range by half: n -> (n) / (2) -> (n) / (4) ... -> 1.
+   - Maximum iterations: floor( log2(n) ) + 1.
+   - For n = 10,000, it takes at most **14 comparisons**!
 
 ---
 
@@ -125,8 +125,8 @@ class Solution {
 ---
 
 ### Approach 1: Classic 3-Branch Iterative (User's Solution)
-* **Time Complexity:** $O(\log n)$
-* **Space Complexity:** $O(1)$
+* **Time Complexity:** O(log n)
+* **Space Complexity:** O(1)
 * Optimal, standard, and easy to explain.
 
 ---
@@ -182,8 +182,8 @@ private int helper(int[] nums, int target, int low, int high) {
 }
 ```
 
-* **Time Complexity:** $O(\log n)$
-* **Space Complexity:** $O(\log n)$ auxiliary space due to the recursive call stack.
+* **Time Complexity:** O(log n)
+* **Space Complexity:** O(log n) auxiliary space due to the recursive call stack.
 * **Verdict:** Iterative is preferred because it avoids stack overhead.
 
 ---
@@ -197,8 +197,8 @@ public int searchLinear(int[] nums, int target) {
     return -1;
 }
 ```
-* **Time Complexity:** $O(n)$
-* **Space Complexity:** $O(1)$
+* **Time Complexity:** O(n)
+* **Space Complexity:** O(1)
 
 ---
 
@@ -206,25 +206,25 @@ public int searchLinear(int[] nums, int target) {
 
 | Approach | Time Complexity | Auxiliary Space | Comparisons / Step | Pros | Cons |
 |:---|:---|:---|:---|:---|:---|
-| **3-Branch Iterative** *(User)* | **$O(\log n)$** | **$O(1)$** | 1 to 2 | Intuitive, early exit on match | 2 checks per loop |
-| **Lower Bound (First True)** | **$O(\log n)$** | **$O(1)$** | **1** | Canonical STL pattern, handles duplicates | No early exit |
-| **Recursive** | $O(\log n)$ | $O(\log n)$ | 1 to 2 | Elegant recursive structure | Call stack overhead |
-| **Linear Scan** | $O(n)$ | $O(1)$ | 1 | Works on unsorted arrays | Fails $O(\log n)$ constraint |
+| **3-Branch Iterative** *(User)* | **O(log n)** | **O(1)** | 1 to 2 | Intuitive, early exit on match | 2 checks per loop |
+| **Lower Bound (First True)** | **O(log n)** | **O(1)** | **1** | Canonical STL pattern, handles duplicates | No early exit |
+| **Recursive** | O(log n) | O(log n) | 1 to 2 | Elegant recursive structure | Call stack overhead |
+| **Linear Scan** | O(n) | O(1) | 1 | Works on unsorted arrays | Fails O(log n) constraint |
 
 ---
 
 # 6. Subtle Pitfalls & Edge Cases
 
-1. **Single-Element Arrays ($n = 1$):**
-   - `nums = [5], target = 5`: `low = 0, high = 0`. `mid = 0`. `nums[0] == 5` $\implies$ returns `0`.
-   - `nums = [5], target = 2`: `low = 0, high = 0`. `mid = 0`. `5 > 2 \implies high = -1`. Loop ends (`low > high`) $\implies$ returns `-1`.
-2. **Two-Element Arrays ($n = 2$):**
+1. **Single-Element Arrays (n = 1):**
+   - `nums = [5], target = 5`: `low = 0, high = 0`. `mid = 0`. `nums[0] == 5` => returns `0`.
+   - `nums = [5], target = 2`: `low = 0, high = 0`. `mid = 0`. `5 > 2 \implies high = -1`. Loop ends (`low > high`) => returns `-1`.
+2. **Two-Element Arrays (n = 2):**
    - Ensure `mid` calculation doesn't cause infinite loops when `low + 1 == high`.
 3. **Target Outside Array Range:**
    - `target < nums[0]`: `high` moves left repeatedly until `high = -1`. Returns `-1`.
    - `target > nums[n - 1]`: `low` moves right repeatedly until `low = n`. Returns `-1`.
 4. **Negative Numbers:**
-   - Since $-10^4 < nums[i] < 10^4$, ensure comparison operations handle negative values properly.
+   - Since -10^4 < nums[i] < 10^4, ensure comparison operations handle negative values properly.
 
 ---
 
@@ -237,10 +237,10 @@ public int searchLinear(int[] nums, int target) {
 
 ### Follow-up 2: *"What if the array size is infinite or unknown (e.g., streaming API)?"*
 * Use **Exponential / Galloping Search**:
-  1. Start with range $[0, 1]$.
-  2. Double the index ($1, 2, 4, 8, 16, \dots$) until `reader.get(high) >= target`.
-  3. Run binary search on $[high / 2, high]$ in $O(\log \text{index})$ time!
+  1. Start with range [0, 1].
+  2. Double the index (1, 2, 4, 8, 16, ...) until `reader.get(high) >= target`.
+  3. Run binary search on [high / 2, high] in O(log index) time!
 
 ### Follow-up 3: *"What if the sorted array was rotated around an unknown pivot?"*
 * This is **LeetCode 33 (Search in Rotated Sorted Array)**:
-  - Check which half ($[low, mid]$ or $[mid, high]$) is normally sorted, then check if `target` falls within that sorted half!
+  - Check which half ([low, mid] or [mid, high]) is normally sorted, then check if `target` falls within that sorted half!

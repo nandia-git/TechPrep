@@ -11,23 +11,23 @@ Adjacent houses have security systems connected, and **it will automatically con
 Given an integer array `nums` representing the amount of money in each house, return the **maximum amount of money you can rob tonight without alerting the police**.
 
 ### Constraints
-- $1 \le \text{nums.length} \le 100$
-- $0 \le \text{nums}[i] \le 400$
+- 1 <= nums.length <= 100
+- 0 <= nums[i] <= 400
 
 ### Examples
 
 | Example | Input `nums` | Output | Optimal Robbery Plan (0-indexed) |
 |---|---|---|---|
-| **Ex 1** | `[1, 2, 3, 1]` | **`4`** | Rob house 0 ($1) and house 2 ($3) $\implies 1 + 3 = 4$. |
-| **Ex 2** | `[2, 7, 9, 3, 1]` | **`12`** | Rob house 0 ($2), house 2 ($9), and house 4 ($1) $\implies 2 + 9 + 1 = 12$. |
-| **Ex 3** | `[2, 1, 1, 2]` | **`4`** | Rob house 0 ($2) and house 3 ($2) $\implies 2 + 2 = 4$ *(Skips two adjacent houses in the middle!)* |
+| **Ex 1** | `[1, 2, 3, 1]` | **`4`** | Rob house 0 (1) and house 2 (3) => 1 + 3 = 4. |
+| **Ex 2** | `[2, 7, 9, 3, 1]` | **`12`** | Rob house 0 (2), house 2 (9), and house 4 (1)\implies 2 + 9 + 1 = 12$. |
+| **Ex 3** | `[2, 1, 1, 2]` | **`4`** | Rob house 0 (2) and house 3 (2) => 2 + 2 = 4 *(Skips two adjacent houses in the middle!)* |
 
 ---
 
 ## 2. Core Mental Model & Algorithmic Insights
 
-### 1. The "Pick vs. Not-Pick" Choice at House $i$
-At every house $i$, the robber has exactly two mutually exclusive choices:
+### 1. The "Pick vs. Not-Pick" Choice at House i
+At every house i, the robber has exactly two mutually exclusive choices:
 
 ```
                             House i (nums[i])
@@ -45,18 +45,24 @@ At every house $i$, the robber has exactly two mutually exclusive choices:
 ```
 
 ### 2. The Recurrence Relation
-Defining $dp[i]$ as the **maximum money obtainable considering houses $0$ through $i$**:
+Defining dp[i] as the **maximum money obtainable considering houses 0 through i**:
 
-$$dp[i] = \max \Big( dp[i - 1],\; \text{nums}[i] + dp[i - 2] \Big)$$
+```text
+dp[i] = max ( dp[i - 1], nums[i] + dp[i - 2] )
+```
 
-- **Option 1 (Skip house $i$):** If we do not rob house $i$, the best we can do is the maximum amount robbed up to house $i - 1$, which is $dp[i - 1]$.
-- **Option 2 (Rob house $i$):** If we rob house $i$, we gain $\text{nums}[i]$, but cannot rob house $i - 1$. The best we could have gathered prior to that is $dp[i - 2]$.
+- **Option 1 (Skip house i):** If we do not rob house i, the best we can do is the maximum amount robbed up to house i - 1, which is dp[i - 1].
+- **Option 2 (Rob house i):** If we rob house i, we gain nums[i], but cannot rob house i - 1. The best we could have gathered prior to that is dp[i - 2].
 
 ### 3. Base Cases
-- **$i = 0$ (Only 1 house):** 
-  $$dp[0] = \text{nums}[0]$$
-- **$i = 1$ (2 houses):** Since we cannot rob both adjacent houses, we take the maximum between the two:
-  $$dp[1] = \max(\text{nums}[0], \text{nums}[1])$$
+- **i = 0 (Only 1 house):** 
+  ```text
+  dp[0] = nums[0]
+  ```
+- **i = 1 (2 houses):** Since we cannot rob both adjacent houses, we take the maximum between the two:
+  ```text
+  dp[1] = max(nums[0], nums[1])
+  ```
 
 ### 4. Critical Interview Traps to Debunk
 
@@ -64,16 +70,16 @@ $$dp[i] = \max \Big( dp[i - 1],\; \text{nums}[i] + dp[i - 2] \Big)$$
 > **Trap 1: The Parity Fallacy (Sum of Evens vs. Sum of Odds)**  
 > Beginners often assume: *"We either rob all even indices or all odd indices."*  
 > **Counterexample:** `nums = [2, 1, 1, 2]`  
-> - Sum of evens (indices 0, 2): $2 + 1 = 3$  
-> - Sum of odds (indices 1, 3): $1 + 2 = 3$  
-> - **Optimal:** Rob indices 0 and 3: $2 + 2 = \mathbf{4}$!  
+> - Sum of evens (indices 0, 2): 2 + 1 = 3  
+> - Sum of odds (indices 1, 3): 1 + 2 = 3  
+> - **Optimal:** Rob indices 0 and 3: 2 + 2 = 4!  
 > The robber can skip **two or more** houses in a row to align with high-value targets.
 
 > [!WARNING]
 > **Trap 2: The Greedy Choice Fallacy**  
 > Picking the highest available house greedily fails because taking a high-value house locks out both its neighbors:  
-> `nums = [10, 100, 10]` $\implies$ greedy takes 100 (total = 100).  
-> `nums = [70, 100, 70]` $\implies$ greedy takes 100 (total = 100), but skipping 100 allows $70 + 70 = 140$!
+> `nums = [10, 100, 10]` => greedy takes 100 (total = 100).  
+> `nums = [70, 100, 70]` => greedy takes 100 (total = 100), but skipping 100 allows 70 + 70 = 140!
 
 ---
 
@@ -125,7 +131,7 @@ public int rob(int[] nums) {
 ### Architectural Code Review & Cleanups:
 1. **Redundant Conditionals:**
    - `if (n == 1)` was checked at the beginning of the function, so checking it again below `prev = ...` is dead code.
-   - `if (n == 2)` is also handled naturally without an explicit return: when $n = 2$, the loop condition `i < 2` with `i = 2` never executes, and the method directly returns `prev`, which was initialized to $\max(\text{nums}[0], \text{nums}[1])$.
+   - `if (n == 2)` is also handled naturally without an explicit return: when n = 2, the loop condition `i < 2` with `i = 2` never executes, and the method directly returns `prev`, which was initialized to max(nums[0], nums[1]).
 2. **Canonical Formulation:**
    We can initialize `prev2 = nums[0]` and `prev1 = Math.max(nums[0], nums[1])` directly after handling `nums.length == 1`.
 
@@ -177,8 +183,8 @@ class SolutionRecursion {
     }
 }
 ```
-- **Time Complexity:** $O(2^n)$ — each state branches into two subproblems, forming a binary tree of depth $n$.
-- **Space Complexity:** $O(n)$ — recursion call stack depth.
+- **Time Complexity:** O(2^n) — each state branches into two subproblems, forming a binary tree of depth n.
+- **Space Complexity:** O(n) — recursion call stack depth.
 
 ---
 
@@ -207,8 +213,8 @@ class SolutionMemoization {
     }
 }
 ```
-- **Time Complexity:** $O(n)$ — each index from $0$ to $n-1$ is computed once.
-- **Space Complexity:** $O(n)$ — $O(n)$ recursion call stack + $O(n)$ memo array.
+- **Time Complexity:** O(n) — each index from 0 to n-1 is computed once.
+- **Space Complexity:** O(n) — O(n) recursion call stack + O(n) memo array.
 
 ---
 
@@ -232,12 +238,12 @@ class SolutionTabulation {
     }
 }
 ```
-- **Time Complexity:** $O(n)$ — single linear loop from index $2$ to $n-1$.
-- **Space Complexity:** $O(n)$ — explicit 1D array table.
+- **Time Complexity:** O(n) — single linear loop from index 2 to n-1.
+- **Space Complexity:** O(n) — explicit 1D array table.
 
 ---
 
-### Approach 4: Rolling Variables (Space-Optimized $O(1)$) — 🌟 Globally Optimal
+### Approach 4: Rolling Variables (Space-Optimized O(1)) — 🌟 Globally Optimal
 ```java
 class SolutionSpaceOptimized {
     public int rob(int[] nums) {
@@ -258,8 +264,8 @@ class SolutionSpaceOptimized {
     }
 }
 ```
-- **Time Complexity:** $O(n)$ — single pass.
-- **Space Complexity:** $O(1)$ — only two integer registers maintained.
+- **Time Complexity:** O(n) — single pass.
+- **Space Complexity:** O(1) — only two integer registers maintained.
 
 ---
 
@@ -268,7 +274,7 @@ In high-tier interviews (e.g., Google / Meta), you will often be asked:
 *"The DP table tells us the maximum amount ($12), but which exact houses did the thief break into?"*
 
 #### The Core Mental Model: "Interrogating" the DP Table
-Dynamic Programming computes the optimal numerical value, but standard DP loses the history of choices. To reconstruct the exact robbery plan, we **backtrack from house $n - 1$ down to house $0$**.
+Dynamic Programming computes the optimal numerical value, but standard DP loses the history of choices. To reconstruct the exact robbery plan, we **backtrack from house n - 1 down to house 0**.
 
 ```
 dp[curr] = max(
@@ -277,7 +283,7 @@ dp[curr] = max(
 )
 ```
 
-Because $dp[curr]$ was chosen from the maximum of these two values, at least one of them must equal $dp[curr]$. We check:
+Because dp[curr] was chosen from the maximum of these two values, at least one of them must equal dp[curr]. We check:
 
 ```
                      Is dp[curr] == nums[curr] + dp[curr - 2] ?
@@ -356,8 +362,8 @@ Java's `List` interface (and `ArrayList`) provides **two overloaded versions** o
 
 | Signature | Behavior | Example |
 |---|---|---|
-| **`list.add(element)`** | Appends `element` to the **end** of the list. | `houses.add(5);` $\implies$ `[..., 5]` |
-| **`list.add(index, element)`** | Inserts `element` at a **specific index**, shifting subsequent elements to the right. | `houses.add(0, 5);` $\implies$ `[5, ...]` *(prepends to front)* |
+| **`list.add(element)`** | Appends `element` to the **end** of the list. | `houses.add(5);` => `[..., 5]` |
+| **`list.add(index, element)`** | Inserts `element` at a **specific index**, shifting subsequent elements to the right. | `houses.add(0, 5);` => `[5, ...]` *(prepends to front)* |
 
 In `houses.add(0, 0)`:
 ```java
@@ -365,19 +371,19 @@ houses.add(  0   ,    0   );
              ▲        ▲
            index    value
 ```
-- The **first `0`** is the target index: index $0$ represents the **very front** of the list.
-- The **second `0`** is the value being inserted: house index $0$.
+- The **first `0`** is the target index: index 0 represents the **very front** of the list.
+- The **second `0`** is the value being inserted: house index 0.
 
 #### Trace of List State During Backward Traversal
-Because the `while` loop iterates backwards from the end (`curr = 4` $\to$ `2` $\to$ `0`), inserting each element at index `0` keeps the final list sorted in chronological order:
+Because the `while` loop iterates backwards from the end (`curr = 4` -> `2` -> `0`), inserting each element at index `0` keeps the final list sorted in chronological order:
 1. Initially: `houses = []`
-2. Rob house 4: `houses.add(0, 4)` $\implies$ `[4]`
-3. Rob house 2: `houses.add(0, 2)` $\implies$ inserts `2` at index 0, pushing `4` right $\implies$ `[2, 4]`
-4. Rob house 0: `houses.add(0, 0)` $\implies$ inserts `0` at index 0, pushing `2, 4` right $\implies$ `[0, 2, 4]`
+2. Rob house 4: `houses.add(0, 4)` => `[4]`
+3. Rob house 2: `houses.add(0, 2)` => inserts `2` at index 0, pushing `4` right => `[2, 4]`
+4. Rob house 0: `houses.add(0, 0)` => inserts `0` at index 0, pushing `2, 4` right => `[0, 2, 4]`
 
 > [!TIP]
 > **Alternative: Append & Reverse**  
-> Inserting at index `0` of an `ArrayList` shifts elements in $O(k)$ time. For production code or large lists, you can simply append to the back using standard `houses.add(curr)` and reverse at the end:
+> Inserting at index `0` of an `ArrayList` shifts elements in O(k) time. For production code or large lists, you can simply append to the back using standard `houses.add(curr)` and reverse at the end:
 > ```java
 > houses.add(curr); // O(1) append to end
 > // after loop completes:
@@ -397,18 +403,18 @@ dp:     [ 2,   7,  11,  11,  12 ]
 ```
 
 1. **At `curr = 4`:** (`nums[4] = 1`, `dp[4] = 12`)
-   - Check: `dp[4] == nums[4] + dp[2]` $\implies 12 == 1 + 11$ (**TRUE**).
-   - **Action:** Rob House 4. Prepend 4 $\implies$ `houses = [4]`.
+   - Check: `dp[4] == nums[4] + dp[2]` => 12 == 1 + 11 (**TRUE**).
+   - **Action:** Rob House 4. Prepend 4 => `houses = [4]`.
    - **Next:** `curr = 4 - 2 = 2` (House 3 was skipped).
 
 2. **At `curr = 2`:** (`nums[2] = 9`, `dp[2] = 11`)
-   - Check: `dp[2] == nums[2] + dp[0]` $\implies 11 == 9 + 2$ (**TRUE**).
-   - **Action:** Rob House 2. Prepend 2 $\implies$ `houses = [2, 4]`.
+   - Check: `dp[2] == nums[2] + dp[0]` => 11 == 9 + 2 (**TRUE**).
+   - **Action:** Rob House 2. Prepend 2 => `houses = [2, 4]`.
    - **Next:** `curr = 2 - 2 = 0` (House 1 was skipped).
 
 3. **At `curr = 0`:**
    - Base case `curr == 0` triggers!
-   - **Action:** Rob House 0. Prepend 0 $\implies$ `houses = [0, 2, 4]`.
+   - **Action:** Rob House 0. Prepend 0 => `houses = [0, 2, 4]`.
    - `break;`
 
 **Final Stolen Houses:** `[0, 2, 4]` with values `2 + 9 + 1 = $12`.
@@ -419,11 +425,11 @@ dp:     [ 2,   7,  11,  11,  12 ]
 
 | Approach | Time Complexity | Space Complexity | Pros | Cons | Interview Recommendation |
 |---|---|---|---|---|---|
-| **1. Pure Recursion** | $O(2^n)$ | $O(n)$ stack | Easiest to formulate; reveals subproblem DAG. | Exponential TLE; massive duplicate calls. | Use only to articulate the state transition. |
-| **2. Memoization** | $O(n)$ | $O(n)$ table + $O(n)$ stack | Natural top-down transition; computes only reachable states. | Call stack overhead; susceptible to stack overflow for large $n$. | Great bridge from recursion to DP. |
-| **3. Tabulation** | $O(n)$ | $O(n)$ table | Iterative; no recursion overhead; easy to inspect for path reconstruction. | Uses $O(n)$ auxiliary array. | Very safe and standard. |
-| **4. Space-Optimized** | $O(n)$ | $\mathbf{O(1)}$ | **Globally optimal**; uses constant auxiliary variables. | Cannot directly backtrack to reconstruct robbed houses without recomputation. | **The expected gold standard for interviews.** |
-| **5. Reconstruction** | $O(n)$ | $O(n)$ table | Produces both maximum loot and actual indices robbed. | Requires keeping the full DP table. | Crucial for follow-up questions. |
+| **1. Pure Recursion** | O(2^n) | O(n) stack | Easiest to formulate; reveals subproblem DAG. | Exponential TLE; massive duplicate calls. | Use only to articulate the state transition. |
+| **2. Memoization** | O(n) | O(n) table + O(n) stack | Natural top-down transition; computes only reachable states. | Call stack overhead; susceptible to stack overflow for large n. | Great bridge from recursion to DP. |
+| **3. Tabulation** | O(n) | O(n) table | Iterative; no recursion overhead; easy to inspect for path reconstruction. | Uses O(n) auxiliary array. | Very safe and standard. |
+| **4. Space-Optimized** | O(n) | O(1) | **Globally optimal**; uses constant auxiliary variables. | Cannot directly backtrack to reconstruct robbed houses without recomputation. | **The expected gold standard for interviews.** |
+| **5. Reconstruction** | O(n) | O(n) table | Produces both maximum loot and actual indices robbed. | Requires keeping the full DP table. | Crucial for follow-up questions. |
 
 ---
 
@@ -432,11 +438,11 @@ dp:     [ 2,   7,  11,  11,  12 ]
 ### Follow-Up 1: House Robber II (LeetCode 213 - Houses in a Circle)
 - **Twist:** All houses at this place are arranged in a circle. That means the **first house is the neighbor of the last one**.
 - **Solution Strategy:**
-  Since house $0$ and house $n - 1$ cannot both be robbed:
-  1. Case 1: Rob houses in range `nums[0 .. n-2]` (ignore house $n-1$).
-  2. Case 2: Rob houses in range `nums[1 .. n-1]` (ignore house $0$).
-  3. Return $\max(\text{Case 1}, \text{Case 2})$.
-  This reduces directly to running House Robber 1 twice in $O(n)$ time and $O(1)$ space!
+  Since house 0 and house n - 1 cannot both be robbed:
+  1. Case 1: Rob houses in range `nums[0 .. n-2]` (ignore house n-1).
+  2. Case 2: Rob houses in range `nums[1 .. n-1]` (ignore house 0).
+  3. Return max(Case 1, Case 2).
+  This reduces directly to running House Robber 1 twice in O(n) time and O(1) space!
 
 ### Follow-Up 2: House Robber III (LeetCode 337 - Houses on a Binary Tree)
 - **Twist:** The thief found that all houses form a Binary Tree. If two directly linked houses were broken into on the same night, the alarm sounds.
@@ -444,8 +450,8 @@ dp:     [ 2,   7,  11,  11,  12 ]
   Post-order traversal returning an `int[] {robThisNode, skipThisNode}`:
   - `robThisNode = node.val + left.skipThisNode + right.skipThisNode`
   - `skipThisNode = max(left.rob, left.skip) + max(right.rob, right.skip)`
-  Time: $O(n)$, Space: $O(h)$.
+  Time: O(n), Space: O(h).
 
 ### Follow-Up 3: Can House Values Be Negative?
 - If house values can be negative, robbing a house could decrease the overall total.
-- If we are allowed to rob **zero** houses, then the base case becomes $dp[i] = \max(0, \dots)$, ensuring the answer never drops below $0$.
+- If we are allowed to rob **zero** houses, then the base case becomes dp[i] = max(0, ...), ensuring the answer never drops below 0.

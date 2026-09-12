@@ -4,26 +4,26 @@
 
 ## 1. Problem Statement & Rules
 
-A Ninja is planning an $N$ days-long training schedule. Each day, the Ninja can perform **any one of three activities**:
+A Ninja is planning an N days-long training schedule. Each day, the Ninja can perform **any one of three activities**:
 - **Activity 0:** Running
 - **Activity 1:** Fighting Practice
 - **Activity 2:** Learning New Moves
 
-Each activity on day $i$ gives the Ninja some merit points, represented as an $N \times 3$ two-dimensional array `points[N][3]`.
+Each activity on day i gives the Ninja some merit points, represented as an N * 3 two-dimensional array `points[N][3]`.
 
 ### The Core Rule / Constraint
 > [!CAUTION]
 > **No Consecutive Repetition:**  
 > The Ninja **cannot perform the same activity on two consecutive days**.  
-> If the Ninja performed Activity $0$ on day $i - 1$, they are strictly forbidden from performing Activity $0$ on day $i$.
+> If the Ninja performed Activity 0 on day i - 1, they are strictly forbidden from performing Activity 0 on day i.
 
-Given the matrix `points`, return the **maximum merit points** the Ninja can earn after $N$ days.
+Given the matrix `points`, return the **maximum merit points** the Ninja can earn after N days.
 
 ---
 
 ### Constraints
-- $1 \le N \le 10^5$
-- $1 \le \text{points}[i][j] \le 100$
+- 1 <= N <= 10^5
+- 1 <= points[i][j] <= 100
 
 ---
 
@@ -53,40 +53,54 @@ Total Accumulated Merit Points = 70 + 50 + 90 = 210 pts.
 
 ## 2. Core Mental Model & Algorithmic Insights
 
-### 1. Why 1D DP Fails & Why State Tuple $(day, activity)$ is Mandatory
-In [House Robber](file:///c:/Study/DSA/DynamicProgramming/Pattern01_1D_DP/Problem05_HouseRobber/HouseRobber.md), knowing $dp[i]$ (max loot up to house $i$) was sufficient because the decision was binary: pick or skip.
+### 1. Why 1D DP Fails & Why State Tuple (day, activity) is Mandatory
+In [House Robber](file:///c:/Study/DSA/DynamicProgramming/Pattern01_1D_DP/Problem05_HouseRobber/HouseRobber.md), knowing dp[i] (max loot up to house i) was sufficient because the decision was binary: pick or skip.
 
-In Ninja's Training, knowing only "the maximum points earned up to day $i$" is **lossy**:
-- If our best plan on day $i - 1$ finished with Activity $1$, then on day $i$ we **cannot** pick Activity $1$.
-- What if the second-best plan on day $i - 1$ finished with Activity $0$, and Day $i$'s Activity $1$ offers an enormous reward?
+In Ninja's Training, knowing only "the maximum points earned up to day i" is **lossy**:
+- If our best plan on day i - 1 finished with Activity 1, then on day i we **cannot** pick Activity 1.
+- What if the second-best plan on day i - 1 finished with Activity 0, and Day i's Activity 1 offers an enormous reward?
 - Knowing only the single scalar maximum makes it impossible to check compatibility!
 
 Therefore, the state must preserve the choice made:
-$$\mathbf{State:\;} dp[i][a] = \text{Maximum points earned through days } 0 \dots i \text{ ending with Activity } a \text{ on day } i$$
+```text
+State: dp[i][a] = Maximum points earned through days 0 ... i ending with Activity a on day i
+```
 
 ---
 
 ### 2. The Recurrence Relation
 
-For any day $i \ge 1$ and any activity $a \in \{0, 1, 2\}$:
-$$dp[i][a] = \text{points}[i][a] + \max_{b \ne a} \big( dp[i - 1][b] \big)$$
+For any day i >= 1 and any activity a in {0, 1, 2}:
+```text
+dp[i][a] = points[i][a] + max_(b != a) ( dp[i - 1][b] )
+```
 
 Expanding for each individual activity:
-$$dp[i][0] = \text{points}[i][0] + \max\big(dp[i - 1][1],\; dp[i - 1][2]\big)$$
-$$dp[i][1] = \text{points}[i][1] + \max\big(dp[i - 1][0],\; dp[i - 1][2]\big)$$
-$$dp[i][2] = \text{points}[i][2] + \max\big(dp[i - 1][0],\; dp[i - 1][1]\big)$$
+```text
+dp[i][0] = points[i][0] + max(dp[i - 1][1], dp[i - 1][2])
+```
+```text
+dp[i][1] = points[i][1] + max(dp[i - 1][0], dp[i - 1][2])
+```
+```text
+dp[i][2] = points[i][2] + max(dp[i - 1][0], dp[i - 1][1])
+```
 
 ---
 
 ### 3. Base Cases & Final Answer
 
-- **Base Cases ($day = 0$):**
+- **Base Cases (day = 0):**
   On the first day, there is no previous day to restrict the choice:
-  $$dp[0][0] = \text{points}[0][0], \quad dp[0][1] = \text{points}[0][1], \quad dp[0][2] = \text{points}[0][2]$$
+  ```text
+  dp[0][0] = points[0][0], dp[0][1] = points[0][1], dp[0][2] = points[0][2]
+  ```
 
 - **Final Answer:**
-  After $N$ days, the optimal sequence could end on any of the 3 activities:
-  $$\text{Max Points} = \max\Big(dp[N - 1][0],\; dp[N - 1][1],\; dp[N - 1][2]\Big)$$
+  After N days, the optimal sequence could end on any of the 3 activities:
+  ```text
+  Max Points = max(dp[N - 1][0], dp[N - 1][1], dp[N - 1][2])
+  ```
 
 ---
 
@@ -129,8 +143,8 @@ public static int ninjaTraining(int n, int points[][]) {
 ```
 
 ### Architectural Insights & Correctness:
-1. **Space Reduction:** Notice that to compute day $i$, we strictly require only day $i - 1$. The entire history prior to day $i - 1$ has already been optimally condensed.
-2. **Rolling Variables:** Maintaining 3 integer variables (`prevDayActivity1`, `prevDayActivity2`, `prevDayActivity3`) completely eliminates the $N \times 3$ matrix allocation, bringing auxiliary memory from $O(N)$ down to **$O(1)$ constant space**.
+1. **Space Reduction:** Notice that to compute day i, we strictly require only day i - 1. The entire history prior to day i - 1 has already been optimally condensed.
+2. **Rolling Variables:** Maintaining 3 integer variables (`prevDayActivity1`, `prevDayActivity2`, `prevDayActivity3`) completely eliminates the N * 3 matrix allocation, bringing auxiliary memory from O(N) down to **O(1) constant space**.
 
 ---
 
@@ -165,21 +179,21 @@ Final Max: max(dp[2][0]=150, dp[2][1]=180, dp[2][2]=210) = 210
 > **Trap 1: The Greedy Trap**  
 > Picking the highest activity each day greedily fails:  
 > `points = [[10, 100, 10], [90, 80, 90]]`  
-> - Greedy picks Day 0 Act 1 ($100$).  
-> - Day 1 is now forbidden from Act 1, so it must pick Act 0 or 2 ($90$). Total = $100 + 90 = 190$.  
-> - If instead Day 1 had values `[10, 200, 10]`: greedy Day 0 Act 1 locks out the $200$, scoring $100 + 10 = 110$, whereas skipping Day 0 gives $10 + 200 = 210$!
+> - Greedy picks Day 0 Act 1 (100).  
+> - Day 1 is now forbidden from Act 1, so it must pick Act 0 or 2 (90). Total = 100 + 90 = 190.  
+> - If instead Day 1 had values `[10, 200, 10]`: greedy Day 0 Act 1 locks out the 200, scoring 100 + 10 = 110, whereas skipping Day 0 gives 10 + 200 = 210!
 
 > [!WARNING]
 > **Trap 2: Dominant Single Activity**  
 > `points = [[100, 1, 1], [100, 1, 1], [100, 1, 1]]`  
 > Even though Activity 0 is worth 100 every single day, the ninja cannot pick it consecutively.  
-> The optimal strategy is alternating: Act 0 $\to$ Act 1 $\to$ Act 0 $\implies 100 + 1 + 100 = \mathbf{201}$.
+> The optimal strategy is alternating: Act 0 -> Act 1 -> Act 0 => 100 + 1 + 100 = 201.
 
 ---
 
-## 6. Generalization to $K$ Activities (LeetCode 256 / 265 Paint House)
+## 6. Generalization to K Activities (LeetCode 256 / 265 Paint House)
 
-What if the Ninja can perform **$K$ different activities** instead of just 3?
+What if the Ninja can perform **K different activities** instead of just 3?
 
 ```java
 public static int ninjaTrainingKActivities(int n, int[][] points) {
@@ -207,12 +221,12 @@ public static int ninjaTrainingKActivities(int n, int[][] points) {
 ```
 
 > [!TIP]
-> **Optimizing from $O(N \cdot K^2)$ to $O(N \cdot K)$ (Paint House II):**  
-> Notice that the inner loop seeks $\max_{b \ne a} \text{prev}[b]$.  
-> We don't need to loop over all $K$ elements every time! We can precompute the **largest** and **second largest** values in `prev`:
-> - If $a$ is the index of the largest value, its best alternative is the **second largest**.
+> **Optimizing from O(N * K^2) to O(N * K) (Paint House II):**  
+> Notice that the inner loop seeks max_(b != a) prev[b].  
+> We don't need to loop over all K elements every time! We can precompute the **largest** and **second largest** values in `prev`:
+> - If a is the index of the largest value, its best alternative is the **second largest**.
 > - For all other indices, their best alternative is the **largest**!
-> This drops the time complexity from $O(N \cdot K^2)$ down to **strictly $O(N \cdot K)$**.
+> This drops the time complexity from O(N * K^2) down to **strictly O(N * K)**.
 
 ---
 
@@ -263,28 +277,28 @@ public static TrainingPlanResult ninjaTrainingWithReconstruction(int n, int[][] 
 
 | Approach | Time Complexity | Space Complexity | Auxiliary State | Pros | Cons | Interview Recommendation |
 |---|---|---|---|---|---|---|
-| **1. Recursion** | $O(3^N)$ | $O(N)$ stack | Call stack | Directly expresses state DAG. | Exponential TLE; duplicates. | Whiteboard intuition only. |
-| **2. Memoization** | $O(N \times 3)$ | $O(N \times 4)$ table + $O(N)$ stack | 2D Array | Caches subproblems; easy to translate from recursion. | Stack overhead; auxiliary memory. | Great bridge. |
-| **3. Tabulation** | $O(N \times 3)$ | $O(N \times 3)$ table | 2D Array | Iterative; straightforward path reconstruction. | Uses $O(N)$ array memory. | Very clean and standard. |
-| **4. Space-Optimized** | $O(N \times 3)$ | $\mathbf{O(1)}$ (3 variables) | 3 ints | **Globally optimal space**; minimal allocations. | Cannot reconstruct path without recomputing. | 🏆 **Gold Standard for Interviews.** |
-| **5. Generalized $K$ choices** | $O(N \cdot K)$ | $\mathbf{O(K)}$ (1 array) | Size $K$ array | Scales to any number of actions (LeetCode 256/265). | Requires tracking top 2 when $K$ is large. | Excellent follow-up defense. |
+| **1. Recursion** | O(3^N) | O(N) stack | Call stack | Directly expresses state DAG. | Exponential TLE; duplicates. | Whiteboard intuition only. |
+| **2. Memoization** | O(N * 3) | O(N * 4) table + O(N) stack | 2D Array | Caches subproblems; easy to translate from recursion. | Stack overhead; auxiliary memory. | Great bridge. |
+| **3. Tabulation** | O(N * 3) | O(N * 3) table | 2D Array | Iterative; straightforward path reconstruction. | Uses O(N) array memory. | Very clean and standard. |
+| **4. Space-Optimized** | O(N * 3) | O(1) (3 variables) | 3 ints | **Globally optimal space**; minimal allocations. | Cannot reconstruct path without recomputing. | 🏆 **Gold Standard for Interviews.** |
+| **5. Generalized K choices** | O(N * K) | O(K) (1 array) | Size K array | Scales to any number of actions (LeetCode 256/265). | Requires tracking top 2 when K is large. | Excellent follow-up defense. |
 
 ---
 
 ## 9. High-Yield Interview Follow-Up Questions
 
 ### Follow-Up 1: What if the Training Days Form a Circular Schedule?
-- **Twist:** Day $N - 1$ is also adjacent to Day $0$ (the last day cannot have the same activity as the first day).
+- **Twist:** Day N - 1 is also adjacent to Day 0 (the last day cannot have the same activity as the first day).
 - **Solution:** Apply the [House Robber II](file:///c:/Study/DSA/DynamicProgramming/Pattern01_1D_DP/Problem06_HouseRobberII/HouseRobberII.md) reduction!
-  Fix the activity on Day $0$ to each of the 3 choices in turn:
-  - Fix Day $0 = \text{Act } 0$: Run DP from Day $1 \dots N - 1$, and on Day $N - 1$ only consider final activities in $\{1, 2\}$.
-  - Fix Day $0 = \text{Act } 1$: Run DP, on Day $N - 1$ only consider $\{0, 2\}$.
-  - Fix Day $0 = \text{Act } 2$: Run DP, on Day $N - 1$ only consider $\{0, 1\}$.
-  Return the maximum across all 3 fixed runs in $3 \times O(N) = O(N)$ time and $O(1)$ space!
+  Fix the activity on Day 0 to each of the 3 choices in turn:
+  - Fix Day 0 = Act 0: Run DP from Day 1 ... N - 1, and on Day N - 1 only consider final activities in {1, 2}.
+  - Fix Day 0 = Act 1: Run DP, on Day N - 1 only consider {0, 2}.
+  - Fix Day 0 = Act 2: Run DP, on Day N - 1 only consider {0, 1}.
+  Return the maximum across all 3 fixed runs in 3 * O(N) = O(N) time and O(1) space!
 
-### Follow-Up 2: What if the Ninja Cannot Repeat an Activity Within the Last $M$ Days?
-- The state tuple expands to the last $M - 1$ activities chosen: $(day, act_{day-1}, act_{day-2}, \dots, act_{day-M+1})$.
-- State space becomes $N \times 3^{M-1}$. For small $M$ (e.g. $M \le 3$), this is solvable via bitmask / tuple DP.
+### Follow-Up 2: What if the Ninja Cannot Repeat an Activity Within the Last M Days?
+- The state tuple expands to the last M - 1 activities chosen: (day, act_(day-1), act_(day-2), ..., act_(day-M+1)).
+- State space becomes N * 3^(M-1). For small M (e.g. M <= 3), this is solvable via bitmask / tuple DP.
 
 ---
 

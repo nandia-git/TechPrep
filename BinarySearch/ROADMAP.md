@@ -24,7 +24,7 @@ while (low <= high) {
 return -1; // Not found
 ```
 
-### Template B: First True (`F F F [T] T T`) — Minimize $X$
+### Template B: First True (`F F F [T] T T`) — Minimize X
 Finds the smallest / leftmost index satisfying the predicate `isValid(mid)`.
 ```java
 int low = minVal, high = maxVal;
@@ -39,7 +39,7 @@ while (low < high) {
 return low; // or check if isValid(low)
 ```
 
-### Template C: Last True (`T T T [T] F F`) — Maximize $X$
+### Template C: Last True (`T T T [T] F F`) — Maximize X
 Finds the largest / rightmost index satisfying the predicate `isValid(mid)`.
 ```java
 int low = minVal, high = maxVal;
@@ -59,7 +59,7 @@ return low;
 ## The 5-Point Mental Blueprint (Fill BEFORE coding!)
 For every single problem, articulate these 5 points:
 1. **Search Space:** What are `low` and `high`? (Indices or answer values?)
-2. **Monotonic Predicate:** What condition $P(mid)$ switches from $F \to T$ or $T \to F$?
+2. **Monotonic Predicate:** What condition P(mid) switches from F -> T or T -> F?
 3. **Target Type:** Is it **Exact Match**, **First True** (Minimize), or **Last True** (Maximize)?
 4. **Boundary Invariant:** When `P(mid)` holds, can `mid` still be the answer (`high = mid` / `low = mid`) or is it eliminated?
 5. **Edge Cases:** Integer overflow on `mid * mid`? Zero elements? Off-by-one at boundaries?
@@ -109,7 +109,7 @@ Each problem is scored on two dimensions:
 ---
 
 ### Phase 2: Boundary Search & Range Queries (Problems 7–14)
-*Target: Master `lower_bound` (first $\ge x$), `upper_bound` (first $> x$), and counting occurrences.*
+*Target: Master `lower_bound` (first >= x), `upper_bound` (first > x), and counting occurrences.*
 
 | # | LC # | Problem Name | Pattern Folder | Difficulty | Status | RDCE | Solution Link |
 |---|---|---|---|---|---|---|---|
@@ -183,7 +183,7 @@ Each problem is scored on two dimensions:
 ---
 
 ### Phase 6: Binary Search + Greedy Feasibility (Problems 35–40)
-*Target: Combine monotonic search space with an $O(n)$ greedy check.*
+*Target: Combine monotonic search space with an O(n) greedy check.*
 
 | # | LC # | Problem Name | Pattern Folder | Difficulty | Status | RDCE | Solution Link |
 |---|---|---|---|---|---|---|---|
@@ -216,7 +216,7 @@ Each problem is scored on two dimensions:
 ---
 
 ### Phase 8: Binary Search + Counting / Rank (Problems 46–50)
-*Target: Binary search the value space and use counting functions to find $k$-th ranks.*
+*Target: Binary search the value space and use counting functions to find k-th ranks.*
 
 | # | LC # | Problem Name | Pattern Folder | Difficulty | Status | RDCE | Solution Link |
 |---|---|---|---|---|---|---|---|
@@ -272,9 +272,9 @@ Each problem is scored on two dimensions:
 | **Boundary Search** | Phase 2 | Can code `first >= x`, `first > x`, `last <= x`, `last < x` without trial and error. | 🟢 Completed (8/8 Core + 5 Practice) |
 | **Rotated Arrays** | Phase 3 | Can derive which half is sorted and whether target lies in it without memorizing. | 🟢 Completed (6/6 Core) |
 | **Peak / Mountain** | Phase 4 | Can explain slope direction and why one half is discarded. | 🟢 Completed (4/4 Core) |
-| **Answer Space** | Phase 5 | Can instantly formulate $P(x)$ and recognize First True vs Last True. | ⬜ |
-| **Greedy Feasibility** | Phase 6 | Can design an $O(n)$ greedy validity check given fixed candidate $X$. | ⬜ |
+| **Answer Space** | Phase 5 | Can instantly formulate P(x) and recognize First True vs Last True. | ⬜ |
+| **Greedy Feasibility** | Phase 6 | Can design an O(n) greedy validity check given fixed candidate X. | ⬜ |
 | **Matrix 2D** | Phase 7 | Understands flattened 1D mapping vs row/col staircase elimination. | ⬜ |
-| **Counting / Rank** | Phase 8 | Understands monotonic count function for finding $k$-th element. | ⬜ |
+| **Counting / Rank** | Phase 8 | Understands monotonic count function for finding k-th element. | ⬜ |
 | **Hard / Partitions** | Phase 9 | Can derive two-array partition invariants and BS + DP combination. | ⬜ |
 | **Unseen Gauntlet** | Phase 10 | 10/10 unseen problems solved in under 25 minutes each. | ⬜ |

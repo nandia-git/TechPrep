@@ -27,7 +27,7 @@
 
 ## 1. Problem Statement
 
-You have `n` coins and you want to build a staircase with these coins. The staircase consists of `k` rows where the $i^{\text{th}}$ row has exactly $i$ coins. The last row of the staircase **may be incomplete**.
+You have `n` coins and you want to build a staircase with these coins. The staircase consists of `k` rows where the i^th row has exactly i coins. The last row of the staircase **may be incomplete**.
 
 Given the integer `n`, return the number of **complete rows** of the staircase you will build.
 
@@ -57,26 +57,30 @@ Rows completed = 3
 ```
 
 ### Constraints:
-* $1 \le n \le 2^{31} - 1$ (`Integer.MAX_VALUE`)
+* 1 <= n <= 2^31 - 1 (`Integer.MAX_VALUE`)
 
 ---
 
 # 2. Core Mental Model: LAST TRUE Boundary Binary Search
 
-To build $k$ complete rows, the total number of coins required is the famous **Gauss summation formula**:
+To build k complete rows, the total number of coins required is the famous **Gauss summation formula**:
 
-$$\text{Total Coins for } k \text{ rows} = 1 + 2 + 3 + \dots + k = \frac{k(k + 1)}{2}$$
+```text
+Total Coins for k rows = 1 + 2 + 3 + ... + k = (k(k + 1)) / (2)
+```
 
-We need to find the **largest integer $k$** such that:
+We need to find the **largest integer k** such that:
 
-$$\frac{k(k + 1)}{2} \le n$$
+```text
+(k(k + 1)) / (2) <= n
+```
 
 ### Defining the Monotonic Predicate:
 ```text
 isValid(k) = (k * (k + 1) / 2 <= n)
 ```
 
-Look at the truth values as $k$ increases (for $n = 8$ coins):
+Look at the truth values as k increases (for n = 8 coins):
 
 ```text
 k:           0   1   2   3   4    5
@@ -135,8 +139,8 @@ class Solution {
 ### Key Highlights of Your Code:
 
 1. **64-bit Long Casting (Crucial for Overflow Prevention):**
-   - For $n = 2^{31} - 1$, $mid$ in early iterations is $\approx 10^9$.
-   - $mid \times (mid + 1) \approx 10^{18} > 2^{31} - 1$.
+   - For n = 2^31 - 1, mid in early iterations is ~ 10^9.
+   - mid * (mid + 1) ~ 10^18 > 2^31 - 1.
    - Without `(long)`, the multiplication overflows into negative numbers, causing `sum <= n` to evaluate as `true` incorrectly!
    - Your cast `(long) level * ((long) level + 1)` correctly performs 64-bit arithmetic.
 
@@ -151,27 +155,41 @@ class Solution {
 ---
 
 ### Approach 1: Binary Search (Optimal Integer-Only Solution)
-* **Time Complexity:** $O(\log n)$ (at most 31 iterations for $n = 2^{31} - 1$).
-* **Space Complexity:** $O(1)$.
+* **Time Complexity:** O(log n) (at most 31 iterations for n = 2^31 - 1).
+* **Space Complexity:** O(1).
 * Works purely with integer arithmetic without requiring floating-point square root hardware.
 
 ---
 
-### Approach 2: Pure Mathematical Formula (Globally Optimal $O(1)$)
+### Approach 2: Pure Mathematical Formula (Globally Optimal O(1))
 We can solve the quadratic inequality directly!
 
-$$\frac{k(k + 1)}{2} \le n$$
-$$k^2 + k - 2n \le 0$$
+```text
+(k(k + 1)) / (2) <= n
+```
+```text
+k^2 + k - 2n <= 0
+```
 
 Complete the square:
-$$\left(k + \frac{1}{2}\right)^2 - \frac{1}{4} - 2n \le 0$$
-$$\left(k + \frac{1}{2}\right)^2 \le 2n + \frac{1}{4} = \frac{8n + 1}{4}$$
-$$k + \frac{1}{2} \le \frac{\sqrt{8n + 1}}{2}$$
-$$k \le \frac{\sqrt{8n + 1} - 1}{2}$$
+```text
+<= ft(k + (1) / (2))^2 - (1) / (4) - 2n <= 0
+```
+```text
+<= ft(k + (1) / (2))^2 <= 2n + (1) / (4) = (8n + 1) / (4)
+```
+```text
+k + (1) / (2) <= \frac{sqrt(8n + 1)}{2}
+```
+```text
+k <= \frac{sqrt(8n + 1) - 1}{2}
+```
 
-Therefore, the maximum integer $k$ is simply the floor:
+Therefore, the maximum integer k is simply the floor:
 
-$$k = \left\lfloor \frac{\sqrt{8n + 1} - 1}{2} \right\rfloor$$
+```text
+k = <= ftfloor( \frac{sqrt(8n + 1) - 1}{2} \right)
+```
 
 ```java
 class Solution {
@@ -182,17 +200,17 @@ class Solution {
 }
 ```
 
-* **Time Complexity:** **$O(1)$** — Direct arithmetic evaluation.
-* **Space Complexity:** **$O(1)$**.
-* **Crucial Detail:** `8.0 * n` must be used because $8 \times (2^{31} - 1) \approx 1.7 \times 10^{10}$, which overflows 32-bit `int`. Using `8.0` promotes the calculation to 64-bit `double`.
+* **Time Complexity:** **O(1)** — Direct arithmetic evaluation.
+* **Space Complexity:** **O(1)**.
+* **Crucial Detail:** `8.0 * n` must be used because 8 * (2^31 - 1) ~ 1.7 * 10^10, which overflows 32-bit `int`. Using `8.0` promotes the calculation to 64-bit `double`.
 
 ---
 
 ### Approach 3: Linear Simulation (Brute Force)
 Simulate building the staircase row by row:
-* Subtract $1$ coin for row 1.
-* Subtract $2$ coins for row 2.
-* Subtract $3$ coins for row 3, and so on, until the remaining coins cannot fill the next row.
+* Subtract 1 coin for row 1.
+* Subtract 2 coins for row 2.
+* Subtract 3 coins for row 3, and so on, until the remaining coins cannot fill the next row.
 
 ```java
 public int arrangeCoinsLinear(int n) {
@@ -205,44 +223,44 @@ public int arrangeCoinsLinear(int n) {
 }
 ```
 
-* **Time Complexity:** $O(\sqrt{n})$ (takes $\sqrt{2n} \approx 65,536$ operations for $n = 2^{31} - 1$).
-* **Space Complexity:** $O(1)$.
-* **Drawback:** Inefficient for large $n$.
+* **Time Complexity:** O(sqrt(n)) (takes sqrt(2n) ~ 65,536 operations for n = 2^31 - 1).
+* **Space Complexity:** O(1).
+* **Drawback:** Inefficient for large n.
 
 ---
 
 # 5. Comparison Table
 
-| Approach | Time Complexity | Space Complexity | Operations ($n = 2^{31} - 1$) | Overflow Risk | Verdict |
+| Approach | Time Complexity | Space Complexity | Operations (n = 2^31 - 1) | Overflow Risk | Verdict |
 |:---|:---|:---|:---|:---|:---|
-| **Math Formula** | **$O(1)$** | **$O(1)$** | **1 operation** | Prevented with `8.0 * n` | **Globally Optimal** |
-| **Binary Search** *(User)* | **$O(\log n)$** | **$O(1)$** | **$\le 31$ iterations** | Prevented with `(long)` | **Best Integer-Only Method** |
-| **Linear Simulation** | $O(\sqrt{n})$ | $O(1)$ | $\approx 65,535$ iterations | None | Suboptimal |
+| **Math Formula** | **O(1)** | **O(1)** | **1 operation** | Prevented with `8.0 * n` | **Globally Optimal** |
+| **Binary Search** *(User)* | **O(log n)** | **O(1)** | **<= 31 iterations** | Prevented with `(long)` | **Best Integer-Only Method** |
+| **Linear Simulation** | O(sqrt(n)) | O(1) | ~ 65,535 iterations | None | Suboptimal |
 
 ---
 
 # 6. Subtle Pitfalls & Edge Cases
 
-1. **Integer Overflow in $k(k + 1)$:**
-   - For $k = 65,535$, $k \times (k + 1) \approx 4.3 \times 10^9 > 2^{31} - 1$.
+1. **Integer Overflow in k(k + 1):**
+   - For k = 65,535, k * (k + 1) ~ 4.3 * 10^9 > 2^31 - 1.
    - Always cast to `long` before multiplying!
-2. **Integer Overflow in Math Formula ($8n + 1$):**
+2. **Integer Overflow in Math Formula (8n + 1):**
    - Writing `(int) ((Math.sqrt(8 * n + 1) - 1) / 2)` is a bug because `8 * n` overflows `int` first!
    - Write `8.0 * n` or `(long) 8 * n`.
-3. **Small Boundaries ($n = 1, 2, 3$):**
-   - $n = 1 \implies 1$ row.
-   - $n = 2 \implies 1$ row (row 2 requires 2 coins, only 1 left).
-   - $n = 3 \implies 2$ rows exact ($1 + 2 = 3$).
+3. **Small Boundaries (n = 1, 2, 3):**
+   - n = 1 => 1 row.
+   - n = 2 => 1 row (row 2 requires 2 coins, only 1 left).
+   - n = 3 => 2 rows exact (1 + 2 = 3).
 
 ---
 
 # 7. Interview Strategy
 
 1. **Start with the Binary Search formulation:**
-   - State the Gauss sum $\frac{k(k+1)}{2}$.
+   - State the Gauss sum (k(k+1)) / (2).
    - Classify it as a **LAST TRUE** boundary search (`T T T T F F F F`).
    - Mention the `(long)` cast to avoid overflow.
-2. **Deliver the Mathematical $O(1)$ follow-up:**
-   - *"We can also solve the quadratic equation $k^2 + k - 2n = 0$ directly using the quadratic formula to achieve $O(1)$ time."*
+2. **Deliver the Mathematical O(1) follow-up:**
+   - *"We can also solve the quadratic equation k^2 + k - 2n = 0 directly using the quadratic formula to achieve O(1) time."*
    - Mention using `8.0 * n` to prevent overflow in the discriminant.
    - Interviewers love this two-step progression (algorithmic + mathematical mastery)!

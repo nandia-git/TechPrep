@@ -12,11 +12,11 @@
 
 | Dimension | User's Bounded Search Space Approach | Canonical First True Approach |
 | :--- | :--- | :--- |
-| **1. Search Space** | `low = 1, high = arr.length - 2` (Guaranteed peak is never at index 0 or $n - 1$). | `low = 0, high = arr.length - 1`. |
-| **2. Monotonic Predicate** | Checks both neighbors: `arr[mid] > arr[mid - 1] && arr[mid] > arr[mid + 1]`. | Predicate $P(mid): arr[mid] > arr[mid + 1]$ (`F F F [T] T T`). |
-| **3. Safety Invariant** | Because $low \ge 1$ and $high \le n - 2$, $mid$ is strictly in $[1, n - 2]$. `mid - 1` and `mid + 1` are **always unconditionally within bounds**! | Because `low < high`, $mid < high \le n - 1$, so $mid + 1$ is always within bounds. |
-| **4. Target Type** | **Exact Match** on summit using `while (low <= high)` with direct return. | **First True** of $arr[mid] > arr[mid + 1]$ using `while (low < high)`. |
-| **5. Constraints & Guarantee** | Length $\ge 3$; strictly one summit; strictly increasing then strictly decreasing. | Zero edge case branching required. |
+| **1. Search Space** | `low = 1, high = arr.length - 2` (Guaranteed peak is never at index 0 or n - 1). | `low = 0, high = arr.length - 1`. |
+| **2. Monotonic Predicate** | Checks both neighbors: `arr[mid] > arr[mid - 1] && arr[mid] > arr[mid + 1]`. | Predicate P(mid): arr[mid] > arr[mid + 1] (`F F F [T] T T`). |
+| **3. Safety Invariant** | Because low >= 1 and high <= n - 2, mid is strictly in [1, n - 2]. `mid - 1` and `mid + 1` are **always unconditionally within bounds**! | Because `low < high`, mid < high <= n - 1, so mid + 1 is always within bounds. |
+| **4. Target Type** | **Exact Match** on summit using `while (low <= high)` with direct return. | **First True** of arr[mid] > arr[mid + 1] using `while (low < high)`. |
+| **5. Constraints & Guarantee** | Length >= 3; strictly one summit; strictly increasing then strictly decreasing. | Zero edge case branching required. |
 
 ---
 
@@ -61,14 +61,14 @@
 ## 1. Problem Statement
 
 An array `arr` is a **mountain array** if and only if:
-- $\text{arr.length} \ge 3$
-- There exists some index $i$ with $0 < i < \text{arr.length} - 1$ such that:
-  - $\text{arr}[0] < \text{arr}[1] < \dots < \text{arr}[i - 1] < \text{arr}[i]$
-  - $\text{arr}[i] > \text{arr}[i + 1] > \dots > \text{arr}[\text{arr.length} - 1]$
+- arr.length >= 3
+- There exists some index i with 0 < i < arr.length - 1 such that:
+  - arr[0] < arr[1] < ... < arr[i - 1] < arr[i]
+  - arr[i] > arr[i + 1] > ... > arr[arr.length - 1]
 
-Given a mountain array `arr`, return the index $i$ of the peak element.
+Given a mountain array `arr`, return the index i of the peak element.
 
-You must solve it in **$O(\log(\text{arr.length}))$ time complexity**.
+You must solve it in **O(log(arr.length)) time complexity**.
 
 ### Example 1
 ```text
@@ -89,8 +89,8 @@ Output: 1
 ```
 
 ### Constraints
-- $3 \le \text{arr.length} \le 10^5$
-- $0 \le \text{arr}[i] \le 10^6$
+- 3 <= arr.length <= 10^5
+- 0 <= arr[i] <= 10^6
 - `arr` is guaranteed to be a mountain array.
 
 ---
@@ -124,11 +124,13 @@ class Solution {
 
 ### Why Bounding `[1, n - 2]` is a Masterstroke
 1. **Mathematical Soundness:**  
-   The problem definition specifies $0 < i < n - 1$. The peak can **never** be at index $0$ or index $n - 1$. Excluding them from the start narrows the search space immediately.
+   The problem definition specifies 0 < i < n - 1. The peak can **never** be at index 0 or index n - 1. Excluding them from the start narrows the search space immediately.
 2. **Elimination of Boundary Checks:**  
-   Because $low \ge 1$ and $high \le n - 2$, $mid$ is guaranteed to satisfy:
-   $$1 \le mid \le n - 2$$
-   This means `mid - 1` is $\ge 0$ and `mid + 1` is $\le n - 1$ on **every single iteration**.  
+   Because low >= 1 and high <= n - 2, mid is guaranteed to satisfy:
+   ```text
+   1 <= mid <= n - 2
+   ```
+   This means `mid - 1` is >= 0 and `mid + 1` is <= n - 1 on **every single iteration**.  
    No `mid == 0` or `mid == n - 1` guards are ever needed!
 
 ---
@@ -161,13 +163,13 @@ public int peakIndexInMountainArray(int[] arr) {
 
 | Approach | Search Space | Loop Template | Comparisons per Step | Out-of-Bounds Risk | Interview Rating |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Linear Scan** | $[0, n - 1]$ | `for (int i = 1 ...)` | 1 | Guarded | Reject ($O(\log n)$ required). |
-| **User's Bounded Space** | $[1, n - 2]$ | `while (low <= high)` | 2 | **Zero (indices safe by design)** | ⭐ **Exceptional domain awareness.** |
-| **Canonical First True** | $[0, n - 1]$ | `while (low < high)` | **1** | **Zero ($mid < high$)** | 🏆 **Gold Standard for Interviews.** |
+| **Linear Scan** | [0, n - 1] | `for (int i = 1 ...)` | 1 | Guarded | Reject (O(log n) required). |
+| **User's Bounded Space** | [1, n - 2] | `while (low <= high)` | 2 | **Zero (indices safe by design)** | ⭐ **Exceptional domain awareness.** |
+| **Canonical First True** | [0, n - 1] | `while (low < high)` | **1** | **Zero (mid < high)** | 🏆 **Gold Standard for Interviews.** |
 
 ---
 
 ## 5. Summary & Transition to LC 1095
 
-In LC 852, you have mastered isolating the single peak of a unimodal sequence in $O(\log n)$.  
+In LC 852, you have mastered isolating the single peak of a unimodal sequence in O(log n).  
 This exact function is the **foundation of Phase 4's hardest problem: LC 1095 (Find in Mountain Array)**!

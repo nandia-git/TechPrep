@@ -13,8 +13,8 @@ Given an integer array `nums` representing the amount of money of each house, re
 ---
 
 ### Constraints
-- $1 \le \text{nums.length} \le 100$
-- $0 \le \text{nums}[i] \le 1000$
+- 1 <= nums.length <= 100
+- 0 <= nums[i] <= 1000
 
 ---
 
@@ -34,7 +34,7 @@ Given an integer array `nums` representing the amount of money of each house, re
 
 > [!CAUTION]
 > **The Circular Barrier:**  
-> In standard [House Robber I](file:///c:/Study/DSA/DynamicProgramming/Pattern01_1D_DP/Problem05_HouseRobber/HouseRobber.md), House `0` and House `n - 1` are on opposite ends of a linear street and could both be robbed freely (e.g. `[100, 1, 1, 100]` yields $100 + 100 = 200$).  
+> In standard [House Robber I](file:///c:/Study/DSA/DynamicProgramming/Pattern01_1D_DP/Problem05_HouseRobber/HouseRobber.md), House `0` and House `n - 1` are on opposite ends of a linear street and could both be robbed freely (e.g. `[100, 1, 1, 100]` yields 100 + 100 = 200).  
 > In **House Robber II**, House `0` and House `n - 1` are **direct neighbors**! They can **NEVER** both be broken into on the same night.
 
 ---
@@ -43,11 +43,11 @@ Given an integer array `nums` representing the amount of money of each house, re
 
 | Example | Input `nums` | Output | Optimal Robbery Plan | Circular Conflict Avoided |
 |---|---|---|---|---|
-| **Ex 1** | `[2, 3, 2]` | **`3`** | Rob house 1 ($3) | House 0 ($2) & House 2 ($2) are neighbors; cannot rob both. |
-| **Ex 2** | `[1, 2, 3, 1]` | **`4`** | Rob house 0 ($1) & house 2 ($3) $\implies 4$ | House 0 ($1) & house 3 ($1) cannot both be robbed. |
-| **Ex 3** | `[1, 2, 3]` | **`3`** | Rob house 2 ($3) | Triangle configuration ($n = 3$); at most 1 house can be robbed. |
-| **Ex 4** | `[100, 1, 1, 100]` | **`101`** | Rob house 0 ($100) & house 2 ($1) | In linear, loot is 200. In circle, cannot pick both 100s! |
-| **Ex 5** | `[2, 1, 1, 2]` | **`3`** | Rob house 0 ($2) & house 2 ($1) | In linear, double skip gives 4. In circle, indices 0 & 3 are adjacent! |
+| **Ex 1** | `[2, 3, 2]` | **`3`** | Rob house 1 (3) | House 0 (2) & House 2 ($2) are neighbors; cannot rob both. |
+| **Ex 2** | `[1, 2, 3, 1]` | **`4`** | Rob house 0 (1) & house 2 (3) => 4 | House 0 (1) & house 3 (1) cannot both be robbed. |
+| **Ex 3** | `[1, 2, 3]` | **`3`** | Rob house 2 (3) | Triangle configuration (n = 3$); at most 1 house can be robbed. |
+| **Ex 4** | `[100, 1, 1, 100]` | **`101`** | Rob house 0 (100) & house 2 (1) | In linear, loot is 200. In circle, cannot pick both 100s! |
+| **Ex 5** | `[2, 1, 1, 2]` | **`3`** | Rob house 0 (2) & house 2 (1) | In linear, double skip gives 4. In circle, indices 0 & 3 are adjacent! |
 
 ---
 
@@ -58,13 +58,17 @@ Given an integer array `nums` representing the amount of money of each house, re
 How do we eliminate a circular dependency in dynamic programming?  
 We unwrap the cycle by identifying **mutually exclusive and exhaustive cases**:
 
-Because House $0$ and House $n - 1$ are adjacent, **any valid optimal robbery must satisfy at least one of these two conditions**:
-1. **Case A: House $n - 1$ is NOT robbed.**  
-   If House $n - 1$ is omitted from consideration, House $0$ has no circular conflict! We can freely solve the linear subproblem over indices:
-   $$\text{Range } [0 \dots n - 2]$$
-2. **Case B: House $0$ is NOT robbed.**  
-   If House $0$ is omitted from consideration, House $n - 1$ has no circular conflict! We can freely solve the linear subproblem over indices:
-   $$\text{Range } [1 \dots n - 1]$$
+Because House 0 and House n - 1 are adjacent, **any valid optimal robbery must satisfy at least one of these two conditions**:
+1. **Case A: House n - 1 is NOT robbed.**  
+   If House n - 1 is omitted from consideration, House 0 has no circular conflict! We can freely solve the linear subproblem over indices:
+   ```text
+   Range [0 ... n - 2]
+   ```
+2. **Case B: House 0 is NOT robbed.**  
+   If House 0 is omitted from consideration, House n - 1 has no circular conflict! We can freely solve the linear subproblem over indices:
+   ```text
+   Range [1 ... n - 1]
+   ```
 
 ```
 Full Circle: [House 0, House 1, House 2, ..., House n-2, House n-1]
@@ -79,10 +83,10 @@ Case B (Exclude House 0):
 ```
 
 > [!NOTE]
-> **What if NEITHER House $0$ nor House $n - 1$ is robbed?**  
+> **What if NEITHER House 0 nor House n - 1 is robbed?**  
 > Such a robbery plan only picks houses from `1 .. n - 2`.  
 > Notice that `1 .. n - 2` is a subset of **both** Case A (`0 .. n - 2`) and Case B (`1 .. n - 1`).  
-> Therefore, taking $\max(\text{Case A}, \text{Case B})$ is **strictly exhaustive and complete**!
+> Therefore, taking max(Case A, Case B) is **strictly exhaustive and complete**!
 
 ```
 Answer = nums[0]                                            if n = 1
@@ -94,30 +98,44 @@ Answer = nums[0]                                            if n = 1
 
 ### 2. The User's Creative Formulation: Unified Dual-State DP
 
-Instead of running two independent linear passes, the user designed a state machine that tracks the status of House $0$ as a second dimension:
+Instead of running two independent linear passes, the user designed a state machine that tracks the status of House 0 as a second dimension:
 
 - **State Representation:**
-  - $dp[i][1]$: Maximum loot from houses $0 \dots i$ where House $0$ is **ALLOWED** to be robbed.
-  - $dp[i][0]$: Maximum loot from houses $0 \dots i$ where House $0$ is **FORBIDDEN** to be robbed.
+  - dp[i][1]: Maximum loot from houses 0 ... i where House 0 is **ALLOWED** to be robbed.
+  - dp[i][0]: Maximum loot from houses 0 ... i where House 0 is **FORBIDDEN** to be robbed.
 
-- **Transitions for $i < n - 1$ (Intermediate Houses):**
-  - **Not Robbing House $i$:**
-    $$dp[i][1] = dp[i - 1][1]$$
-    $$dp[i][0] = dp[i - 1][0]$$
-  - **Robbing House $i$:**
-    $$dp[i][1] = \text{nums}[i] + dp[i - 2][1]$$
-    $$dp[i][0] = \text{nums}[i] + dp[i - 2][0]$$
+- **Transitions for i < n - 1 (Intermediate Houses):**
+  - **Not Robbing House i:**
+    ```text
+    dp[i][1] = dp[i - 1][1]
+    ```
+    ```text
+    dp[i][0] = dp[i - 1][0]
+    ```
+  - **Robbing House i:**
+    ```text
+    dp[i][1] = nums[i] + dp[i - 2][1]
+    ```
+    ```text
+    dp[i][0] = nums[i] + dp[i - 2][0]
+    ```
 
-- **The Boundary at $i = n - 1$ (The Circular Collision Point):**
-  When evaluating whether to rob the final house $n - 1$:
-  - If we **rob house $n - 1$**, House $0$ **MUST NOT** be robbed!
-    $$\text{pick} = \text{nums}[n - 1] + dp[n - 3][0] \quad (\text{forced to take the state where house 0 was forbidden!})$$
-  - If we **skip house $n - 1$**, House $0$ was permitted:
-    $$\text{notPick} = dp[n - 2][1]$$
+- **The Boundary at i = n - 1 (The Circular Collision Point):**
+  When evaluating whether to rob the final house n - 1:
+  - If we **rob house n - 1**, House 0 **MUST NOT** be robbed!
+    ```text
+    pick = nums[n - 1] + dp[n - 3][0] (forced to take the state where house 0 was forbidden!)
+    ```
+  - If we **skip house n - 1**, House 0 was permitted:
+    ```text
+    notPick = dp[n - 2][1]
+    ```
   - The final answer is:
-    $$dp[n - 1][1] = \max\Big(dp[n - 2][1],\; \text{nums}[n - 1] + dp[n - 3][0]\Big)$$
+    ```text
+    dp[n - 1][1] = max(dp[n - 2][1], nums[n - 1] + dp[n - 3][0])
+    ```
 
-Notice that $dp[n - 2][1]$ corresponds exactly to **Case A** (`0 .. n - 2`), and $\text{nums}[n - 1] + dp[n - 3][0]$ corresponds to picking house $n - 1$ in **Case B** (`1 .. n - 1`)!
+Notice that dp[n - 2][1] corresponds exactly to **Case A** (`0 .. n - 2`), and nums[n - 1] + dp[n - 3][0] corresponds to picking house n - 1 in **Case B** (`1 .. n - 1`)!
 
 ---
 
@@ -181,41 +199,41 @@ public int rob(int[] nums) {
 
 ### Invariant & Correctness Proof
 1. **Base Cases:**
-   - For $idx = 0$: If house 0 is allowed, $dp[0][1] = \text{nums}[0]$. If forbidden, $dp[0][0] = 0$.
-   - For $idx = 1$: If house 0 is allowed, we choose between house 0 and house 1 $\implies \max(nums[0], nums[1])$. If forbidden, we can only take house 1 $\implies nums[1]$.
+   - For idx = 0: If house 0 is allowed, dp[0][1] = nums[0]. If forbidden, dp[0][0] = 0.
+   - For idx = 1: If house 0 is allowed, we choose between house 0 and house 1 => max(nums[0], nums[1]). If forbidden, we can only take house 1 => nums[1].
 2. **Inductive Step:**
-   - At each intermediate house $idx < n - 1$, the transitions preserve whether house 0 was eligible.
-   - At the final house $idx = n - 1$, robbing it forces the loot from $idx - 2$ to come from $dp[idx - 2][0]$ (where house 0 was strictly excluded).
-   - Therefore, no execution path can rob both house 0 and house $n - 1$.
+   - At each intermediate house idx < n - 1, the transitions preserve whether house 0 was eligible.
+   - At the final house idx = n - 1, robbing it forces the loot from idx - 2 to come from dp[idx - 2][0] (where house 0 was strictly excluded).
+   - Therefore, no execution path can rob both house 0 and house n - 1.
 
 ---
 
 ## 4. Subtle Pitfalls & Edge Cases
 
-### 1. Small Array Boundaries ($n = 1, 2, 3$)
+### 1. Small Array Boundaries (n = 1, 2, 3)
 
-| Length $n$ | Circle Structure | Behavior | Code Handling |
+| Length n | Circle Structure | Behavior | Code Handling |
 |---|---|---|---|
-| **$n = 1$** | Single house `[10]` | Only 1 house exists; it has no neighbor to conflict with. Return `nums[0]`. | `if (n == 1) return nums[0];` |
-| **$n = 2$** | Two houses `[1, 2]` | House 0 and House 1 are adjacent from both left and right! Can only rob 1 house. | `Math.max(nums[0], nums[1])` |
-| **$n = 3$** | Triangle `[2, 3, 2]` | Every house is adjacent to both other houses. Can rob at most 1 house. | $\max(nums[0], nums[1], nums[2])$ |
+| **n = 1** | Single house `[10]` | Only 1 house exists; it has no neighbor to conflict with. Return `nums[0]`. | `if (n == 1) return nums[0];` |
+| **n = 2** | Two houses `[1, 2]` | House 0 and House 1 are adjacent from both left and right! Can only rob 1 house. | `Math.max(nums[0], nums[1])` |
+| **n = 3** | Triangle `[2, 3, 2]` | Every house is adjacent to both other houses. Can rob at most 1 house. | max(nums[0], nums[1], nums[2]) |
 
 ### 2. The Endpoint Dilemma: `[100, 1, 1, 100]`
-- In **Linear House Robber 1**: Rob house 0 and house 3 $\implies 100 + 100 = 200$.
+- In **Linear House Robber 1**: Rob house 0 and house 3 => 100 + 100 = 200.
 - In **Circular House Robber 2**: House 0 and house 3 are adjacent!
-  - Case A (exclude house 3): `[100, 1, 1]` $\implies$ rob 0 and 2: $100 + 1 = 101$.
-  - Case B (exclude house 0): `[1, 1, 100]` $\implies$ rob 1 and 3: $1 + 100 = 101$.
-  - Result: $\max(101, 101) = \mathbf{101}$.
+  - Case A (exclude house 3): `[100, 1, 1]` => rob 0 and 2: 100 + 1 = 101.
+  - Case B (exclude house 0): `[1, 1, 100]` => rob 1 and 3: 1 + 100 = 101.
+  - Result: max(101, 101) = 101.
 
 ### 3. The Double Skip Trap in Circles: `[2, 1, 1, 2]`
-- In linear House Robber 1, the robber skips two consecutive middle houses to rob both 2s: indices 0 and 3 $\implies 2 + 2 = 4$.
-- In a circle of length 4, house 0 and house 3 are adjacent! The independent sets of size 2 are $\{0, 2\}$ and $\{1, 3\}$, both giving $2 + 1 = \mathbf{3}$.
+- In linear House Robber 1, the robber skips two consecutive middle houses to rob both 2s: indices 0 and 3 => 2 + 2 = 4.
+- In a circle of length 4, house 0 and house 3 are adjacent! The independent sets of size 2 are {0, 2} and {1, 3}, both giving 2 + 1 = 3.
 
 ---
 
 ## 5. Visual Step-by-Step Execution Trace
 
-Let us trace `nums = [1, 2, 3, 1]` ($n = 4$):
+Let us trace `nums = [1, 2, 3, 1]` (n = 4):
 
 ```
 Circle:  House 0 ($1) --- House 1 ($2)
@@ -248,8 +266,10 @@ i=3  |  $1   | 1 + prev2(2) = $3            | prev1 = $3          | Tie    | 3
 ```
 
 ### Final Resolution:
-$$\text{Final Max} = \max(\text{Subproblem A}, \text{Subproblem B}) = \max(4, 3) = \mathbf{4}$$
-Optimal houses robbed: **`[0, 2]`** with values **`$1 + $3 = $4`**.
+```text
+Final Max = max(Subproblem A, Subproblem B) = max(4, 3) = 4
+```
+Optimal houses robbed: **`[0, 2]`** with values **`1 +3 = $4`**.
 
 ---
 
@@ -370,12 +390,12 @@ public static RobResult robWithReconstruction(int[] nums) {
 
 | Approach | Time Complexity | Space Complexity | Passes | Pros | Cons | Interview Recommendation |
 |---|---|---|---|---|---|---|
-| **1. Dual-State Recursion** | $O(2^n)$ | $O(n)$ stack | 1 | Natural intuitive derivation from choices. | Exponential TLE; duplicates. | Whiteboard conceptual proof only. |
-| **2. Dual-State Memoization** | $O(n)$ | $O(n)$ table + stack | 1 | Caches reachable states directly. | Call stack recursion overhead. | Good conceptual transition. |
-| **3. Dual-State Tabulation** | $O(n)$ | $O(n)$ table | 1 | Solves circular problem in a **single pass**! | Uses $2n$ table; slightly complex boundary check at $n-1$. | Demonstrates strong state modeling. |
-| **4. Dual-State Space-Optimized** | $O(n)$ | $\mathbf{O(1)}$ (4 vars) | 1 | Single-pass $O(1)$ memory. | 4 variables to track and update. | Highly impressive algorithmic display. |
-| **5. Canonical 2-Pass Linear** | $O(n)$ ($2n - 2$ ops) | $\mathbf{O(1)}$ (2 vars) | 2 | **Easiest to explain; reuses House Robber 1 code verbatim; cleanest code.** | Runs 2 small loops instead of 1. | 🏆 **Gold Standard for Interviews.** |
-| **6. Reconstruction Backtracker** | $O(n)$ | $O(n)$ table | 2 | Returns exact indices of houses robbed. | Requires keeping table for range. | Essential for follow-up questions. |
+| **1. Dual-State Recursion** | O(2^n) | O(n) stack | 1 | Natural intuitive derivation from choices. | Exponential TLE; duplicates. | Whiteboard conceptual proof only. |
+| **2. Dual-State Memoization** | O(n) | O(n) table + stack | 1 | Caches reachable states directly. | Call stack recursion overhead. | Good conceptual transition. |
+| **3. Dual-State Tabulation** | O(n) | O(n) table | 1 | Solves circular problem in a **single pass**! | Uses 2n table; slightly complex boundary check at n-1. | Demonstrates strong state modeling. |
+| **4. Dual-State Space-Optimized** | O(n) | O(1) (4 vars) | 1 | Single-pass O(1) memory. | 4 variables to track and update. | Highly impressive algorithmic display. |
+| **5. Canonical 2-Pass Linear** | O(n) (2n - 2 ops) | O(1) (2 vars) | 2 | **Easiest to explain; reuses House Robber 1 code verbatim; cleanest code.** | Runs 2 small loops instead of 1. | 🏆 **Gold Standard for Interviews.** |
+| **6. Reconstruction Backtracker** | O(n) | O(n) table | 2 | Returns exact indices of houses robbed. | Requires keeping table for range. | Essential for follow-up questions. |
 
 ---
 
@@ -385,19 +405,19 @@ public static RobResult robWithReconstruction(int[] nums) {
 - **Problem:** Finding the maximum weight independent set on a general graph.
 - **Complexity:** This is the **Maximum Weight Independent Set (MWIS)** problem, which is **NP-hard** on arbitrary graphs!
 - **Special Cases:**
-  - **Trees:** Solvable in $O(V)$ using Tree DP ([House Robber III / LeetCode 337](https://leetcode.com/problems/house-robber-iii/)).
+  - **Trees:** Solvable in O(V) using Tree DP ([House Robber III / LeetCode 337](https://leetcode.com/problems/house-robber-iii/)).
   - **Bipartite Graphs:** Solvable in polynomial time using min-cut / max-flow.
   - **Interval / Chordal Graphs:** Solvable with greedy algorithms or DP.
 
-### Follow-Up 2: What if Robbing a House Locks Out $k$ Adjacent Houses on Either Side in the Circle?
-- If adjacent separation requires distance $> k$:
-  - Transition becomes: $\text{choice} = \text{nums}[i] + dp[i - (k + 1)]$.
-  - In a circle, house 0 conflicts with the last $k$ houses. We split the circle into $k + 1$ linear subproblems fixing which starting house in $\{0, 1, \dots, k\}$ is chosen or skipped!
+### Follow-Up 2: What if Robbing a House Locks Out k Adjacent Houses on Either Side in the Circle?
+- If adjacent separation requires distance > k:
+  - Transition becomes: choice = nums[i] + dp[i - (k + 1)].
+  - In a circle, house 0 conflicts with the last k houses. We split the circle into k + 1 linear subproblems fixing which starting house in {0, 1, ..., k} is chosen or skipped!
 
 ### Follow-Up 3: What if House Values Can Be Negative?
 - If houses have negative cash (a debt or trap):
-  - In linear House Robber, we can choose to rob **no houses at all** $\implies$ floor at 0.
-  - If we must rob at least one house, the answer is $\max(\dots)$ with base case initializing to $-\infty$ rather than 0.
+  - In linear House Robber, we can choose to rob **no houses at all** => floor at 0.
+  - If we must rob at least one house, the answer is max(...) with base case initializing to -infinity rather than 0.
 
 ---
 

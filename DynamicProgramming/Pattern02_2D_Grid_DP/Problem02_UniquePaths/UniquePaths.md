@@ -4,17 +4,17 @@
 
 ## 1. Problem Statement & Rules
 
-There is a robot on an $m \times n$ grid. The robot is initially located at the **top-left corner** (i.e., `grid[0][0]`). 
+There is a robot on an m * n grid. The robot is initially located at the **top-left corner** (i.e., `grid[0][0]`). 
 
 The robot tries to move to the **bottom-right corner** (i.e., `grid[m - 1][n - 1]`). The robot can only move either **DOWN** or **RIGHT** at any point in time.
 
-Given the two integers $m$ and $n$, return the **number of possible unique paths** that the robot can take to reach the bottom-right corner.
+Given the two integers m and n, return the **number of possible unique paths** that the robot can take to reach the bottom-right corner.
 
 ---
 
 ### Constraints
-- $1 \le m, n \le 100$
-- The test cases are generated so that the answer will be less than or equal to $2 \times 10^9$ (fits in a standard 32-bit signed integer).
+- 1 <= m, n <= 100
+- The test cases are generated so that the answer will be less than or equal to 2 * 10^9 (fits in a standard 32-bit signed integer).
 
 ---
 
@@ -34,11 +34,11 @@ Given the two integers $m$ and $n$, return the **number of possible unique paths
 
 ### Examples
 
-| Example | $m$ (Rows) | $n$ (Cols) | Output | Explanation |
+| Example | m (Rows) | n (Cols) | Output | Explanation |
 |---|---|---|---|---|
 | **Ex 1** | `3` | `7` | **`28`** | Robot takes 2 Down and 6 Right moves: `C(8, 2) = 28`. |
 | **Ex 2** | `3` | `2` | **`3`** | Path 1: `D -> D -> R`<br>Path 2: `D -> R -> D`<br>Path 3: `R -> D -> D` |
-| **Ex 3** | `1` | `1` | **`1`** | Already at the destination; 0 moves needed $\implies 1$ trivial path. |
+| **Ex 3** | `1` | `1` | **`1`** | Already at the destination; 0 moves needed => 1 trivial path. |
 | **Ex 4** | `1` | `10` | **`1`** | Only 1 row; robot can only move Right. |
 | **Ex 5** | `10` | `1` | **`1`** | Only 1 column; robot can only move Down. |
 
@@ -47,14 +47,16 @@ Given the two integers $m$ and $n$, return the **number of possible unique paths
 ## 2. Core Mental Model & Algorithmic Insights
 
 ### 1. The Grid as a Directed Acyclic Graph (DAG)
-Because the robot can only move **DOWN** ($i \to i + 1$) and **RIGHT** ($j \to j + 1$), any path moves strictly in increasing index order. There are **no cycles** possible in this grid!
+Because the robot can only move **DOWN** (i -> i + 1) and **RIGHT** (j -> j + 1), any path moves strictly in increasing index order. There are **no cycles** possible in this grid!
 
-For any cell $(i, j)$, there are only **two possible predecessors** from which the robot could have entered:
-1. From the cell **directly above**: $(i - 1, j)$ via a DOWN move.
-2. From the cell **directly to the left**: $(i, j - 1)$ via a RIGHT move.
+For any cell (i, j), there are only **two possible predecessors** from which the robot could have entered:
+1. From the cell **directly above**: (i - 1, j) via a DOWN move.
+2. From the cell **directly to the left**: (i, j - 1) via a RIGHT move.
 
 By the Rule of Sum in combinatorics:
-$$\mathbf{dp[i][j] = dp[i - 1][j] + dp[i][j - 1]}$$
+```text
+dp[i][j] = dp[i - 1][j] + dp[i][j - 1]
+```
 
 ```
                 (i - 1, j) [Top]
@@ -67,15 +69,19 @@ $$\mathbf{dp[i][j] = dp[i - 1][j] + dp[i][j - 1]}$$
 ---
 
 ### 2. Base Cases
-- **Row 0:** To reach any cell $(0, j)$ on the first row, the robot has no top neighbor and must move exclusively RIGHT from $(0, 0)$. There is exactly **1 path**:
-  $$dp[0][j] = 1 \quad \forall \; 0 \le j < n$$
-- **Column 0:** To reach any cell $(i, 0)$ on the first column, the robot has no left neighbor and must move exclusively DOWN from $(0, 0)$. There is exactly **1 path**:
-  $$dp[i][0] = 1 \quad \forall \; 0 \le i < m$$
+- **Row 0:** To reach any cell (0, j) on the first row, the robot has no top neighbor and must move exclusively RIGHT from (0, 0). There is exactly **1 path**:
+  ```text
+  dp[0][j] = 1 for all 0 <= j < n
+  ```
+- **Column 0:** To reach any cell (i, 0) on the first column, the robot has no left neighbor and must move exclusively DOWN from (0, 0). There is exactly **1 path**:
+  ```text
+  dp[i][0] = 1 for all 0 <= i < m
+  ```
 
 ---
 
 ### 3. The Pascal's Triangle Equivalence
-If you rotate the $m \times n$ DP table by 45 degrees, the values in the grid are identical to **Pascal's Triangle**:
+If you rotate the m * n DP table by 45 degrees, the values in the grid are identical to **Pascal's Triangle**:
 
 ```
 Grid (3 x 7):
@@ -128,57 +134,61 @@ public int uniquePaths(int m, int n) {
 ```
 
 ### Invariant & Correctness Proof
-At row $i$ and column $j$:
-1. **`dp[j]` before update:** Contains the value from the previous row $i - 1$ at column $j$ (the cell directly above: $dp[i - 1][j]$).
-2. **`dp[j - 1]` after update:** Has already been updated in the current inner loop iteration for row $i$, so it contains the value from cell $(i, j - 1)$ (the cell directly to the left: $dp[i][j - 1]$).
+At row i and column j:
+1. **`dp[j]` before update:** Contains the value from the previous row i - 1 at column j (the cell directly above: dp[i - 1][j]).
+2. **`dp[j - 1]` after update:** Has already been updated in the current inner loop iteration for row i, so it contains the value from cell (i, j - 1) (the cell directly to the left: dp[i][j - 1]).
 3. **The update `dp[j] = dp[j] + dp[j - 1]`** evaluates precisely to:
-   $$dp_{\text{new}}[j] = dp_{\text{old}}[j] + dp_{\text{new}}[j - 1] \iff dp[i][j] = dp[i - 1][j] + dp[i][j - 1]$$
-4. **Result:** Compresses memory from $O(m \times n)$ down to **$O(n)$** with zero array reallocations!
+   ```text
+   dp_new[j] = dp_old[j] + dp_new[j - 1] <=> dp[i][j] = dp[i - 1][j] + dp[i][j - 1]
+   ```
+4. **Result:** Compresses memory from O(m * n) down to **O(n)** with zero array reallocations!
 
 > [!TIP]
-> **Orientation Optimization ($O(\min(m, n))$ Memory):**  
-> If $m < n$, we can transpose the iteration so the 1D array length is $\min(m, n)$:
+> **Orientation Optimization (O(min(m, n)) Memory):**  
+> If m < n, we can transpose the iteration so the 1D array length is min(m, n):
 > ```java
 > if (m > n) return uniquePaths(n, m); // Ensure n is always <= m!
 > ```
 
 ---
 
-## 4. The Globally Optimal Interview Solution: Combinatorics ($O(\min(m, n))$ Time, $O(1)$ Space)
+## 4. The Globally Optimal Interview Solution: Combinatorics (O(min(m, n)) Time, O(1) Space)
 
 ---
 
 ### Step 1: The Physical Move Intuition
-To travel from top-left $(0, 0)$ to bottom-right $(m - 1, n - 1)$:
-- The robot must make **exactly $m - 1$ DOWN steps** ($D$).
-- The robot must make **exactly $n - 1$ RIGHT steps** ($R$).
-- **Total steps = $(m - 1) + (n - 1) = m + n - 2$**.
+To travel from top-left (0, 0) to bottom-right (m - 1, n - 1):
+- The robot must make **exactly m - 1 DOWN steps** (D).
+- The robot must make **exactly n - 1 RIGHT steps** (R).
+- **Total steps = (m - 1) + (n - 1) = m + n - 2**.
 
-Every single unique path is simply a different sequence of these $D$'s and $R$'s.  
-For example, in a $3 \times 2$ grid:
-- Down moves needed: $3 - 1 = 2$ (`D`, `D`)
-- Right moves needed: $2 - 1 = 1$ (`R`)
-- Total moves: $3$
+Every single unique path is simply a different sequence of these D's and R's.  
+For example, in a 3 * 2 grid:
+- Down moves needed: 3 - 1 = 2 (`D`, `D`)
+- Right moves needed: 2 - 1 = 1 (`R`)
+- Total moves: 3
 - The unique paths are the different rearrangements of `[D, D, R]`:
   1. `D -> D -> R`
   2. `D -> R -> D`
   3. `R -> D -> D`
 
-Total unique paths = **3**. But how do we compute this mathematically for any $m$ and $n$?
+Total unique paths = **3**. But how do we compute this mathematically for any m and n?
 
 ---
 
 ### Step 2: What is `!` (Factorial) with Simple Math Logic?
 
 The exclamation mark `!` represents a **Factorial**:
-$$k! = k \times (k - 1) \times (k - 2) \times \dots \times 2 \times 1$$
+```text
+k! = k * (k - 1) * (k - 2) * ... * 2 * 1
+```
 
 #### The Intuition: "Arranging Items in Slots"
 Suppose you have 3 **distinct** letters: `[A, B, C]`. How many unique words can you make?
 - For the **1st slot**, you have **3** choices (`A`, `B`, or `C`).
 - For the **2nd slot**, you have **2** choices remaining.
 - For the **3rd slot**, you have **1** choice remaining.
-- **Total arrangements = $3 \times 2 \times 1 = 3! = 6$ ways**:
+- **Total arrangements = 3 * 2 * 1 = 3! = 6 ways**:
   `ABC`, `ACB`, `BAC`, `BCA`, `CAB`, `CBA`.
 
 ---
@@ -189,8 +199,8 @@ In our grid path, the moves are **NOT distinct**:
 - All `D` moves are identical to each other.
 - All `R` moves are identical to each other.
 
-Imagine for a moment that the two `D` moves were labeled as different: $D_1$ and $D_2$.  
-Then we would have $3! = 6$ arrangements:
+Imagine for a moment that the two `D` moves were labeled as different: D_1 and D_2.  
+Then we would have 3! = 6 arrangements:
 ```
   Arrangements with Distinct D's         Actual Path for Robot
   ---------------------------------       ---------------------
@@ -199,11 +209,11 @@ Then we would have $3! = 6$ arrangements:
   (R, D1, D2)  and  (R, D2, D1)    ───►   R -> D -> D   (Counted twice!)
 ```
 
-Because swapping $D_1$ and $D_2$ does not change the path, every real path is **overcounted $2! = 2 \times 1 = 2$ times**!
+Because swapping D_1 and D_2 does not change the path, every real path is **overcounted 2! = 2 * 1 = 2 times**!
 
 To remove the duplicate overcounting:
-- **Divide by $(m - 1)!$** to eliminate duplicates from identical `D` moves.
-- **Divide by $(n - 1)!$** to eliminate duplicates from identical `R` moves.
+- **Divide by (m - 1)!** to eliminate duplicates from identical `D` moves.
+- **Divide by (n - 1)!** to eliminate duplicates from identical `R` moves.
 
 This gives the universal **Combinations formula**:
 ```
@@ -216,10 +226,10 @@ Total Unique Paths = (Total Moves)! / ( (Down Moves)! * (Right Moves)! )
 
 ### Step 4: The Cancellation (Why We Don't Compute Huge Factorials)
 
-Suppose $m = 3$ and $n = 7$:
-- Total moves: $N = 3 + 7 - 2 = 8$.
-- Down moves: $k = 3 - 1 = 2$.
-- Right moves: $N - k = 7 - 1 = 6$.
+Suppose m = 3 and n = 7:
+- Total moves: N = 3 + 7 - 2 = 8.
+- Down moves: k = 3 - 1 = 2.
+- Right moves: N - k = 7 - 1 = 6.
 
 Let's write out the full factorials explicitly:
 ```
@@ -227,7 +237,7 @@ C(8, 2) = 8! / (2! * 6!)
         = (8 * 7 * [6 * 5 * 4 * 3 * 2 * 1]) / ((2 * 1) * [6 * 5 * 4 * 3 * 2 * 1])
 ```
 
-Notice that the entire tail `[6 * 5 * 4 * 3 * 2 * 1]` ($6!$) appears in **both** the numerator and denominator!
+Notice that the entire tail `[6 * 5 * 4 * 3 * 2 * 1]` (6!) appears in **both** the numerator and denominator!
 
 Canceling it out completely leaves:
 ```
@@ -237,15 +247,15 @@ C(8, 2) = (8 * 7) / (2 * 1)
 ```
 
 Look closely at what remains:
-- **Numerator:** Exactly **2** numbers counting down from $8$: `[8, 7]`
-- **Denominator:** Exactly **2** numbers counting up from $1$: `[1, 2]`
+- **Numerator:** Exactly **2** numbers counting down from 8: `[8, 7]`
+- **Denominator:** Exactly **2** numbers counting up from 1: `[1, 2]`
 
 > [!TIP]
 > **The Key Mathematical Pattern:**  
-> In **any** combination $C(N, k)$, the larger factorial $(N - k)!$ always cancels out completely!  
+> In **any** combination C(N, k), the larger factorial (N - k)! always cancels out completely!  
 > What is left is:
-> - The top has **$k$ numbers** counting down: $N \times (N - 1) \times (N - 2) \times \dots \times (N - k + 1)$
-> - The bottom has **$k$ numbers** counting up: $1 \times 2 \times 3 \times \dots \times k$
+> - The top has **k numbers** counting down: N * (N - 1) * (N - 2) * ... * (N - k + 1)
+> - The bottom has **k numbers** counting up: 1 * 2 * 3 * ... * k
 
 ---
 
@@ -258,12 +268,12 @@ return fact(m + n - 2) / (fact(m - 1) * fact(n - 1));
 ```
 
 Look at how dangerously fast factorials grow:
-- $10! = 3,628,800$
-- $13! = 6,227,020,800$ $\implies$ **overflows a 32-bit `int`** (max $\approx 2.14 \times 10^9$)
-- $21! \approx 5.1 \times 10^{19}$ $\implies$ **overflows a 64-bit `long`** (max $\approx 9.22 \times 10^{18}$)
+- 10! = 3,628,800
+- 13! = 6,227,020,800 => **overflows a 32-bit `int`** (max ~ 2.14 * 10^9)
+- 21! ~ 5.1 * 10^19 => **overflows a 64-bit `long`** (max ~ 9.22 * 10^18)
 
-If $m = 100$ and $n = 100$, $N = 198$.  
-$198!$ has **over 370 digits**! The computer will overflow and crash into negative values during `fact(198)` before it ever reaches the division sign.
+If m = 100 and n = 100, N = 198.  
+198! has **over 370 digits**! The computer will overflow and crash into negative values during `fact(198)` before it ever reaches the division sign.
 
 ---
 
@@ -282,29 +292,29 @@ Notice that we can split this single fraction into a product of **2 smaller frac
 ```
 
 Look at the two terms:
-- **Term 1:** Numerator $= 8$, Denominator $= 1 \implies 8 / 1$
-- **Term 2:** Numerator $= 7$, Denominator $= 2 \implies 7 / 2$
+- **Term 1:** Numerator = 8, Denominator = 1 => 8 / 1
+- **Term 2:** Numerator = 7, Denominator = 2 => 7 / 2
 
 #### How Do We Generate These Numbers in a `for` Loop?
-Since there are **$k = 2$ terms**, our loop should run **$k$ times**:
+Since there are **k = 2 terms**, our loop should run **k times**:
 ```java
 for (int i = 1; i <= k; i++)
 ```
 
-Now watch how each iteration $i$ generates the exact numbers we need:
+Now watch how each iteration i generates the exact numbers we need:
 
-| Loop Iteration $i$ | Target Numerator | How Formula `(totalSteps - i + 1)` Produces It | Target Denominator | How Formula `i` Produces It | Fraction Formed |
+| Loop Iteration i | Target Numerator | How Formula `(totalSteps - i + 1)` Produces It | Target Denominator | How Formula `i` Produces It | Fraction Formed |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **$i = 1$** | **`8`** | $8 - 1 + 1 = \mathbf{8}$ | **`1`** | $i = \mathbf{1}$ | `8 / 1` |
-| **$i = 2$** | **`7`** | $8 - 2 + 1 = \mathbf{7}$ | **`2`** | $i = \mathbf{2}$ | `7 / 2` |
+| **i = 1** | **`8`** | 8 - 1 + 1 = 8 | **`1`** | i = 1 | `8 / 1` |
+| **i = 2** | **`7`** | 8 - 2 + 1 = 7 | **`2`** | i = 2 | `7 / 2` |
 
 Look at why the numerator formula is `totalSteps - i + 1`:
-- At $i = 1$: `totalSteps - 1 + 1` $= totalSteps$ (starts at the maximum, $8$).
-- At $i = 2$: `totalSteps - 2 + 1` $= totalSteps - 1$ (decreases by 1 to $7$).
-- At $i = 3$: `totalSteps - 3 + 1` $= totalSteps - 2$ (decreases by 1 to $6$, and so on).
+- At i = 1: `totalSteps - 1 + 1` = totalSteps (starts at the maximum, 8).
+- At i = 2: `totalSteps - 2 + 1` = totalSteps - 1 (decreases by 1 to 7).
+- At i = 3: `totalSteps - 3 + 1` = totalSteps - 2 (decreases by 1 to 6, and so on).
 
-It literally counts down: $8, 7, 6, \dots$!  
-Meanwhile, the denominator `i` counts up: $1, 2, 3, \dots$!
+It literally counts down: 8, 7, 6, ...!  
+Meanwhile, the denominator `i` counts up: 1, 2, 3, ...!
 
 ---
 
@@ -326,33 +336,33 @@ public static int uniquePathsCombinatorics(int m, int n) {
 
 ---
 
-#### Step-by-Step State of Variables During Execution ($m = 3, n = 7$):
+#### Step-by-Step State of Variables During Execution (m = 3, n = 7):
 
 Let's watch what the computer memory does line-by-line:
 
 - **Before Loop:**
   `totalSteps = 8`, `k = 2`, `result = 1`
 
-- **Iteration 1 ($i = 1$):**
+- **Iteration 1 (i = 1):**
   - Numerator part: `(totalSteps - i + 1) = (8 - 1 + 1) = 8`
   - Multiplication: `result * 8 = 1 * 8 = 8`
   - Division: `8 / i = 8 / 1 = 8`
   - Memory now holds: `result = 8` (which is `8 / 1`)
 
-- **Iteration 2 ($i = 2$):**
+- **Iteration 2 (i = 2):**
   - Numerator part: `(totalSteps - i + 1) = (8 - 2 + 1) = 7`
   - Multiplication: `result * 7 = 8 * 7 = 56`
   - Division: `56 / i = 56 / 2 = 28`
   - Memory now holds: `result = 28` (which is `(8 * 7) / (1 * 2)`)
 
-- **Loop Terminated ($i = 3 > k$):**
+- **Loop Terminated (i = 3 > k):**
   - Returns `(int) result = 28`!
 
 ---
 
 ### Step 7: A Second Example to Cement the Pattern: C(10, 3)
 
-Suppose we have a grid where $totalSteps = 10$ and $k = 3$:
+Suppose we have a grid where totalSteps = 10 and k = 3:
 ```
 C(10, 3) = 10! / (3! * 7!)
          = (10 * 9 * 8 * [7!]) / ((1 * 2 * 3) * [7!])
@@ -360,10 +370,10 @@ C(10, 3) = 10! / (3! * 7!)
          = (10 / 1) * (9 / 2) * (8 / 3)
 ```
 
-Watch how the loop executes for $k = 3$:
-1. **$i = 1$:** `result = 1 * (10 - 1 + 1) / 1 = 1 * 10 / 1 = 10`
-2. **$i = 2$:** `result = 10 * (10 - 2 + 1) / 2 = 10 * 9 / 2 = 90 / 2 = 45`
-3. **$i = 3$:** `result = 45 * (10 - 3 + 1) / 3 = 45 * 8 / 3 = 360 / 3 = 120`
+Watch how the loop executes for k = 3:
+1. **i = 1:** `result = 1 * (10 - 1 + 1) / 1 = 1 * 10 / 1 = 10`
+2. **i = 2:** `result = 10 * (10 - 2 + 1) / 2 = 10 * 9 / 2 = 90 / 2 = 45`
+3. **i = 3:** `result = 45 * (10 - 3 + 1) / 3 = 45 * 8 / 3 = 360 / 3 = 120`
 
 Final Answer = **120**!
 
@@ -381,18 +391,18 @@ Final Answer = **120**!
 > Notice that **multiplication happens FIRST**, before division!  
 >
 > At step `i`, `result` already represents `C(current, i - 1)`.  
-> When you multiply by the next term, the numerator becomes the product of $i$ **consecutive integers**.  
-> **Universal Math Fact:** The product of any $i$ consecutive integers is **always divisible by $i!$ without any remainder!**  
-> - For $i = 2$: one of any two consecutive numbers is always even (divisible by 2).
-> - For $i = 3$: one of any three consecutive numbers is always divisible by 3.
-> - Therefore, `(result * numerator)` is **guaranteed to be an exact multiple of $i$**.  
+> When you multiply by the next term, the numerator becomes the product of i **consecutive integers**.  
+> **Universal Math Fact:** The product of any i consecutive integers is **always divisible by i! without any remainder!**  
+> - For i = 2: one of any two consecutive numbers is always even (divisible by 2).
+> - For i = 3: one of any three consecutive numbers is always divisible by 3.
+> - Therefore, `(result * numerator)` is **guaranteed to be an exact multiple of i**.  
 > There is **NEVER a fractional remainder**! The division is always 100% exact integer arithmetic.
 
 ---
 
 ## 5. Visual Step-by-Step Decision Trace
 
-Let us trace a $3 \times 7$ grid:
+Let us trace a 3 * 7 grid:
 
 ```
 ========================================================================================
@@ -404,7 +414,7 @@ Row \ Col |   Col 0   |   Col 1   |   Col 2   |   Col 3   |   Col 4   |   Col 5 
 ========================================================================================
 ```
 
-- Total Steps: $(3 - 1) + (7 - 1) = 8$ steps.
+- Total Steps: (3 - 1) + (7 - 1) = 8 steps.
 - Combinatorics: `C(8, 2) = (8 * 7) / (2 * 1) = 28`.
 - Final Destination `dp[2][6]` = **`28`**.
 
@@ -414,11 +424,11 @@ Row \ Col |   Col 0   |   Col 1   |   Col 2   |   Col 3   |   Col 4   |   Col 5 
 
 | Scenario | Values | Expected | Why / How It Behaves |
 |---|---|:---:|---|
-| **Single Cell** | $m = 1, n = 1$ | **`1`** | Robot starts at $(0, 0)$ and is already at $(0, 0)$. Total steps $= 0$. `C(0, 0) = 1`. |
-| **Single Row** | $m = 1, n = 10$ | **`1`** | Robot cannot move Down. Only path is moving Right 9 times. |
-| **Single Column** | $m = 10, n = 1$ | **`1`** | Robot cannot move Right. Only path is moving Down 9 times. |
-| **Symmetric Grid** | $m = 7, n = 3$ | **`28`** | Swapping rows and columns produces identical path counts: `C(8, 2) = C(8, 6) = 28`. |
-| **32-Bit Overflow** | $m = 23, n = 12$ | **`193,536,720`** | Fits in 32-bit signed int, but naive intermediate multiplication overflows unless using 64-bit `long result`. |
+| **Single Cell** | m = 1, n = 1 | **`1`** | Robot starts at (0, 0) and is already at (0, 0). Total steps = 0. `C(0, 0) = 1`. |
+| **Single Row** | m = 1, n = 10 | **`1`** | Robot cannot move Down. Only path is moving Right 9 times. |
+| **Single Column** | m = 10, n = 1 | **`1`** | Robot cannot move Right. Only path is moving Down 9 times. |
+| **Symmetric Grid** | m = 7, n = 3 | **`28`** | Swapping rows and columns produces identical path counts: `C(8, 2) = C(8, 6) = 28`. |
+| **32-Bit Overflow** | m = 23, n = 12 | **`193,536,720`** | Fits in 32-bit signed int, but naive intermediate multiplication overflows unless using 64-bit `long result`. |
 
 ---
 
@@ -426,11 +436,11 @@ Row \ Col |   Col 0   |   Col 1   |   Col 2   |   Col 3   |   Col 4   |   Col 5 
 
 | Approach | Time Complexity | Space Complexity | Pros | Cons | Interview Recommendation |
 |---|---|---|---|---|---|
-| **1. Recursion** | $O(2^{m+n})$ | $O(m + n)$ stack | Direct translation of subproblems. | Exponential TLE; massive overlapping subproblems. | Whiteboard only. |
-| **2. Memoization** | $O(m \cdot n)$ | $O(m \cdot n)$ table + stack | Computes only reachable states. | Call stack recursion overhead. | Good bridge. |
-| **3. Tabulation** | $O(m \cdot n)$ | $O(m \cdot n)$ table | Iterative; easy to reconstruct path. | Allocates full $m \times n$ matrix. | Very standard and safe. |
-| **4. 1D Array Space-Optimized** | $O(m \cdot n)$ | $\mathbf{O(n)}$ | In-place update; minimal allocations. | Cannot easily reconstruct paths. | **Standard DP Gold Standard.** |
-| **5. Combinatorics Math** | $\mathbf{O(\min(m, n))}$ | $\mathbf{O(1)}$ | **Instantaneous calculation; $O(1)$ auxiliary space.** | Breaks if obstacles are added ([Unique Paths II](https://leetcode.com/problems/unique-paths-ii/)). | 🏆 **Interviewer Wow Factor! Mention both DP & Math.** |
+| **1. Recursion** | O(2^(m+n)) | O(m + n) stack | Direct translation of subproblems. | Exponential TLE; massive overlapping subproblems. | Whiteboard only. |
+| **2. Memoization** | O(m * n) | O(m * n) table + stack | Computes only reachable states. | Call stack recursion overhead. | Good bridge. |
+| **3. Tabulation** | O(m * n) | O(m * n) table | Iterative; easy to reconstruct path. | Allocates full m * n matrix. | Very standard and safe. |
+| **4. 1D Array Space-Optimized** | O(m * n) | O(n) | In-place update; minimal allocations. | Cannot easily reconstruct paths. | **Standard DP Gold Standard.** |
+| **5. Combinatorics Math** | O(min(m, n)) | O(1) | **Instantaneous calculation; O(1) auxiliary space.** | Breaks if obstacles are added ([Unique Paths II](https://leetcode.com/problems/unique-paths-ii/)). | 🏆 **Interviewer Wow Factor! Mention both DP & Math.** |
 
 ---
 
@@ -440,17 +450,23 @@ Row \ Col |   Col 0   |   Col 1   |   Col 2   |   Col 3   |   Col 4   |   Col 5 
 - **Twist:** An obstacle grid where `grid[i][j] = 1` represents an obstacle the robot cannot pass through.
 - **Why Combinatorics Breaks:** Obstacles destroy the uniform symmetry of grid paths. `C(m + n - 2, m - 1)` is no longer valid.
 - **Why DP Shines:** Simply add a guard condition:
-  $$\text{if } \text{obstacleGrid}[i][j] == 1 \implies dp[i][j] = 0$$
-  Otherwise: $dp[i][j] = dp[i - 1][j] + dp[i][j - 1]$.
+  ```text
+  if obstacleGrid[i][j] == 1 => dp[i][j] = 0
+  ```
+  Otherwise: dp[i][j] = dp[i - 1][j] + dp[i][j - 1].
 
 ### Follow-Up 2: Minimum Path Sum (LeetCode 64)
 - **Twist:** Each cell has a non-negative weight. Find a path from top-left to bottom-right that minimizes the sum of numbers along its path.
-- **Transition:** Instead of summing paths ($+$), take the minimum path cost ($\min$):
-  $$dp[i][j] = \text{grid}[i][j] + \min\big(dp[i - 1][j],\; dp[i][j - 1]\big)$$
+- **Transition:** Instead of summing paths (+), take the minimum path cost (min):
+  ```text
+  dp[i][j] = grid[i][j] + min(dp[i - 1][j], dp[i][j - 1])
+  ```
 
 ### Follow-Up 3: What if Diagonal Moves are Allowed (King's Moves)?
 - If the robot can move **DOWN**, **RIGHT**, and **DIAGONALLY DOWN-RIGHT**:
-  $$dp[i][j] = dp[i - 1][j] + dp[i][j - 1] + dp[i - 1][j - 1]$$
+  ```text
+  dp[i][j] = dp[i - 1][j] + dp[i][j - 1] + dp[i - 1][j - 1]
+  ```
   These counts are the famous **Delannoy numbers**!
 
 ---

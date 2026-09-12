@@ -11,11 +11,11 @@
 
 | Dimension | Specification |
 | :--- | :--- |
-| **1. Search Space** | First Occurrence: `low = 0, high = nums.length` (half-open $[0, n)$). Last Occurrence: `low = 0, high = nums.length - 1` (closed $[0, n - 1]$). |
-| **2. Monotonic Predicate** | **First Position:** $nums[mid] \ge target$ (`F F F [T] T T`). <br>**Last Position:** $nums[mid] \le target$ (`T T T [T] F F`). |
+| **1. Search Space** | First Occurrence: `low = 0, high = nums.length` (half-open [0, n)). Last Occurrence: `low = 0, high = nums.length - 1` (closed [0, n - 1]). |
+| **2. Monotonic Predicate** | **First Position:** nums[mid] >= target (`F F F [T] T T`). <br>**Last Position:** nums[mid] <= target (`T T T [T] F F`). |
 | **3. Target Type** | **Dual Boundary Search:** First True for start index, Last True for end index. |
-| **4. Boundary Invariant** | **First:** When $nums[mid] \ge target$, $mid$ could be the first occurrence $\implies high = mid$. When $< target$, $low = mid + 1$.<br>**Last:** When $nums[mid] \le target$, $mid$ could be the last occurrence $\implies low = mid + 1$. When $> target$, $high = mid - 1$. |
-| **5. Edge Cases & Hazards** | Empty array ($nums = []$), target not in array, target smaller than all, target larger than all, array of identical elements. |
+| **4. Boundary Invariant** | **First:** When nums[mid] >= target, mid could be the first occurrence => high = mid. When < target, low = mid + 1.<br>**Last:** When nums[mid] <= target, mid could be the last occurrence => low = mid + 1. When > target, high = mid - 1. |
+| **5. Edge Cases & Hazards** | Empty array (nums = []), target not in array, target smaller than all, target larger than all, array of identical elements. |
 
 ---
 
@@ -25,11 +25,13 @@
 > This problem is universally considered the foundational interview test for boundary binary search.
 > 
 > Interviewers use this to evaluate whether you understand how to navigate duplicate values. In an array with duplicates, exact match binary search (`nums[mid] == target`) lands arbitrarily on *any* index containing `target`. To find the boundaries, you must discard the exact hit and ask:
-> * *"Can there be an occurrence further to the left?"* $\implies$ search left ($high = mid$ or $high = mid - 1$).
-> * *"Can there be an occurrence further to the right?"* $\implies$ search right ($low = mid + 1$).
+> * *"Can there be an occurrence further to the left?"* => search left (high = mid or high = mid - 1).
+> * *"Can there be an occurrence further to the right?"* => search right (low = mid + 1).
 > 
 > Once you master this, computing the total count of occurrences becomes trivial:
-> $$\text{count}(target) = \text{last} - \text{first} + 1$$
+> ```text
+> count(target) = last - first + 1
+> ```
 
 ---
 
@@ -39,7 +41,7 @@ Given an array of integers `nums` sorted in non-decreasing order, find the start
 
 If `target` is not found in the array, return `[-1, -1]`.
 
-You must write an algorithm with **$O(\log n)$ runtime complexity**.
+You must write an algorithm with **O(log n) runtime complexity**.
 
 ### Example 1
 ```text
@@ -60,10 +62,10 @@ Output: [-1, -1]
 ```
 
 ### Constraints
-* $0 \le \text{nums.length} \le 10^5$
-* $-10^9 \le \text{nums}[i] \le 10^9$
+* 0 <= nums.length <= 10^5
+* -10^9 <= nums[i] <= 10^9
 * `nums` is a non-decreasing array.
-* $-10^9 \le \text{target} \le 10^9$
+* -10^9 <= target <= 10^9
 
 ---
 
@@ -72,7 +74,7 @@ Output: [-1, -1]
 In sorted array `[5, 7, 7, 8, 8, 10]` with `target = 8`:
 
 ### Boundary 1: Finding the First Position (`findFirst`)
-We convert the array into the monotonic boolean predicate: **$nums[i] \ge 8$**
+We convert the array into the monotonic boolean predicate: **nums[i] >= 8**
 
 ```text
 Index:     0    1    2    3    4    5
@@ -81,14 +83,14 @@ nums >= 8: F    F    F    T    T    T
                           ↑
                       First True (Index 3)
 ```
-* If $nums[mid] < target$, the target cannot be at or to the left of $mid \implies low = mid + 1$.
-* If $nums[mid] \ge target$, $mid$ could be our answer $\implies high = mid$.
-* Search space contracts until $low == high$.
+* If nums[mid] < target, the target cannot be at or to the left of mid => low = mid + 1.
+* If nums[mid] >= target, mid could be our answer => high = mid.
+* Search space contracts until low == high.
 
 ---
 
 ### Boundary 2: Finding the Last Position (`findLast`)
-We convert the array into the monotonic boolean predicate: **$nums[i] \le 8$**
+We convert the array into the monotonic boolean predicate: **nums[i] <= 8**
 
 ```text
 Index:     0    1    2    3    4    5
@@ -97,9 +99,9 @@ nums <= 8: T    T    T    T    T    F
                                ↑
                            Last True (Index 4)
 ```
-* If $nums[mid] \le target$, $mid$ could be our answer, but there might be a later occurrence $\implies low = mid + 1$.
-* If $nums[mid] > target$, $mid$ is strictly too large $\implies high = mid - 1$.
-* When the loop `while (low <= high)` terminates, `high` lands exactly on the last index $\le target$.
+* If nums[mid] <= target, mid could be our answer, but there might be a later occurrence => low = mid + 1.
+* If nums[mid] > target, mid is strictly too large => high = mid - 1.
+* When the loop `while (low <= high)` terminates, `high` lands exactly on the last index <= target.
 
 ---
 
@@ -139,8 +141,8 @@ class Solution {
 
 ### Invariant Analysis
 1. **Half-Open vs. Closed Ranges:**
-   * In `findFirst`, you chose the **half-open interval $[0, n)$** (`high = nums.length`, `while (low < high)`). When $nums = []$, $low = 0, high = 0$, the loop skips immediately and `high == nums.length` evaluates to `0 == 0` (true), safely returning `-1` without index out-of-bounds!
-   * In `findLast`, you chose the **closed interval $[0, n - 1]$** (`while (low <= high)`). When $nums = []$, $high = -1$, loop skips, and `high == -1` evaluates to true, returning `-1`.
+   * In `findFirst`, you chose the **half-open interval [0, n)** (`high = nums.length`, `while (low < high)`). When nums = [], low = 0, high = 0, the loop skips immediately and `high == nums.length` evaluates to `0 == 0` (true), safely returning `-1` without index out-of-bounds!
+   * In `findLast`, you chose the **closed interval [0, n - 1]** (`while (low <= high)`). When nums = [], high = -1, loop skips, and `high == -1` evaluates to true, returning `-1`.
 2. **Two Clean Boundary Checks:**
    * `findFirst`: Checks `high == nums.length` (target exceeds all elements) and `nums[high] != target` (target absent).
    * `findLast`: Checks `high == -1` (target smaller than all elements) and `nums[high] != target` (target absent).
@@ -159,16 +161,16 @@ return new int[]{first, last};
 ## 4. All Alternative & Optimal Implementations
 
 ### Approach 1: User's Dual Template (Separate First & Last Helpers)
-* **Time Complexity:** $2 \times O(\log n) = O(\log n)$
-* **Space Complexity:** $O(1)$ auxiliary
+* **Time Complexity:** 2 * O(log n) = O(log n)
+* **Space Complexity:** O(1) auxiliary
 * **Pros:** Directly illustrates both First True (`low < high`) and Last True (`low <= high`) boundary mechanics.
 
 ---
 
 ### Approach 2: The Unified `lowerBound` Helper (C++ STL Idiom)
 Instead of writing two different binary search functions, we can reuse a single `lowerBound(nums, val)` function:
-* $\text{first} = \text{lowerBound}(nums, target)$ (First element $\ge target$)
-* $\text{last} = \text{lowerBound}(nums, target + 1) - 1$ (One position before the first element $\ge target + 1$)
+* first = lowerBound(nums, target) (First element >= target)
+* last = lowerBound(nums, target + 1) - 1 (One position before the first element >= target + 1)
 
 ```java
 class SolutionUnified {
@@ -229,7 +231,7 @@ public int findBound(int[] nums, int target, boolean isFirst) {
 
 ---
 
-### Approach 4: Linear Scan Baseline ($O(n)$ Time)
+### Approach 4: Linear Scan Baseline (O(n) Time)
 ```java
 public int[] searchRangeLinear(int[] nums, int target) {
     int first = -1, last = -1;
@@ -249,20 +251,20 @@ public int[] searchRangeLinear(int[] nums, int target) {
 
 | Approach | Time Complexity | Space Complexity | Code Simplicity | Robustness | Interview Verdict |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1. User Dual Template** | $O(\log n)$ | $O(1)$ | Moderate (2 methods) | High | **Excellent; clearly derives invariants** |
-| **2. Unified `lowerBound`** | $O(\log n)$ | $O(1)$ | **Highest (1 helper)** | High | **Top Google/Meta recommendation** |
-| **3. Candidate Retention** | $O(\log n)$ | $O(1)$ | Good (1 helper) | High | Very intuitive to explain |
-| **4. Linear Scan** | $O(n)$ | $O(1)$ | High | High | Fails $O(\log n)$ requirement |
+| **1. User Dual Template** | O(log n) | O(1) | Moderate (2 methods) | High | **Excellent; clearly derives invariants** |
+| **2. Unified `lowerBound`** | O(log n) | O(1) | **Highest (1 helper)** | High | **Top Google/Meta recommendation** |
+| **3. Candidate Retention** | O(log n) | O(1) | Good (1 helper) | High | Very intuitive to explain |
+| **4. Linear Scan** | O(n) | O(1) | High | High | Fails O(log n) requirement |
 
 ---
 
 ## 6. Interview Follow-Up Questions
 
-### Q1: How do you count the number of occurrences of `target` in $O(\log n)$?
-* **Answer:** Find boundaries using `searchRange`. If `first == -1`, count is 0; otherwise, $\text{count} = \text{last} - \text{first} + 1$.
+### Q1: How do you count the number of occurrences of `target` in O(log n)?
+* **Answer:** Find boundaries using `searchRange`. If `first == -1`, count is 0; otherwise, count = last - first + 1.
 
 ### Q2: What if the array contains duplicate floating-point numbers (`double[]`)?
-* **Answer:** We cannot use `target + 1` for upper bound because floats are continuous! Instead, we must use a strict upper bound predicate: $nums[mid] > target$, or an epsilon threshold: $|nums[mid] - target| < 10^{-7}$.
+* **Answer:** We cannot use `target + 1` for upper bound because floats are continuous! Instead, we must use a strict upper bound predicate: nums[mid] > target, or an epsilon threshold: |nums[mid] - target| < 10^(-7).
 
-### Q3: What if $nums$ is an unbounded infinite stream?
-* **Answer:** Use **Exponential Search** to double bounds ($high = 1, 2, 4, 8, \dots$) until $nums[high] \ge target$, then run boundary binary search within $[high / 2, high]$.
+### Q3: What if nums is an unbounded infinite stream?
+* **Answer:** Use **Exponential Search** to double bounds (high = 1, 2, 4, 8, ...) until nums[high] >= target, then run boundary binary search within [high / 2, high].

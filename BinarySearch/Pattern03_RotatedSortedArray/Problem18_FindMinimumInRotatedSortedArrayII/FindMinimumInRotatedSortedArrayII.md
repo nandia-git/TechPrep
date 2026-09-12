@@ -16,7 +16,7 @@
 | **2. Anchor for Comparison** | Compares `nums[mid]` against both `nums[low]` and `nums[high]`. | Anchors strictly against `nums[high]`. |
 | **3. Duplicate Deadlock Handling** | If `nums[low] == nums[mid] == nums[high]`, contracts both ends: `low++; high--;`. Then evaluates partial equality (`nums[mid] == nums[high]` vs `nums[low] == nums[mid]`). | If `nums[mid] == nums[high]`, decrements `high--` unconditionally. |
 | **4. Invariant & Target Type** | Finds the minimum element (inflection point) using `while (low < high)` returning `nums[high]`. | Finds the minimum element using `while (low < high)` returning `nums[low]`. |
-| **5. Edge Cases & Complexity Hazard** | All elements identical (`[1, 1, 1, 1, 1]`) degrades to $O(n)$; array with 1 or 2 elements; unrotated array with duplicates; negative numbers. | Same $O(n)$ worst-case degradation when duplicates dominate. |
+| **5. Edge Cases & Complexity Hazard** | All elements identical (`[1, 1, 1, 1, 1]`) degrades to O(n); array with 1 or 2 elements; unrotated array with duplicates; negative numbers. | Same O(n) worst-case degradation when duplicates dominate. |
 
 ---
 
@@ -25,8 +25,8 @@
 > **The Duplicate Anchor Dilemma: Why `high--` is 100% Mathematically Sound**  
 >
 > In **LC 153 (Unique Elements)**, comparing `nums[mid]` against `nums[high]` was black and white:
-> - If `nums[mid] > nums[high]`: Cliff is strictly to the right $\implies low = mid + 1$.
-> - If `nums[mid] < nums[high]`: Cliff is strictly to the left (or array unrotated) $\implies high = mid$.
+> - If `nums[mid] > nums[high]`: Cliff is strictly to the right => low = mid + 1.
+> - If `nums[mid] < nums[high]`: Cliff is strictly to the left (or array unrotated) => high = mid.
 >
 > But what if **`nums[mid] == nums[high]`**?
 > Consider:
@@ -38,14 +38,16 @@
 > **We cannot discard either half.**
 >
 > However, observe this profound truth:
-> $$\text{nums}[mid] == \text{nums}[high]$$
+> ```text
+> nums[mid] == nums[high]
+> ```
 > - What if the element at index `high` **is** the minimum element in the entire array?
 >   Even if `nums[high]` is the minimum, **index `mid` also holds that exact same minimum value!**
 > - What if the minimum element is strictly smaller than `nums[high]`?
 >   Then `nums[high]` is definitely NOT the minimum.
 >
 > In **both** cases, index `high` is **completely redundant**!  
-> Dropping index `high` (`high--`) will **never** lose the minimum value because index `mid` (where $mid < high$) guarantees the value is preserved!
+> Dropping index `high` (`high--`) will **never** lose the minimum value because index `mid` (where mid < high) guarantees the value is preserved!
 >
 > Therefore, whenever `nums[mid] == nums[high]`:
 > Simply decrement: **`high--;`**
@@ -56,7 +58,7 @@
 
 ## 1. Problem Statement
 
-Suppose an array of length $n$ sorted in ascending order is rotated between $1$ and $n$ times.
+Suppose an array of length n sorted in ascending order is rotated between 1 and n times.
 
 Given the sorted rotated array `nums` that **may contain duplicates**, return the **minimum element** of this array.
 
@@ -81,10 +83,10 @@ Output: 1
 ```
 
 ### Constraints
-- $n == \text{nums.length}$
-- $1 \le n \le 5000$
-- $-5000 \le \text{nums}[i] \le 5000$
-- `nums` is sorted and rotated between $1$ and $n$ times.
+- n == nums.length
+- 1 <= n <= 5000
+- -5000 <= nums[i] <= 5000
+- `nums` is sorted and rotated between 1 and n times.
 
 ---
 
@@ -181,13 +183,13 @@ Result: nums[2] = 1.
 
 | Problem | Duplicates? | Invariant | Worst-Case Time | Average Time | Space |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **LC 153** | No (Unique) | `nums[mid] > nums[high] ? low=mid+1 : high=mid` | **$O(\log n)$** | $O(\log n)$ | $O(1)$ |
-| **LC 154** | **Yes** | `nums[mid] == nums[high] ? high-- : ...` | **$O(n)$** | $\mathbf{O(\log n)}$ | $O(1)$ |
+| **LC 153** | No (Unique) | `nums[mid] > nums[high] ? low=mid+1 : high=mid` | **O(log n)** | O(log n) | O(1) |
+| **LC 154** | **Yes** | `nums[mid] == nums[high] ? high-- : ...` | **O(n)** | O(log n) | O(1) |
 
 > **Interview Follow-up Question:**  
-> *"Why can no algorithm guarantee $O(\log n)$ worst-case time when duplicates are allowed?"*  
+> *"Why can no algorithm guarantee O(log n) worst-case time when duplicates are allowed?"*  
 > **Answer:**  
-> In an array like `[2, 2, 2, 2, 0, 2, 2]` vs `[2, 2, 2, 2, 2, 2, 2]`, the minimum could be hidden at ANY position surrounded entirely by `2`s. In the worst case, any algorithm must inspect $O(n)$ elements to confirm whether a strictly smaller element exists.
+> In an array like `[2, 2, 2, 2, 0, 2, 2]` vs `[2, 2, 2, 2, 2, 2, 2]`, the minimum could be hidden at ANY position surrounded entirely by `2`s. In the worst case, any algorithm must inspect O(n) elements to confirm whether a strictly smaller element exists.
 
 ---
 
@@ -195,6 +197,6 @@ Result: nums[2] = 1.
 
 | Approach | Logic | Worst-Case Scenario | Space | Interview Rating |
 | :--- | :--- | :--- | :--- | :--- |
-| **Linear Scan** | Scan whole array for minimum | $O(n)$ always | $O(1)$ | Reject ($O(\log n)$ expected on average). |
-| **User's Contraction** | 3-way check + plateau jump | $O(n)$ on all-identical | $O(1)$ | ⭐ **Excellent structural reasoning.** |
-| **Canonical `high--`** | 3 clean branches with `high--` | $O(n)$ on all-identical | $O(1)$ | 🏆 **Gold Standard for Interviews.** |
+| **Linear Scan** | Scan whole array for minimum | O(n) always | O(1) | Reject (O(log n) expected on average). |
+| **User's Contraction** | 3-way check + plateau jump | O(n) on all-identical | O(1) | ⭐ **Excellent structural reasoning.** |
+| **Canonical `high--`** | 3 clean branches with `high--` | O(n) on all-identical | O(1) | 🏆 **Gold Standard for Interviews.** |

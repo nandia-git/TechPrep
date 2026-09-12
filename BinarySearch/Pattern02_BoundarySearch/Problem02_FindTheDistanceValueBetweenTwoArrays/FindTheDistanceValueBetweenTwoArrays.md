@@ -30,12 +30,16 @@
 Given two integer arrays `arr1` and `arr2`, and the integer `d`, return the **distance value** between the two arrays.
 
 The **distance value** is defined as the number of elements `arr1[i]` such that there is **not** any element `arr2[j]` where:
-$$|arr1[i] - arr2[j]| \le d$$
+```text
+|arr1[i] - arr2[j]| <= d
+```
 
-Equivalently: For each element $a \in arr1$, check whether **any** element in $arr2$ falls inside the closed interval:
-$$[a - d, a + d]$$
-* If **no** element of $arr2$ falls in this range, $a$ is **valid** and adds $+1$ to the distance value.
-* If **at least one** element of $arr2$ falls in this range, $a$ is **invalid** (disqualified).
+Equivalently: For each element a in arr1, check whether **any** element in arr2 falls inside the closed interval:
+```text
+[a - d, a + d]
+```
+* If **no** element of arr2 falls in this range, a is **valid** and adds +1 to the distance value.
+* If **at least one** element of arr2 falls in this range, a is **invalid** (disqualified).
 
 ---
 
@@ -88,20 +92,24 @@ Explanation: Only arr1[2] = 100 is valid.
 ---
 
 ### Constraints
-* $1 \le arr1.length, arr2.length \le 500$
-* $-1000 \le arr1[i], arr2[j] \le 1000$
-* $0 \le d \le 100$
+* 1 <= arr1.length, arr2.length <= 500
+* -1000 <= arr1[i], arr2[j] <= 1000
+* 0 <= d <= 100
 
 ---
 
 # 2. Core Mental Model
 
 ### Algebraic Reformulation: Interval Membership
-The condition $|a - b| \le d$ means:
-$$-d \le b - a \le d \iff a - d \le b \le a + d$$
+The condition |a - b| <= d means:
+```text
+-d <= b - a <= d <=> a - d <= b <= a + d
+```
 
-Thus, for each $a \in arr1$, we define a **forbidden zone**:
-$$\text{Forbidden Zone}(a) = [a - d, \;\; a + d]$$
+Thus, for each a in arr1, we define a **forbidden zone**:
+```text
+Forbidden Zone(a) = [a - d, a + d]
+```
 
 ```text
               Forbidden Zone for a: [a - d, a + d]
@@ -117,32 +125,32 @@ $$\text{Forbidden Zone}(a) = [a - d, \;\; a + d]$$
 
 ### Pattern A: User's Dual Binary Search (Closest Left & Closest Right)
 
-If $arr2$ is sorted, we only need to check the **two elements closest to $a$**:
-1. **Largest element $< a$ (`findLower`):**
-   * Predicate: $arr2[mid] < a$ (Pattern: `T T T F F`, LAST TRUE).
-   * Result: `high` points to the closest element strictly smaller than $a$.
-   * If this element satisfies $a - \text{lower} \le d$, it falls into the forbidden zone!
-2. **Smallest element $\ge a$ (`findHigher`):**
-   * Predicate: $arr2[mid] \ge a$ (Pattern: `F F F T T`, FIRST TRUE).
-   * Result: `low` points to the closest element greater than or equal to $a$.
-   * If this element satisfies $\text{higher} - a \le d$, it falls into the forbidden zone!
+If arr2 is sorted, we only need to check the **two elements closest to a**:
+1. **Largest element < a (`findLower`):**
+   * Predicate: arr2[mid] < a (Pattern: `T T T F F`, LAST TRUE).
+   * Result: `high` points to the closest element strictly smaller than a.
+   * If this element satisfies a - lower <= d, it falls into the forbidden zone!
+2. **Smallest element >= a (`findHigher`):**
+   * Predicate: arr2[mid] >= a (Pattern: `F F F T T`, FIRST TRUE).
+   * Result: `low` points to the closest element greater than or equal to a.
+   * If this element satisfies higher - a <= d, it falls into the forbidden zone!
 
-If **neither** neighbor falls in the forbidden zone, then no other element in $arr2$ can possibly fall in it either (because all other elements are even further away).
+If **neither** neighbor falls in the forbidden zone, then no other element in arr2 can possibly fall in it either (because all other elements are even further away).
 
 ---
 
 ### Pattern B: Single Binary Search (Direct Range Query)
 
-Instead of two binary searches, a single binary search finding the insertion point of $a - d$ in $arr2$ is sufficient:
-* Find the first element $arr2[mid] \ge a - d$.
-* If that element exists and is $\le a + d$, then it lies in $[a - d, a + d]$ $\implies$ Disqualified!
-* Otherwise, no element lies in the range $\implies$ Valid!
+Instead of two binary searches, a single binary search finding the insertion point of a - d in arr2 is sufficient:
+* Find the first element arr2[mid] >= a - d.
+* If that element exists and is <= a + d, then it lies in [a - d, a + d] => Disqualified!
+* Otherwise, no element lies in the range => Valid!
 
 ---
 
-### Pattern C: Frequency / Prefix Sum Array ($O(m + n)$, 0ms)
+### Pattern C: Frequency / Prefix Sum Array (O(m + n), 0ms)
 
-Since values are bounded ($-1000 \le x \le 1000$), we can mark presence of $arr2$ elements in an array and compute a prefix sum. Checking if any element exists in $[a - d, a + d]$ becomes an **$O(1)$ Range Sum Query**!
+Since values are bounded (-1000 <= x <= 1000), we can mark presence of arr2 elements in an array and compute a prefix sum. Checking if any element exists in [a - d, a + d] becomes an **O(1) Range Sum Query**!
 
 ---
 
@@ -223,13 +231,13 @@ class Solution {
 ### Invariants and Mechanics:
 1. **`findLower` (LAST TRUE):**
    * Predicate: `arr[mid] < a`.
-   * When `arr[mid] < a`: `mid` is a valid candidate; we check right $\implies low = mid + 1$.
-   * When `arr[mid] >= a`: `mid` is too large; we check left $\implies high = mid - 1$.
+   * When `arr[mid] < a`: `mid` is a valid candidate; we check right => low = mid + 1.
+   * When `arr[mid] >= a`: `mid` is too large; we check left => high = mid - 1.
    * At loop termination, `high` is at the last index where `arr[high] < a`. If `high < 0`, no such element exists, and sentinel `Integer.MIN_VALUE` avoids false disqualification.
 2. **`findHigher` (FIRST TRUE):**
    * Predicate: `arr[mid] >= a`.
-   * When `arr[mid] >= a`: `mid` is a valid candidate; we check left $\implies high = mid - 1$.
-   * When `arr[mid] < a`: `mid` is too small; we check right $\implies low = mid + 1$.
+   * When `arr[mid] >= a`: `mid` is a valid candidate; we check left => high = mid - 1.
+   * When `arr[mid] < a`: `mid` is too small; we check right => low = mid + 1.
    * At loop termination, `low` points to the first index where `arr[low] >= a`. If `low == arr.length`, no such element exists, and sentinel `Integer.MAX_VALUE` avoids false disqualification.
 
 ---
@@ -238,29 +246,29 @@ class Solution {
 
 1. **Sentinels vs False Triggers:**
    * If `findLower` returns `Integer.MIN_VALUE` and we did not check `lower != Integer.MIN_VALUE`, `a - lower` would overflow to a negative number or trigger arithmetic bugs. The guard condition is strictly necessary.
-2. **Exact Equality ($a == b$):**
-   * If $a$ exists in $arr2$, $|a - b| = 0 \le d$ for any $d \ge 0$.
-   * `findHigher` will return $a$ (since $arr[mid] \ge a$), giving `higher - a = 0 <= d`, correctly disqualifying $a$.
-3. **$d = 0$:**
-   * Only exact matches disqualify $a$. Both `findLower` and `findHigher` handle $d = 0$ flawlessly.
-4. **All Elements of $arr2$ are on one side of $a$:**
-   * If all elements in $arr2$ are $> a$: `findLower` returns `MIN_VALUE`, and only `findHigher` is evaluated.
-   * If all elements in $arr2$ are $< a$: `findHigher` returns `MAX_VALUE`, and only `findLower` is evaluated.
+2. **Exact Equality (a == b):**
+   * If a exists in arr2, |a - b| = 0 <= d for any d >= 0.
+   * `findHigher` will return a (since arr[mid] >= a), giving `higher - a = 0 <= d`, correctly disqualifying a.
+3. **d = 0:**
+   * Only exact matches disqualify a. Both `findLower` and `findHigher` handle d = 0 flawlessly.
+4. **All Elements of arr2 are on one side of a:**
+   * If all elements in arr2 are > a: `findLower` returns `MIN_VALUE`, and only `findHigher` is evaluated.
+   * If all elements in arr2 are < a: `findHigher` returns `MAX_VALUE`, and only `findLower` is evaluated.
 
 ---
 
 # 5. All Alternative & Optimal Solutions
 
 ### Approach 1: User's Dual Binary Search
-* **Time Complexity:** $O(m \log m + n \log m)$
-* **Space Complexity:** $O(1)$ auxiliary
+* **Time Complexity:** O(m log m + n log m)
+* **Space Complexity:** O(1) auxiliary
 * Clean separation of left and right neighbors.
 
 ---
 
-### Approach 2: Single Binary Search per Element ($O(m \log m + n \log m)$ — Cleanest)
+### Approach 2: Single Binary Search per Element (O(m log m + n log m) — Cleanest)
 
-Instead of two binary searches, search for whether any element falls into $[a - d, a + d]$ directly:
+Instead of two binary searches, search for whether any element falls into [a - d, a + d] directly:
 
 ```java
 public int findTheDistanceValueSingleBS(int[] arr1, int[] arr2, int d) {
@@ -295,10 +303,10 @@ private boolean hasElementInRange(int[] arr, int from, int to) {
 
 ---
 
-### Approach 3: Two Pointers with Both Arrays Sorted ($O(n \log n + m \log m)$ Time, $O(1)$ Space)
+### Approach 3: Two Pointers with Both Arrays Sorted (O(n log n + m log m) Time, O(1) Space)
 
-Sort both arrays. Since both are ascending, maintain pointer $j$ in $arr2$:
-Advance $j$ while $arr2[j] < a - d$. If $arr2[j] \le a + d$, $a$ is disqualified.
+Sort both arrays. Since both are ascending, maintain pointer j in arr2:
+Advance j while arr2[j] < a - d. If arr2[j] <= a + d, a is disqualified.
 
 ```java
 public int findTheDistanceValueTwoPointers(int[] arr1, int[] arr2, int d) {
@@ -327,27 +335,31 @@ public int findTheDistanceValueTwoPointers(int[] arr1, int[] arr2, int d) {
 
 ---
 
-### Approach 4: Prefix Sum / Direct Array ($O(m + n)$ Time, $O(R)$ Space — 0ms Fastest)
+### Approach 4: Prefix Sum / Direct Array (O(m + n) Time, O(R) Space — 0ms Fastest)
 
 #### The Core Intuition: Why Prefix Sums?
-For every element $a \in arr1$, we want to answer one simple question:
-> *"Does $arr2$ contain **any** numbers between $L = a - d$ and $R = a + d$?"*
+For every element a in arr1, we want to answer one simple question:
+> *"Does arr2 contain **any** numbers between L = a - d and R = a + d?"*
 
 In other words:
-$$\text{Count how many numbers in } arr2 \text{ satisfy } (a - d) \le x \le (a + d)$$
-* If $\text{count} > 0 \implies$ At least one element is within distance $d$ $\implies a$ is **invalid**.
-* If $\text{count} == 0 \implies$ No element is within distance $d$ $\implies a$ is **valid (+1)**.
+```text
+Count how many numbers in arr2 satisfy (a - d) <= x <= (a + d)
+```
+* If count > 0 => At least one element is within distance d => a is **invalid**.
+* If count == 0 => No element is within distance d => a is **valid (+1)**.
 
-Normally, checking how many numbers fall in a range requires a loop. But with a **Prefix Sum Array**, **any range count query can be answered in $O(1)$ instantaneous time!**
+Normally, checking how many numbers fall in a range requires a loop. But with a **Prefix Sum Array**, **any range count query can be answered in O(1) instantaneous time!**
 
 ---
 
 #### Step 1: The Frequency (Bucket) Array & The Negative Offset Problem
-Since the problem constraints state that $-1000 \le arr[i] \le 1000$, the numbers can be negative.
+Since the problem constraints state that -1000 <= arr[i] <= 1000, the numbers can be negative.
 In Java, array indices cannot be negative (e.g. `count[-5]` throws `ArrayIndexOutOfBoundsException`).
 
-To fix this, we shift every value by **$+1000$** (`OFFSET = 1000`):
-$$\text{Index} = \text{Value} + 1000$$
+To fix this, we shift every value by **+1000** (`OFFSET = 1000`):
+```text
+Index = Value + 1000
+```
 
 | Original Value | Mapped Array Index |
 | :---: | :---: |
@@ -357,29 +369,33 @@ $$\text{Index} = \text{Value} + 1000$$
 | `+5` | `5 + 1000 = 1005` |
 | `+1000` (Maximum) | `1000 + 1000 = 2000` |
 
-Total indices needed: from $0$ to $2000$ $\implies$ Array size `MAX = 2001`.
+Total indices needed: from 0 to 2000 => Array size `MAX = 2001`.
 
-We populate `count[x + OFFSET]++` for every element in $arr2$.
+We populate `count[x + OFFSET]++` for every element in arr2.
 
 ---
 
 #### Step 2: What is the Prefix Sum Array?
 Suppose we have a frequency array `count`.  
-A **Prefix Sum array** `prefix` stores the cumulative count of elements from the beginning up to index $i$:
-$$\text{prefix}[k] = \sum_{j = 0}^{k - 1} \text{count}[j] = \text{total elements with mapped index } < k$$
+A **Prefix Sum array** `prefix` stores the cumulative count of elements from the beginning up to index i:
+```text
+prefix[k] = sum (from j = 0 to k - 1) count[j] = total elements with mapped index < k
+```
 
 With this array:
-$$\text{Total elements in range } [\text{left}, \text{right}] = \text{prefix}[\text{right} + 1] - \text{prefix}[\text{left}]$$
+```text
+Total elements in range [left, right] = prefix[right + 1] - prefix[left]
+```
 
-This gives the exact count in **one subtraction ($O(1)$)**!
+This gives the exact count in **one subtraction (O(1))**!
 
 ---
 
 #### Step 3: Concrete Step-by-Step Walkthrough with Small Numbers
 
-Suppose for illustration that values are between $-2$ and $+3$, with `OFFSET = 2`:
-* Let $arr2 = [-1, 2, 2]$
-* Let query $a = 1, d = 1 \implies$ Forbidden zone is $[a - d, a + d] = [1 - 1, 1 + 1] = [0, 2]$.
+Suppose for illustration that values are between -2 and +3, with `OFFSET = 2`:
+* Let arr2 = [-1, 2, 2]
+* Let query a = 1, d = 1 => Forbidden zone is [a - d, a + d] = [1 - 1, 1 + 1] = [0, 2].
 
 **1. Build the Frequency Array (`count`):**
 ```text
@@ -402,21 +418,23 @@ prefix[k]:      [ 0,   0,   1,   1,   1,   3,   3 ]
                        └────────────────────────── count up to index 0 (0)
 ```
 
-**3. Query the Forbidden Range $[0, 2]$:**
+**3. Query the Forbidden Range [0, 2]:**
 * Mapped range: 
-  * $\text{left} = 0 + 2 = 2$
-  * $\text{right} = 2 + 2 = 4$
+  * left = 0 + 2 = 2
+  * right = 2 + 2 = 4
 * Query formula:
-  $$\text{Elements in } [2, 4] = \text{prefix}[4 + 1] - \text{prefix}[2] = \text{prefix}[5] - \text{prefix}[2] = 3 - 1 = 2$$
-* Result: There are **2 elements** of $arr2$ in $[0, 2]$ (namely the two `2`s).
-* Since $2 > 0$, $a = 1$ is **disqualified**!
+  ```text
+  Elements in [2, 4] = prefix[4 + 1] - prefix[2] = prefix[5] - prefix[2] = 3 - 1 = 2
+  ```
+* Result: There are **2 elements** of arr2 in [0, 2] (namely the two `2`s).
+* Since 2 > 0, a = 1 is **disqualified**!
 
 ---
 
 #### Step 4: Why `Math.max` and `Math.min` Clamping?
-If $a = -1000$ and $d = 50$, then $a - d = -1050$.
-Mapped to index: $-1050 + 1000 = -50$ (negative index!).
-Since the problem constraints guarantee that no numbers in $arr2$ are smaller than $-1000$, any value below $-1000$ has $0$ elements.
+If a = -1000 and d = 50, then a - d = -1050.
+Mapped to index: -1050 + 1000 = -50 (negative index!).
+Since the problem constraints guarantee that no numbers in arr2 are smaller than -1000, any value below -1000 has 0 elements.
 Therefore, we safely clamp the range:
 ```java
 int left = Math.max(0, a - d + OFFSET);
@@ -464,17 +482,17 @@ public int findTheDistanceValuePrefixSum(int[] arr1, int[] arr2, int d) {
 
 #### Complexity Analysis:
 * **Time Complexity:**
-  * Building `count`: $O(m)$
-  * Building `prefix`: $O(R)$ where $R = 2001$
-  * Answering $n$ queries: $n \times O(1) = O(n)$
-  * **Total Time:** $O(m + n + R) \approx O(m + n)$ (Runs in **0ms** on LeetCode!)
-* **Space Complexity:** $O(R) = O(2001) = O(1)$ constant auxiliary space.
+  * Building `count`: O(m)
+  * Building `prefix`: O(R) where R = 2001
+  * Answering n queries: n * O(1) = O(n)
+  * **Total Time:** O(m + n + R) ~ O(m + n) (Runs in **0ms** on LeetCode!)
+* **Space Complexity:** O(R) = O(2001) = O(1) constant auxiliary space.
 
 ---
 
-### Approach 5: Brute Force ($O(n \times m)$ Time, $O(1)$ Space)
+### Approach 5: Brute Force (O(n * m) Time, O(1) Space)
 
-Nested loops checking $|arr1[i] - arr2[j]| \le d$.
+Nested loops checking |arr1[i] - arr2[j]| <= d.
 
 ```java
 public int findTheDistanceValueBruteForce(int[] arr1, int[] arr2, int d) {
@@ -499,24 +517,24 @@ public int findTheDistanceValueBruteForce(int[] arr1, int[] arr2, int d) {
 
 | Approach | Time Complexity | Space Complexity | Pros | Cons | Best Use Case |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1. User: Dual BS** | $O(m \log m + n \log m)$ | $O(1)$ auxiliary | Clear bounding neighbor logic | Two binary searches per query | Great conceptual demonstration |
-| **2. Single BS** | $O(m \log m + n \log m)$ | $O(1)$ auxiliary | **Halves the number of binary searches** | None | **Standard best interview solution** |
-| **3. Two Pointers** | $O(n \log n + m \log m)$ | $O(1)$ auxiliary | Linear scan after sorting, no binary search | Requires sorting both arrays | When both arrays are already sorted |
-| **4. Prefix Sum Array** | $O(m + n + R)$ | $O(R)$ | **0ms runtime**, $O(1)$ per query | Requires bounded integers | Competitive programming with small ranges |
-| **5. Brute Force** | $O(n \times m)$ | $O(1)$ | Simplest to code | Slower for large arrays | Baseline verification |
+| **1. User: Dual BS** | O(m log m + n log m) | O(1) auxiliary | Clear bounding neighbor logic | Two binary searches per query | Great conceptual demonstration |
+| **2. Single BS** | O(m log m + n log m) | O(1) auxiliary | **Halves the number of binary searches** | None | **Standard best interview solution** |
+| **3. Two Pointers** | O(n log n + m log m) | O(1) auxiliary | Linear scan after sorting, no binary search | Requires sorting both arrays | When both arrays are already sorted |
+| **4. Prefix Sum Array** | O(m + n + R) | O(R) | **0ms runtime**, O(1) per query | Requires bounded integers | Competitive programming with small ranges |
+| **5. Brute Force** | O(n * m) | O(1) | Simplest to code | Slower for large arrays | Baseline verification |
 
 ---
 
 # 7. Interview Follow-Up Questions
 
-### Q1: What if $arr2$ is static and queries ($arr1$) arrive continuously in an infinite stream?
-* **Answer:** Sort $arr2$ once upfront in $O(m \log m)$. Each arriving query $a$ is verified via single binary search in $O(\log m)$. Or build a Fenwick Tree / Prefix Sum array if numbers are bounded.
+### Q1: What if arr2 is static and queries (arr1) arrive continuously in an infinite stream?
+* **Answer:** Sort arr2 once upfront in O(m log m). Each arriving query a is verified via single binary search in O(log m). Or build a Fenwick Tree / Prefix Sum array if numbers are bounded.
 
-### Q2: What if elements can be arbitrary 64-bit integers (`long`) where values exceed $10^{18}$?
-* **Answer:** Prefix sum / bucket array cannot be allocated. Sort $arr2$ and use Single Binary Search with `(long)` arithmetic to prevent overflow when computing `a - d` and `a + d`.
+### Q2: What if elements can be arbitrary 64-bit integers (`long`) where values exceed 10^18?
+* **Answer:** Prefix sum / bucket array cannot be allocated. Sort arr2 and use Single Binary Search with `(long)` arithmetic to prevent overflow when computing `a - d` and `a + d`.
 
-### Q3: What if $n \ll m$ vs $m \ll n$?
-* If $arr1$ has 5 elements and $arr2$ has $10^6$ elements:
-  * Single Binary Search on $arr2$: $O(m \log m + n \log m) \approx 10^6 \times 20 + 5 \times 20$.
-* If $arr1$ has $10^6$ elements and $arr2$ has 5 elements:
-  * Brute force or Binary search takes $5 \times 10^6$ comparisons.
+### Q3: What if n << m vs m << n?
+* If arr1 has 5 elements and arr2 has 10^6 elements:
+  * Single Binary Search on arr2: O(m log m + n log m) ~ 10^6 * 20 + 5 * 20.
+* If arr1 has 10^6 elements and arr2 has 5 elements:
+  * Brute force or Binary search takes 5 * 10^6 comparisons.

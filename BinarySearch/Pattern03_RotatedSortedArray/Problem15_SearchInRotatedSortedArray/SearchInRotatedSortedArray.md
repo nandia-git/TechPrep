@@ -49,12 +49,12 @@
 > - If `nums[low] <= nums[mid]`: The left half contains NO cliff / pivot. It is strictly ascending.
 > - If `nums[low] > nums[mid]`: The left half contains the cliff. Therefore, the **right half** `[mid ... high]` must be clean and strictly ascending!
 > 
-> Once you find the clean half, testing if `target` belongs in it is a simple $O(1)$ boundary check:
+> Once you find the clean half, testing if `target` belongs in it is a simple O(1) boundary check:
 > `nums[clean_start] <= target && target <= nums[clean_end]`.
 > - If it is inside: Discard the messy half!
 > - If it is NOT inside: Discard the clean half!
 > 
-> You reduce the search space by half at every single step $\implies \mathbf{O(\log n)}$ guaranteed!
+> You reduce the search space by half at every single step => O(log n) guaranteed!
 
 ---
 
@@ -62,14 +62,16 @@
 
 There is an integer array `nums` sorted in ascending order (with **distinct values**).
 
-Prior to being passed to your function, `nums` is possibly rotated at an unknown pivot index $k$ ($1 \le k < \text{nums.length}$) such that the resulting array is:
-$$[\text{nums}[k], \text{nums}[k+1], \dots, \text{nums}[n-1], \text{nums}[0], \text{nums}[1], \dots, \text{nums}[k-1]]$$
+Prior to being passed to your function, `nums` is possibly rotated at an unknown pivot index k (1 <= k < nums.length) such that the resulting array is:
+```text
+[nums[k], nums[k+1], ..., nums[n-1], nums[0], nums[1], ..., nums[k-1]]
+```
 
 For example, `[0, 1, 2, 4, 5, 6, 7]` might be rotated at pivot index 3 and become `[4, 5, 6, 7, 0, 1, 2]`.
 
 Given the array `nums` after the possible rotation and an integer `target`, return the **index** of `target` if it is in `nums`, or `-1` if it is not in `nums`.
 
-You must write an algorithm with **$O(\log n)$ runtime complexity**.
+You must write an algorithm with **O(log n) runtime complexity**.
 
 ### Example 1
 ```text
@@ -90,11 +92,11 @@ Output: -1
 ```
 
 ### Constraints
-- $1 \le \text{nums.length} \le 5000$
-- $-10^4 \le \text{nums}[i] \le 10^4$
+- 1 <= nums.length <= 5000
+- -10^4 <= nums[i] <= 10^4
 - All values of `nums` are **unique**.
 - `nums` is an ascending array that is possibly rotated.
-- $-10^4 \le \text{target} \le 10^4$
+- -10^4 <= target <= 10^4
 
 ---
 
@@ -150,10 +152,10 @@ class Solution {
 
 An alternative way to think about this problem (frequently asked in system design or modular coding interviews):
 
-1. **Pass 1:** Use Binary Search to find the **minimum element index** (the rotation pivot $k$) in $O(\log n)$ (LeetCode 153).
+1. **Pass 1:** Use Binary Search to find the **minimum element index** (the rotation pivot k) in O(log n) (LeetCode 153).
 2. **Pass 2:** The pivot splits the array into two sorted subarrays: `[0 ... k - 1]` and `[k ... n - 1]`.
    - Determine which subarray `target` belongs to by comparing with `nums[n - 1]`.
-   - Perform a standard binary search on that single sorted subarray in $O(\log n)$.
+   - Perform a standard binary search on that single sorted subarray in O(log n).
 
 ```java
 public int searchTwoPass(int[] nums, int target) {
@@ -197,10 +199,10 @@ public int searchTwoPass(int[] nums, int target) {
 
 1. **Strict `<` vs `<=` Comparison:**
    - In `nums[low] <= nums[mid]`: The equality `<=` is **mandatory** for arrays of length 1 or 2 where `low == mid`.
-2. **Array Not Rotated ($k = 0$):**
+2. **Array Not Rotated (k = 0):**
    - For an unrotated array like `[1, 2, 3, 4, 5]`, `nums[low] <= nums[mid]` is always true, gracefully degrading into a standard binary search.
 3. **Single Element Array:**
-   - If `nums = [1]` and `target = 0`: `mid = 0`, `nums[mid] != target`, `nums[low] <= nums[mid]` is true, `target <= nums[mid]` is false $\implies low = 1 > high$, loop terminates and returns `-1`.
+   - If `nums = [1]` and `target = 0`: `mid = 0`, `nums[mid] != target`, `nums[low] <= nums[mid]` is true, `target <= nums[mid]` is false => low = 1 > high, loop terminates and returns `-1`.
 
 ---
 
@@ -208,18 +210,20 @@ public int searchTwoPass(int[] nums, int target) {
 
 | Approach | Time Complexity | Auxiliary Space | Passes | Code Simplicity | Interview Recommendation |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **Linear Scan** | $O(n)$ | $O(1)$ | 1 | Trivial | Reject (violates $O(\log n)$ requirement). |
-| **Two-Pass (Find Pivot then BS)** | $O(\log n)$ | $O(1)$ | 2 | Modular, uses LC 153 + LC 704 | Good for explaining modular design. |
-| **One-Pass (User's Sorted Half)** | $\mathbf{O(\log n)}$ | $\mathbf{O(1)}$ | **1** | Elegant, single loop | 🏆 **Gold Standard for Interviews.** |
+| **Linear Scan** | O(n) | O(1) | 1 | Trivial | Reject (violates O(log n) requirement). |
+| **Two-Pass (Find Pivot then BS)** | O(log n) | O(1) | 2 | Modular, uses LC 153 + LC 704 | Good for explaining modular design. |
+| **One-Pass (User's Sorted Half)** | O(log n) | O(1) | **1** | Elegant, single loop | 🏆 **Gold Standard for Interviews.** |
 
 ---
 
 ## 6. Interview Follow-Up Preview: What Breaks When Duplicates Are Allowed?
 
 In **LeetCode 81 (Search in Rotated Sorted Array II)**, duplicates are allowed:
-$$\text{nums} = [1, 0, 1, 1, 1] \quad \text{or} \quad [1, 1, 1, 0, 1]$$
+```text
+nums = [1, 0, 1, 1, 1] or [1, 1, 1, 0, 1]
+```
 
 When `nums[low] == nums[mid] == nums[high]`:
 - You **cannot** determine whether the left half or right half is sorted!
 - Resolution: Shrink the search space by moving the pointers inward: `low++` and `high--`.
-- Worst-case time complexity degrades from $O(\log n)$ to $O(n)$ (when all elements are identical except one).
+- Worst-case time complexity degrades from O(log n) to O(n) (when all elements are identical except one).

@@ -7,11 +7,15 @@
 
 ## The 4 Universal DP Transitions
 
-### 1. 1D Linear Recurrence (Fibonacci / Choice of Previous $k$)
-$$dp[i] = \text{combine}(dp[i - 1], dp[i - 2], \dots, dp[i - k])$$
+### 1. 1D Linear Recurrence (Fibonacci / Choice of Previous k)
+```text
+dp[i] = combine(dp[i - 1], dp[i - 2], ..., dp[i - k])
+```
 
 ### 2. 0/1 Knapsack & Unbounded Knapsack
-$$dp[i][w] = \max(dp[i - 1][w], \text{val}[i] + dp[i - 1][w - \text{wt}[i]])$$
+```text
+dp[i][w] = max(dp[i - 1][w], val[i] + dp[i - 1][w - wt[i]])
+```
 
 ### 3. Longest Common Subsequence / Edit Distance (2-Sequence Alignment)
 ```
@@ -20,7 +24,9 @@ dp[i][j] = 1 + dp[i - 1][j - 1]              if s1[i] == s2[j]
 ```
 
 ### 4. Interval DP (Split Point Optimization)
-$$dp[i][j] = \min_{i \le k < j} (dp[i][k] + dp[k + 1][j] + \text{cost}(i, j, k))$$
+```text
+dp[i][j] = min_(i <= k < j) (dp[i][k] + dp[k + 1][j] + cost(i, j, k))
+```
 
 ---
 
@@ -65,8 +71,8 @@ $$dp[i][j] = \min_{i \le k < j} (dp[i][k] + dp[k + 1][j] + \text{cost}(i, j, k))
 
 | Pattern | Phase | Mastery Condition | Verified Date |
 |---|---|---|---|
-| **1D Linear DP** | Phase 1 | Can write top-down, bottom-up, and space-optimized $O(1)$ without hesitation. | 🟡 In Progress (5/12) |
+| **1D Linear DP** | Phase 1 | Can write top-down, bottom-up, and space-optimized O(1) without hesitation. | 🟡 In Progress (5/12) |
 | **2D Grid DP** | Phase 2 | Can navigate grid boundaries, multi-choice constraints, and space-optimize to 1 row/variables. | 🟡 In Progress (2/7) |
 | **Knapsack Variants** | Phase 3 | Identifies 0/1 vs unbounded knapsack and direction of inner loop iteration. | ⬜ |
 | **LCS & String DP** | Phase 4 | Can derive 2D table transitions and reconstruct optimal path. | ⬜ |
-| **Interval DP** | Phase 5 | Can order loops by interval length and find split point $k$. | ⬜ |
+| **Interval DP** | Phase 5 | Can order loops by interval length and find split point k. | ⬜ |

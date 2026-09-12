@@ -13,8 +13,8 @@
 | Dimension | User's Boundary-Checked Approach | Canonical Slope-Following Approach |
 | :--- | :--- | :--- |
 | **1. Search Space** | `low = 0, high = nums.length - 1`. | `low = 0, high = nums.length - 1`. |
-| **2. The Local Slope Invariant** | Checks if `nums[mid]` is greater than both neighbors (`mid - 1` and `mid + 1`). If upward slope, go right; else go left. | Only compares `nums[mid]` with `nums[mid + 1]`. <br>• $nums[mid] < nums[mid + 1]$: Ascending slope ($\nearrow$) $\implies$ peak guaranteed to the right. <br>• $nums[mid] > nums[mid + 1]$: Descending slope ($\searrow$) $\implies$ peak guaranteed at `mid` or left. |
-| **3. Decision Logic** | Explicit `mid == 0` and `mid == n - 1` boundary checks. | Zero boundary checks needed! Because `low < high`, `mid + 1` is **always within array bounds** ($mid < high \le n - 1$). |
+| **2. The Local Slope Invariant** | Checks if `nums[mid]` is greater than both neighbors (`mid - 1` and `mid + 1`). If upward slope, go right; else go left. | Only compares `nums[mid]` with `nums[mid + 1]`. <br>• nums[mid] < nums[mid + 1]: Ascending slope (!= arrow) => peak guaranteed to the right. <br>• nums[mid] > nums[mid + 1]: Descending slope (\searrow) => peak guaranteed at `mid` or left. |
+| **3. Decision Logic** | Explicit `mid == 0` and `mid == n - 1` boundary checks. | Zero boundary checks needed! Because `low < high`, `mid + 1` is **always within array bounds** (mid < high <= n - 1). |
 | **4. Target Type & Invariant** | Exact match search using `while (low <= high)` with early return. | **First Local Maximum** using `while (low < high)` converging to `nums[low]`. |
 | **5. Edge Cases & Hazards** | Single element array (`[1]`); strictly increasing array (`[1, 2, 3]`); strictly decreasing array (`[3, 2, 1]`); valley shapes (`[3, 1, 2]`). | Guaranteed to never go out of bounds because `mid < high`. |
 
@@ -29,13 +29,15 @@
 > Binary search works on **any space where an invariant allows discarding half the search space with 100% mathematical certainty**!
 > 
 > In this problem, the boundaries are defined as:
-> $$\text{nums}[-1] = -\infty \quad \text{and} \quad \text{nums}[n] = -\infty$$
+> ```text
+> nums[-1] = -infinity and nums[n] = -infinity
+> ```
 > 
-> This constraint is **profound**. It means the array starts at $-\infty$ and ends at $-\infty$.  
+> This constraint is **profound**. It means the array starts at -infinity and ends at -infinity.  
 > Therefore, **at least one peak MUST exist**!
 > 
 > ### The Slope Decision:
-> Stand at index $mid$ and look at its immediate right neighbor $mid + 1$:
+> Stand at index mid and look at its immediate right neighbor mid + 1:
 > 
 > ```text
 > Case 1: nums[mid] < nums[mid + 1] (Ascending Slope / Climbing Up)
@@ -75,9 +77,9 @@ A peak element is an element that is strictly greater than its neighbors.
 
 Given a 0-indexed integer array `nums`, find a peak element, and return its index. If the array contains multiple peaks, return the index to **any of the peaks**.
 
-You may imagine that $\text{nums}[-1] = \text{nums}[n] = -\infty$. In other words, an element is always considered strictly greater than a neighbor that is outside the array.
+You may imagine that nums[-1] = nums[n] = -infinity. In other words, an element is always considered strictly greater than a neighbor that is outside the array.
 
-You must write an algorithm that runs in **$O(\log n)$ time**.
+You must write an algorithm that runs in **O(log n) time**.
 
 ### Example 1
 ```text
@@ -95,9 +97,9 @@ or index number 5 where the peak element is 6.
 ```
 
 ### Constraints
-- $1 \le \text{nums.length} \le 1000$
-- $-2^{31} \le \text{nums}[i] \le 2^{31} - 1$
-- $\text{nums}[i] \ne \text{nums}[i + 1]$ for all valid $i$ (no adjacent equals).
+- 1 <= nums.length <= 1000
+- -2^31 <= nums[i] <= 2^31 - 1
+- nums[i] != nums[i + 1] for all valid i (no adjacent equals).
 
 ---
 
@@ -134,9 +136,9 @@ class Solution {
 ```
 
 ### Invariant & Mechanics
-1. **Direct Peak Detection:** The first `if` explicitly evaluates both boundaries: $nums[mid] > nums[mid - 1]$ and $nums[mid] > nums[mid + 1]$. If $mid$ is at the ends ($0$ or $n - 1$), the missing neighbor is treated as $-\infty$.
+1. **Direct Peak Detection:** The first `if` explicitly evaluates both boundaries: nums[mid] > nums[mid - 1] and nums[mid] > nums[mid + 1]. If mid is at the ends (0 or n - 1), the missing neighbor is treated as -infinity.
 2. **Upward Slope Guidance:** If the left neighbor is smaller and right neighbor is larger, you are on an ascending slope, directing search to `low = mid + 1`.
-3. **Valley Resolution:** If $mid$ is in a valley ($nums[mid - 1] > nums[mid] < nums[mid + 1]$), either side contains a peak. The `else` branch moves left to `high = mid - 1`, which is completely safe.
+3. **Valley Resolution:** If mid is in a valley (nums[mid - 1] > nums[mid] < nums[mid + 1]), either side contains a peak. The `else` branch moves left to `high = mid - 1`, which is completely safe.
 4. **Fuzz-Tested Robustness:** Passed a 10,000-case randomized fuzz test with 100% valid peak detections.
 
 ---
@@ -168,8 +170,8 @@ public int findPeakElement(int[] nums) {
 ```
 
 ### Why This Solution is Pure Elegance:
-1. **No Out-of-Bounds Checks:** Because the loop condition is `low < high`, $mid$ is strictly less than $high \le n - 1$. Therefore, **`mid + 1` is always a valid index**!
-2. **Zero Need for `mid - 1`:** If $nums[mid] > nums[mid + 1]$, setting `high = mid` keeps $mid$ in the candidate pool. The algorithm will never miss $mid$ if it is indeed the peak!
+1. **No Out-of-Bounds Checks:** Because the loop condition is `low < high`, mid is strictly less than high <= n - 1. Therefore, **`mid + 1` is always a valid index**!
+2. **Zero Need for `mid - 1`:** If nums[mid] > nums[mid + 1], setting `high = mid` keeps mid in the candidate pool. The algorithm will never miss mid if it is indeed the peak!
 3. **Minimal Operations:** Reduces comparisons from up to 4 down to **exactly 1 comparison per iteration**.
 
 ---
@@ -177,15 +179,15 @@ public int findPeakElement(int[] nums) {
 ## 4. Subtle Pitfalls & Edge Cases
 
 1. **Strictly Ascending Array (`[1, 2, 3, 4, 5]`):**
-   - Peak is at index $4$ (value $5$).
-   - Canonical: $nums[mid] < nums[mid + 1]$ is always true. `low` keeps advancing until `low == high == 4`. Returns $4$.
+   - Peak is at index 4 (value 5).
+   - Canonical: nums[mid] < nums[mid + 1] is always true. `low` keeps advancing until `low == high == 4`. Returns 4.
 2. **Strictly Descending Array (`[5, 4, 3, 2, 1]`):**
-   - Peak is at index $0$ (value $5$).
-   - Canonical: $nums[mid] > nums[mid + 1]$ is always true. `high` keeps shrinking until `low == high == 0`. Returns $0$.
+   - Peak is at index 0 (value 5).
+   - Canonical: nums[mid] > nums[mid + 1] is always true. `high` keeps shrinking until `low == high == 0`. Returns 0.
 3. **Single Element (`[42]`):**
-   - `low = 0, high = 0`. The loop `while (low < high)` does not run. Returns $0$.
+   - `low = 0, high = 0`. The loop `while (low < high)` does not run. Returns 0.
 4. **No Plateaus Allowed:**
-   - Constraints guarantee $nums[i] \ne nums[i + 1]$. If duplicates/plateaus were allowed, binary search would degrade to $O(n)$ because a flat horizontal line provides no slope information.
+   - Constraints guarantee nums[i] != nums[i + 1]. If duplicates/plateaus were allowed, binary search would degrade to O(n) because a flat horizontal line provides no slope information.
 
 ---
 
@@ -193,7 +195,7 @@ public int findPeakElement(int[] nums) {
 
 | Approach | Comparisons per Step | Code Complexity | Out-of-Bounds Risk | Interview Rating |
 | :--- | :--- | :--- | :--- | :--- |
-| **Linear Scan** | 2 | Trivial | Boundary checks | Reject ($O(\log n)$ required). |
+| **Linear Scan** | 2 | Trivial | Boundary checks | Reject (O(log n) required). |
 | **User's 2-Sided Check** | Up to 4 | ~15 lines | Handled with `mid == 0` guards | ⭐ **Solid and explicit.** |
 | **Canonical Slope (`low < high`)** | **Exactly 1** | **6 lines** | **Mathematically impossible** | 🏆 **Gold Standard for Interviews.** |
 
@@ -201,8 +203,8 @@ public int findPeakElement(int[] nums) {
 
 ## 6. Interview Follow-Up Questions
 
-### Follow-Up 1: What if adjacent duplicates are allowed ($nums[i] == nums[i+1]$)?
-- If duplicates exist (e.g. `[1, 2, 2, 2, 1]`), slope at `mid` could be 0 (flat). You cannot determine which half has the peak without scanning linearly, degrading worst-case runtime to $O(n)$.
+### Follow-Up 1: What if adjacent duplicates are allowed (nums[i] == nums[i+1])?
+- If duplicates exist (e.g. `[1, 2, 2, 2, 1]`), slope at `mid` could be 0 (flat). You cannot determine which half has the peak without scanning linearly, degrading worst-case runtime to O(n).
 
 ### Follow-Up 2: How does this generalize to 2D matrices (Find a Peak Element II - LC 1901)?
-- Binary search on columns (or rows). In the middle column, find the global maximum element. Check its left and right neighbors to determine horizontal slope direction. Runs in $O(m \log n)$ time!
+- Binary search on columns (or rows). In the middle column, find the global maximum element. Check its left and right neighbors to determine horizontal slope direction. Runs in O(m log n) time!

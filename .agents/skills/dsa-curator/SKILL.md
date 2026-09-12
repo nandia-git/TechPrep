@@ -22,7 +22,7 @@ When the user requests the next problem (e.g., `NEXT`, `/next`, "give me next pr
    - **Problem Statement & Constraints**
    - **The 5-Point Mental Blueprint (Think before coding):**
      1. Search Space (`low`, `high`)
-     2. Monotonic Predicate ($P(mid)$)
+     2. Monotonic Predicate (P(mid))
      3. Target Type (Exact Match / First True / Last True)
      4. Boundary Invariant (`mid` included vs excluded)
      5. Edge cases & overflow hazards

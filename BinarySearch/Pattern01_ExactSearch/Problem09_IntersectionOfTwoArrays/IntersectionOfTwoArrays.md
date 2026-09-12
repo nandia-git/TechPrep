@@ -94,11 +94,11 @@ This observation helps us choose the appropriate data structure and algorithm.
 
 There are several ways to solve this problem:
 
-1. **Brute Force** — $O(m \times n)$
-2. **HashSet** — $O(m + n)$ average
-3. **Sorting + Two Pointers** — $O(m \log m + n \log n)$
-4. **Sorting + Binary Search** — $O(m \log m + n \log m)$
-5. **Boolean Array / Direct Addressing** — $O(m + n)$ (when values are bounded)
+1. **Brute Force** — O(m * n)
+2. **HashSet** — O(m + n) average
+3. **Sorting + Two Pointers** — O(m log m + n log n)
+4. **Sorting + Binary Search** — O(m log m + n log m)
+5. **Boolean Array / Direct Addressing** — O(m + n) (when values are bounded)
 
 The important interview skill is not just memorizing all five. It is understanding:
 
@@ -130,9 +130,9 @@ If we simply add every match, `2` would be added 4 times. We would need addition
 
 ### Complexity
 Let:
-- $m = \text{nums1.length}$
-- $n = \text{nums2.length}$
-- $k = \text{number of unique intersection elements}$
+- m = nums1.length
+- n = nums2.length
+- k = number of unique intersection elements
 
 ```text
 Time  = O(m × n)
@@ -193,14 +193,16 @@ class Solution {
 ```
 
 ### Complexity:
-- Building set from `nums1`: $O(m)$
-- Iterating through `nums2`: $n \times O(1) = O(n)$
-- **Time:** $O(m + n)$ average
-- **Space:** $O(m + k)$ auxiliary space
+- Building set from `nums1`: O(m)
+- Iterating through `nums2`: n * O(1) = O(n)
+- **Time:** O(m + n) average
+- **Space:** O(m + k) auxiliary space
 
 ### Interview Takeaway:
 If the interviewer asks for the optimal general-purpose solution, this is the answer because:
-$$\text{Need fast membership} \implies \text{HashSet}$$
+```text
+Need fast membership => HashSet
+```
 
 ---
 
@@ -214,7 +216,7 @@ nums1 = [4, 9, 5]       -> sorted: [4, 5, 9]
 nums2 = [9, 4, 9, 8, 4] -> sorted: [4, 4, 8, 9, 9]
 ```
 
-Use two pointers: $i$ for `nums1`, $j$ for `nums2`.
+Use two pointers: i for `nums1`, j for `nums2`.
 
 ```text
 4 vs 4 -> Equal! Add 4 to result. Move both pointers.
@@ -227,17 +229,17 @@ Result = [4, 9]
 
 ### Why does the two-pointer technique work?
 Because sorting imposes a strict linear order:
-- If `nums1[i] < nums2[j]`, then `nums1[i]` is smaller than `nums2[j]` and *all elements after $j$*. It can never match anything further right in `nums2`, so we safely increment `i++`.
+- If `nums1[i] < nums2[j]`, then `nums1[i]` is smaller than `nums2[j]` and *all elements after j*. It can never match anything further right in `nums2`, so we safely increment `i++`.
 - If `nums1[i] > nums2[j]`, similarly increment `j++`.
 - If `nums1[i] == nums2[j]`, we found a match! Add it (if not already added) and increment both `i++` and `j++`.
 
 > **Fundamental Insight:** Sorted order allows us to eliminate half of the comparisons at every step without backtracking.
 
 ### Complexity:
-- Sorting: $O(m \log m + n \log n)$
-- Two-pointer scan: $O(m + n)$
-- **Total Time:** $O(m \log m + n \log n)$
-- **Space:** $O(1)$ auxiliary space (excluding the output array).
+- Sorting: O(m log m + n log n)
+- Two-pointer scan: O(m + n)
+- **Total Time:** O(m log m + n log n)
+- **Space:** O(1) auxiliary space (excluding the output array).
 
 ---
 
@@ -309,7 +311,7 @@ This solution is **correct** and demonstrates how binary search accelerates memb
 
 Binary search requires a **monotonic/sorted search space**.
 
-By sorting `nums1`, checking if `target` exists takes $O(\log m)$ instead of $O(m)$ linear scan.
+By sorting `nums1`, checking if `target` exists takes O(log m) instead of O(m) linear scan.
 
 ```text
 nums1 = [1, 2, 4, 5, 9], target = 5
@@ -385,13 +387,13 @@ if (nums1.length > nums2.length) {
     nums2 = temp;
 }
 ```
-Let $m = \text{smaller length}$ (e.g., $10$) and $n = \text{larger length}$ (e.g., $1,000,000$).
+Let m = smaller length (e.g., 10) and n = larger length (e.g., 1,000,000).
 
 An intuitive and sharp observation is:
-* Searching $n$ elements $m$ times: $10 \times \log_2(10^6) \approx 10 \times 20 = \mathbf{200}$ search operations.
-* Searching $m$ elements $n$ times: $10^6 \times \log_2(10) \approx 10^6 \times 3.32 = \mathbf{3,320,000}$ search operations.
+* Searching n elements m times: 10 * log2(10^6) ~ 10 * 20 = 200 search operations.
+* Searching m elements n times: 10^6 * log2(10) ~ 10^6 * 3.32 = 3,320,000 search operations.
 
-Looking **only at the binary search phase**, $200 \ll 3,320,000$.
+Looking **only at the binary search phase**, 200 << 3,320,000.
 So shouldn't we binary search on the **larger** array?
 
 ### The Decisive Factor: The Cost of Sorting!
@@ -399,34 +401,48 @@ So shouldn't we binary search on the **larger** array?
 Binary search **requires** the array to be sorted. If neither array is pre-sorted, we must include the sorting cost in the total runtime:
 
 #### Strategy A (Your Code: Sort Smaller, Search Smaller)
-1. **Sort `nums1` (size $m$):** $m \log_2 m = 10 \log_2 10 \approx \mathbf{33}$ operations.
-2. **Search $n$ times into `nums1`:** $n \log_2 m = 10^6 \log_2 10 \approx \mathbf{3,320,000}$ operations.
-$$\text{Total}_A = m \log_2 m + n \log_2 m \approx 33 + 3,320,000 = \mathbf{3,320,033 \text{ operations}}$$
+1. **Sort `nums1` (size m):** m log2 m = 10 log2 10 ~ 33 operations.
+2. **Search n times into `nums1`:** n log2 m = 10^6 log2 10 ~ 3,320,000 operations.
+```text
+Total_A = m log2 m + n log2 m ~ 33 + 3,320,000 = 3,320,033 operations
+```
 
 #### Strategy B (Sort Larger, Search Larger)
-1. **Sort `nums2` (size $n$):** $n \log_2 n = 10^6 \log_2 (10^6) = 10^6 \times 20 \approx \mathbf{20,000,000}$ operations!
-2. **Search $m$ times into `nums2`:** $m \log_2 n = 10 \log_2 (10^6) = 10 \times 20 = \mathbf{200}$ operations.
-$$\text{Total}_B = n \log_2 n + m \log_2 n \approx 20,000,000 + 200 = \mathbf{20,000,200 \text{ operations}}$$
+1. **Sort `nums2` (size n):** n log2 n = 10^6 log2 (10^6) = 10^6 * 20 ~ 20,000,000 operations!
+2. **Search m times into `nums2`:** m log2 n = 10 log2 (10^6) = 10 * 20 = 200 operations.
+```text
+Total_B = n log2 n + m log2 n ~ 20,000,000 + 200 = 20,000,200 operations
+```
 
 ### The Verdict:
-$$\text{Total}_A (3.3\text{M operations}) \ll \text{Total}_B (20\text{M operations})$$
+```text
+Total_A (3.3M operations) << Total_B (20M operations)
+```
 
-**Strategy A is ~6 times faster overall!** Even though the search phase is smaller in Strategy B, **sorting 1 million elements is devastatingly expensive** ($20$ million operations).
+**Strategy A is ~6 times faster overall!** Even though the search phase is smaller in Strategy B, **sorting 1 million elements is devastatingly expensive** (20 million operations).
 
 ---
 
 ### Mathematical Proof: Why Sorting the Smaller Array is Always Better
 
 Let's subtract the two total costs:
-$$\text{Total}_B - \text{Total}_A = (n \log n + m \log n) - (m \log m + n \log m)$$
+```text
+Total_B - Total_A = (n log n + m log n) - (m log m + n log m)
+```
 Group by terms:
-$$= n(\log n - \log m) - m(\log n - \log m)$$
-Factor out $(\log n - \log m)$:
-$$\mathbf{\text{Total}_B - \text{Total}_A = (n - m)(\log n - \log m)}$$
+```text
+= n(log n - log m) - m(log n - log m)
+```
+Factor out (log n - log m):
+```text
+Total_B - Total_A = (n - m)(log n - log m)
+```
 
-Since $n \ge m$, both $(n - m) \ge 0$ and $(\log n - \log m) \ge 0$.
+Since n >= m, both (n - m) >= 0 and (log n - log m) >= 0.
 Their product is **strictly non-negative**:
-$$(n - m)(\log n - \log m) \ge 0 \implies \mathbf{\text{Total}_B \ge \text{Total}_A}$$
+```text
+(n - m)(log n - log m) >= 0 => Total_B >= Total_A
+```
 
 It is a mathematical certainty: **when neither array is sorted, sorting the smaller array is always faster or equal.**
 
@@ -436,13 +452,13 @@ It is a mathematical certainty: **when neither array is sorted, sorting the smal
 
 This is a classic Google / Meta interview follow-up:
 
-> *"What if `nums2` (size $10^6$) was ALREADY sorted?"*
+> *"What if `nums2` (size 10^6) was ALREADY sorted?"*
 
-Now the sorting cost for `nums2` is **$0$**!
-* Strategy B: $\text{Sort}(0) + m \log_2 n = 0 + 10 \times 20 = \mathbf{200 \text{ operations!}}$
-* Strategy A: $\text{Sort}(10) + n \log_2 m = 33 + 3,320,000 = \mathbf{3,320,033 \text{ operations.}}$
+Now the sorting cost for `nums2` is **0**!
+* Strategy B: Sort(0) + m log2 n = 0 + 10 * 20 = 200 operations!
+* Strategy A: Sort(10) + n log2 m = 33 + 3,320,000 = 3,320,033 operations.
 
-In this scenario, **Strategy B completely crushes Strategy A** ($200$ vs $3.3$ million operations).
+In this scenario, **Strategy B completely crushes Strategy A** (200 vs 3.3 million operations).
 Whenever the larger array is pre-sorted, **always binary search into the larger array.**
 
 ---
@@ -453,11 +469,11 @@ Both approaches require sorting:
 
 | Step | Sort + Two Pointers | Sort + Binary Search |
 |:---|:---|:---|
-| **Sort Step** | Sort both: $O(m \log m + n \log n)$ | Sort `nums1`: $O(m \log m)$ |
-| **Scan/Search Step** | Single pass: $O(m + n)$ | $n$ binary searches: $O(n \log m)$ |
+| **Sort Step** | Sort both: O(m log m + n log n) | Sort `nums1`: O(m log m) |
+| **Scan/Search Step** | Single pass: O(m + n) | n binary searches: O(n log m) |
 
-- If **both arrays are roughly equal in size** ($m \approx n$): Two Pointers is faster ($O(n)$ scan vs. $O(n \log n)$ search).
-- If **one array is already sorted** or **one array is vastly smaller** ($m \ll n$): Binary Search is very competitive.
+- If **both arrays are roughly equal in size** (m ~ n): Two Pointers is faster (O(n) scan vs. O(n log n) search).
+- If **one array is already sorted** or **one array is vastly smaller** (m << n): Binary Search is very competitive.
 
 ---
 
@@ -499,7 +515,7 @@ class Solution {
 
 # 14. Approach 5 — Boolean Array / Direct Addressing
 
-If the input numbers are known to fall within a small range (for example, $0 \le \text{nums}[i] \le 1000$):
+If the input numbers are known to fall within a small range (for example, 0 <= nums[i] <= 1000):
 
 ```java
 public int[] intersection(int[] nums1, int[] nums2) {
@@ -520,26 +536,26 @@ public int[] intersection(int[] nums1, int[] nums2) {
 }
 ```
 
-- **Time:** $O(m + n)$
-- **Space:** $O(U)$ where $U$ is the value range.
-- **Ultra-fast** in competitive programming when $U \le 10^6$.
+- **Time:** O(m + n)
+- **Space:** O(U) where U is the value range.
+- **Ultra-fast** in competitive programming when U <= 10^6.
 
 ---
 
 # 15. Complete Comparison Table
 
 Let:
-- $m = \text{nums1.length}, n = \text{nums2.length}$
-- $k = \text{unique intersection count} \le \min(m, n)$
-- $U = \text{range of numbers}$
+- m = nums1.length, n = nums2.length
+- k = unique intersection count <= min(m, n)
+- U = range of numbers
 
 | Approach | Time Complexity | Extra Space | Pros | Cons |
 |:---|:---|:---|:---|:---|
-| **1. Brute Force** | $O(m \times n)$ | $O(k)$ | No prerequisites | Inefficient for large inputs |
-| **2. HashSet** | $O(m + n)$ average | $O(m + k)$ | **Fastest general solution**, simple code | Uses heap memory for HashSets |
-| **3. Sort + Two Pointers** | $O(m \log m + n \log n)$ | $O(1)$ | **Optimal if no extra space allowed** | Modifies/sorts input arrays |
-| **4. Sort + Binary Search** | $O(m \log m + n \log m)$ | $O(1)$ / $O(k)$ | Great when $m \ll n$ or one array pre-sorted | Slower scan than two pointers if $m \approx n$ |
-| **5. Boolean Array** | $O(m + n)$ | $O(U)$ | Zero hash overhead, fastest in practice | Fails if numbers are negative or $U$ is large |
+| **1. Brute Force** | O(m * n) | O(k) | No prerequisites | Inefficient for large inputs |
+| **2. HashSet** | O(m + n) average | O(m + k) | **Fastest general solution**, simple code | Uses heap memory for HashSets |
+| **3. Sort + Two Pointers** | O(m log m + n log n) | O(1) | **Optimal if no extra space allowed** | Modifies/sorts input arrays |
+| **4. Sort + Binary Search** | O(m log m + n log m) | O(1) / O(k) | Great when m << n or one array pre-sorted | Slower scan than two pointers if m ~ n |
+| **5. Boolean Array** | O(m + n) | O(U) | Zero hash overhead, fastest in practice | Fails if numbers are negative or U is large |
 
 ---
 
@@ -570,7 +586,7 @@ Standard / General         No Extra Space              Specific Constraint
 | Feature | LeetCode 349 (Intersection I) | LeetCode 350 (Intersection II) |
 |:---|:---|:---|
 | **Duplicate Rule** | Elements in result must be **unique** | Element count matches **minimum occurrence** in both |
-| **Example** | `[1,2,2,1]` $\cap$ `[2,2]` $\to$ `[2]` | `[1,2,2,1]` $\cap$ `[2,2]` $\to$ `[2, 2]` |
+| **Example** | `[1,2,2,1]` \cap `[2,2]` -> `[2]` | `[1,2,2,1]` \cap `[2,2]` -> `[2, 2]` |
 | **Primary Tool** | `Set<Integer>` | `Map<Integer, Integer>` (Frequency Map) |
 | **Two Pointer Match** | Add once, skip duplicate values | Add on every match, increment both pointers |
 
@@ -581,12 +597,12 @@ Standard / General         No Extra Space              Specific Constraint
 When you encounter an array intersection problem:
 
 1. Ask: **"What is the repeated operation?"**
-   $\to$ Checking whether element $x$ exists in array $B$ (Membership testing).
+   -> Checking whether element x exists in array B (Membership testing).
 2. Choose the best tool for membership testing based on constraints:
-   - Need $O(1)$ lookup? $\to$ **`HashSet`**
-   - Need $O(1)$ auxiliary space? $\to$ **Sort + Two Pointers**
-   - One array already sorted or much smaller? $\to$ **Sort + Binary Search**
-   - Small bounded integer range? $\to$ **Direct Addressing (Boolean array)**
+   - Need O(1) lookup? -> **`HashSet`**
+   - Need O(1) auxiliary space? -> **Sort + Two Pointers**
+   - One array already sorted or much smaller? -> **Sort + Binary Search**
+   - Small bounded integer range? -> **Direct Addressing (Boolean array)**
 
 ---
 
@@ -694,24 +710,24 @@ return result;
 
 Mastering these 5 conversions will give you complete confidence with Java Streams in coding interviews:
 
-### 1. `List<Integer>` $\longrightarrow$ `int[]`
+### 1. `List<Integer>` -> `int[]`
 ```java
 int[] arr = list.stream().mapToInt(Integer::intValue).toArray();
 ```
 
-### 2. `Set<Integer>` $\longrightarrow$ `int[]`
+### 2. `Set<Integer>` -> `int[]`
 ```java
 int[] arr = set.stream().mapToInt(Integer::intValue).toArray();
 ```
 
-### 3. `int[]` $\longrightarrow$ `List<Integer>`
+### 3. `int[]` -> `List<Integer>`
 ```java
 List<Integer> list = Arrays.stream(arr)
                            .boxed() // converts primitive int -> Integer object
                            .collect(Collectors.toList());
 ```
 
-### 4. Sum of an array (`int[]` $\longrightarrow$ `int`)
+### 4. Sum of an array (`int[]` -> `int`)
 ```java
 int sum = Arrays.stream(nums).sum();
 ```

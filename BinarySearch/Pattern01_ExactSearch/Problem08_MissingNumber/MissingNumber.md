@@ -50,11 +50,11 @@ Missing number = 2
 ### Short Answer:
 > **No — for an unsorted array, Binary Search is NOT the most optimal.**
 
-Because the array is initially unsorted, sorting it first takes **$O(n \log n)$** time.
+Because the array is initially unsorted, sorting it first takes **O(n log n)** time.
 
 So why do we study it under Binary Search?
 1. **The Core Educational Lesson:** It teaches how to construct a monotonic True/False predicate by comparing **values against their indices** (`nums[i] != i`).
-2. **If the input is already sorted:** Binary Search runs in **$O(\log n)$**, which is significantly faster than any $O(n)$ scan!
+2. **If the input is already sorted:** Binary Search runs in **O(log n)**, which is significantly faster than any O(n) scan!
 3. **Foundation for Harder Problems:** This exact index-value pattern is required for problems where the array is already sorted, such as *LeetCode 540 (Single Element in a Sorted Array)* and *LeetCode 1539 (Kth Missing Positive Number)*.
 
 ---
@@ -65,16 +65,16 @@ For an interview, you should know all four approaches and understand their trade
 
 | Approach | Time Complexity | Space Complexity | Best Used When |
 |:---|:---|:---|:---|
-| **1. Sort + Binary Search** | $O(n \log n)$ | $O(1)$ | Array is pre-sorted or stream probes are allowed ($O(\log n)$) |
-| **2. Boolean `seen[]` Array** | $O(n)$ | $O(n)$ | Beginner intuitive scan; requires extra memory |
-| **3. Bitwise XOR** *(Optimal)* | $O(n)$ | $O(1)$ | **Standard interview optimal solution** (no overflow risk) |
-| **4. Gauss Sum Formula** | $O(n)$ | $O(1)$ | Quick math trick; watch out for potential overflow on huge $n$ |
+| **1. Sort + Binary Search** | O(n log n) | O(1) | Array is pre-sorted or stream probes are allowed (O(log n)) |
+| **2. Boolean `seen[]` Array** | O(n) | O(n) | Beginner intuitive scan; requires extra memory |
+| **3. Bitwise XOR** *(Optimal)* | O(n) | O(1) | **Standard interview optimal solution** (no overflow risk) |
+| **4. Gauss Sum Formula** | O(n) | O(1) | Quick math trick; watch out for potential overflow on huge n |
 
 ---
 
-# 4. Approach 2: Boolean `seen[]` Array — $O(n)$ Time, $O(n)$ Space
+# 4. Approach 2: Boolean `seen[]` Array — O(n) Time, O(n) Space
 
-If you want to check whether every number in $[0, n]$ is present, you need a way to remember what you've seen. We allocate a boolean array of size $n + 1$:
+If you want to check whether every number in [0, n] is present, you need a way to remember what you've seen. We allocate a boolean array of size n + 1:
 
 ```java
 public int missingNumberBoolean(int[] nums) {
@@ -98,26 +98,26 @@ public int missingNumberBoolean(int[] nums) {
 ```
 
 ### Complexity:
-- **Time:** $O(n)$ — Two passes over size $n$.
-- **Space:** $O(n)$ — Requires an extra boolean array of size $n + 1$.
+- **Time:** O(n) — Two passes over size n.
+- **Space:** O(n) — Requires an extra boolean array of size n + 1.
 
 ---
 
-# 5. Approach 3: Bitwise XOR (Optimal) — $O(n)$ Time, $O(1)$ Space
+# 5. Approach 3: Bitwise XOR (Optimal) — O(n) Time, O(1) Space
 
 This is the **gold standard interview solution** for the unsorted problem.
 
 ### Why It Works:
-The XOR operator ($\oplus$) has two magical properties:
-1. $a \oplus a = 0$ (any number XORed with itself cancels out to $0$)
-2. $a \oplus 0 = a$ (any number XORed with $0$ remains unchanged)
+The XOR operator (^) has two magical properties:
+1. a ^ a = 0 (any number XORed with itself cancels out to 0)
+2. a ^ 0 = a (any number XORed with 0 remains unchanged)
 3. XOR is associative and commutative (order of operations does not matter).
 
 If we XOR:
-- All indices and $n$: $0 \oplus 1 \oplus 2 \oplus \dots \oplus n$
-- With all elements in `nums`: $\text{nums}[0] \oplus \text{nums}[1] \oplus \dots \oplus \text{nums}[n-1]$
+- All indices and n: 0 ^ 1 ^ 2 ^ ... ^ n
+- With all elements in `nums`: nums[0] ^ nums[1] ^ ... ^ nums[n-1]
 
-Every number that is present appears **twice** (once as an index/value from $[0, n]$ and once inside `nums`), so it cancels itself out to $0$.
+Every number that is present appears **twice** (once as an index/value from [0, n] and once inside `nums`), so it cancels itself out to 0.
 
 The only number that appears **once** is the missing number!
 
@@ -149,17 +149,21 @@ Final answer: xor = 2 (Correct!)
 
 ### Advantages of XOR:
 - **No integer overflow risk** (unlike arithmetic sum, XOR operates bitwise and can never overflow 32 bits).
-- **$O(n)$ Time, $O(1)$ Auxiliary Space.**
+- **O(n) Time, O(1) Auxiliary Space.**
 
 ---
 
-# 6. Approach 4: Gauss Sum Formula — $O(n)$ Time, $O(1)$ Space
+# 6. Approach 4: Gauss Sum Formula — O(n) Time, O(1) Space
 
-The sum of numbers from $0$ to $n$ is given by Gauss's formula:
-$$\text{Expected Sum} = \frac{n(n + 1)}{2}$$
+The sum of numbers from 0 to n is given by Gauss's formula:
+```text
+Expected Sum = (n(n + 1)) / (2)
+```
 
 The missing number is simply:
-$$\text{Missing} = \text{Expected Sum} - \sum \text{nums}$$
+```text
+Missing = Expected Sum - sum nums
+```
 
 ```java
 public int missingNumberSum(int[] nums) {
@@ -175,7 +179,7 @@ public int missingNumberSum(int[] nums) {
 }
 ```
 
-> **Note on Overflow:** In languages with fixed-width integers, $n \times (n + 1)$ could overflow if $n$ is very large (e.g. $n > 65535$ for 32-bit signed ints if not careful). XOR is generally preferred by interviewers because it has zero overflow risk.
+> **Note on Overflow:** In languages with fixed-width integers, n * (n + 1) could overflow if n is very large (e.g. n > 65535 for 32-bit signed ints if not careful). XOR is generally preferred by interviewers because it has zero overflow risk.
 
 ---
 
@@ -195,16 +199,16 @@ nums = [0, 1, 3]
 ```
 
 Notice the relationship between each **index** and its **value**:
-- In an ideal array with no missing numbers: `nums[i] == i` for every index $i$.
-- If a number $M$ is missing:
-  - For every index before $M$: `nums[i] == i`
-  - At $M$ and every index after $M$: all numbers are shifted right by 1, so `nums[i] > i` (specifically `nums[i] == i + 1`).
+- In an ideal array with no missing numbers: `nums[i] == i` for every index i.
+- If a number M is missing:
+  - For every index before M: `nums[i] == i`
+  - At M and every index after M: all numbers are shifted right by 1, so `nums[i] > i` (specifically `nums[i] == i + 1`).
 
 ---
 
 # 8. Convert Into a Monotonic Predicate
 
-We ask for each index $i$:
+We ask for each index i:
 
 > **"Has the missing number already occurred at or before index `i`?"**
 
@@ -251,7 +255,7 @@ mid = 1, nums[mid] = 1
 ```
 Here `nums[mid] == mid`.
 This proves that every number up to `mid` is in its rightful place.
-The missing number **cannot** be $\le mid$.
+The missing number **cannot** be <= mid.
 - Eliminate `mid` and everything left:
 ```java
 low = mid + 1;
@@ -262,7 +266,7 @@ Example:
 ```text
 mid = 2, nums[mid] = 3
 ```
-Here `nums[mid] != mid` ($3 \ne 2$).
+Here `nums[mid] != mid` (3 != 2).
 A number was skipped!
 - `mid` could be the first mismatch (the answer).
 - Or the first mismatch could be further left.
@@ -299,12 +303,14 @@ By setting:
 ```java
 high = nums.length;
 ```
-Our search space includes all possible missing values: $[0, n]$.
+Our search space includes all possible missing values: [0, n].
 If every existing index is FALSE, the search naturally converges to `low == nums.length`.
 
 ### Is `nums[mid]` Safe?
 Yes! Because `low < high`, division rounds down so:
-$$\text{mid} < \text{high} \le \text{nums.length}$$
+```text
+mid < high <= nums.length
+```
 Therefore `mid < nums.length`, and `nums[mid]` is **always within array bounds**.
 
 ---
@@ -386,9 +392,9 @@ class Solution {
 
 When asked this question in an interview:
 
-1. **First give the optimal $O(n)$ Time, $O(1)$ Space solution (XOR):**
-   - Explain $a \oplus a = 0$ and $a \oplus 0 = a$.
+1. **First give the optimal O(n) Time, O(1) Space solution (XOR):**
+   - Explain a ^ a = 0 and a ^ 0 = a.
    - Highlight that it avoids integer overflow compared to Gauss's sum.
 2. **If the interviewer asks:** *"What if the array was already sorted?"*
-   - Immediately explain: *"Then we do not need $O(n)$! We can use Binary Search to find the FIRST TRUE index where `nums[i] != i` in **$O(\log n)$** time and **$O(1)$** space."*
+   - Immediately explain: *"Then we do not need O(n)! We can use Binary Search to find the FIRST TRUE index where `nums[i] != i` in **O(log n)** time and **O(1)** space."*
    - This demonstrates complete mastery of both linear techniques and boundary binary search!

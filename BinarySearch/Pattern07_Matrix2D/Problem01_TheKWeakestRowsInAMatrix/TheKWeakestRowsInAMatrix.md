@@ -27,13 +27,13 @@
 
 ## 1. Problem Statement
 
-You are given an $m \times n$ binary matrix `mat` of `1`'s (representing soldiers) and `0`'s (representing civilians). The `1`'s are positioned to the left of the `0`'s in each row.
+You are given an m * n binary matrix `mat` of `1`'s (representing soldiers) and `0`'s (representing civilians). The `1`'s are positioned to the left of the `0`'s in each row.
 
-A row $i$ is **weaker** than a row $j$ if one of the following is true:
-1. The number of soldiers in row $i$ is less than the number of soldiers in row $j$.
-2. Both rows have the same number of soldiers and $i < j$ (smaller row index breaks ties).
+A row i is **weaker** than a row j if one of the following is true:
+1. The number of soldiers in row i is less than the number of soldiers in row j.
+2. Both rows have the same number of soldiers and i < j (smaller row index breaks ties).
 
-Return the indices of the $k$ **weakest** rows in the matrix ordered from **weakest to strongest**.
+Return the indices of the k **weakest** rows in the matrix ordered from **weakest to strongest**.
 
 ---
 
@@ -93,11 +93,11 @@ The 2 weakest rows are [0, 2].
 ---
 
 ### Constraints
-* $m == \text{mat.length}$
-* $n == \text{mat}[i]\text{.length}$
-* $2 \le n, m \le 100$
-* $1 \le k \le m$
-* $\text{mat}[i][j]$ is either `0` or `1`.
+* m == mat.length
+* n == mat[i].length
+* 2 <= n, m <= 100
+* 1 <= k <= m
+* mat[i][j] is either `0` or `1`.
 * All `1`'s appear before `0`'s in every row.
 
 ---
@@ -106,13 +106,13 @@ The 2 weakest rows are [0, 2].
 
 This problem consists of two independent sub-problems:
 1. **Count Soldiers in Each Row:** Leverage the fact that each row is sorted (`1`s before `0`s).
-2. **Select the Top $k$ Weakest Rows:** Sort or maintain a Heap based on a compound key: `(soldierCount, rowIndex)`.
+2. **Select the Top k Weakest Rows:** Sort or maintain a Heap based on a compound key: `(soldierCount, rowIndex)`.
 
 ---
 
 ### Part A: Binary Search for Soldier Count
 
-Since each row is non-increasing (all `1`s followed by all `0`s), we can find the soldier count in $O(\log n)$ instead of $O(n)$.
+Since each row is non-increasing (all `1`s followed by all `0`s), we can find the soldier count in O(log n) instead of O(n).
 
 ```text
 Row:        [1,    1,    1,    0,    0]
@@ -127,20 +127,20 @@ There are two equally valid mental models for this binary search:
 
 #### 1. LAST TRUE Pattern (`nums[mid] == 1`):
 * Search range: `low = 0`, `high = n - 1`.
-* If `nums[mid] == 1`: this is a soldier; answer could be `mid` or further right $\implies low = mid + 1$.
-* If `nums[mid] == 0`: civilian; answer must be to the left $\implies high = mid - 1$.
+* If `nums[mid] == 1`: this is a soldier; answer could be `mid` or further right => low = mid + 1.
+* If `nums[mid] == 0`: civilian; answer must be to the left => high = mid - 1.
 * At loop termination, `high` is the index of the last soldier.
-  * If row is `[1, 1, 1, 0, 0]`: `high = 2` $\implies$ soldier count is `high + 1 = 3`.
-  * If row is `[0, 0, 0]`: `high = -1` $\implies$ soldier count is `high + 1 = 0`.
+  * If row is `[1, 1, 1, 0, 0]`: `high = 2` => soldier count is `high + 1 = 3`.
+  * If row is `[0, 0, 0]`: `high = -1` => soldier count is `high + 1 = 0`.
 
 #### 2. FIRST FALSE Pattern (`nums[mid] == 0` / First Civilian):
 * Search range: `low = 0`, `high = n - 1`.
-* If `nums[mid] == 1`: look right $\implies low = mid + 1$.
-* If `nums[mid] == 0`: look left $\implies high = mid - 1$.
+* If `nums[mid] == 1`: look right => low = mid + 1.
+* If `nums[mid] == 0`: look left => high = mid - 1.
 * At termination, `low` points to the index of the first `0`. **The index of the first `0` is identically the total count of `1`s!**
-  * `[1, 1, 1, 0, 0]` $\implies low = 3$ (count = 3).
-  * `[0, 0, 0]` $\implies low = 0$ (count = 0).
-  * `[1, 1, 1]` $\implies low = 3$ (count = 3).
+  * `[1, 1, 1, 0, 0]` => low = 3 (count = 3).
+  * `[0, 0, 0]` => low = 0 (count = 0).
+  * `[1, 1, 1]` => low = 3 (count = 3).
 
 ---
 
@@ -158,7 +158,9 @@ Java Streams process collections of data functionally in a declarative pipeline.
 
 ### The Pipeline Structure
 Every stream pipeline has three stages:
-$$\text{Source} \longrightarrow \text{Intermediate Operations (Lazy)} \longrightarrow \text{Terminal Operation (Eager)}$$
+```text
+Source -> Intermediate Operations (Lazy) -> Terminal Operation (Eager)
+```
 
 ```
 ArrayList<Pair>
@@ -210,10 +212,10 @@ return list.stream()
   ```java
   a.col != b.col ? Integer.compare(a.col, b.col) : Integer.compare(a.row, b.row)
   ```
-  * `a.col` = soldiers of row $a$.
-  * `b.col` = soldiers of row $b$.
-  * If soldier counts differ $\implies$ sort by soldiers ascending (`a.col < b.col`).
-  * If soldier counts are equal $\implies$ sort by row index ascending (`a.row < b.row`).
+  * `a.col` = soldiers of row a.
+  * `b.col` = soldiers of row b.
+  * If soldier counts differ => sort by soldiers ascending (`a.col < b.col`).
+  * If soldier counts are equal => sort by row index ascending (`a.row < b.row`).
 
 #### Step 3: `.limit(k)`
 * **What it does:** A **short-circuiting intermediate operation**. It truncates the stream so that it emits no more than `k` elements downstream.
@@ -261,7 +263,7 @@ return list.stream()
 If you do not want to use Java Streams, here is how the exact same logic is achieved using traditional imperative loops:
 
 #### Level 1: `Collections.sort` + Traditional Extraction Loop
-Instead of chaining `.limit(k).mapToInt(r -> r.row).toArray()`, sort the list and extract the first $k$ elements using a standard `for` loop:
+Instead of chaining `.limit(k).mapToInt(r -> r.row).toArray()`, sort the list and extract the first k elements using a standard `for` loop:
 
 ```java
 // 1. Sort using standard comparator
@@ -298,13 +300,13 @@ Collections.sort(list, new Comparator<Pair>() {
 ```
 
 #### Level 3: Pure Traditional Nested Loops (No `sort()` Library — Partial Selection Sort)
-If an interviewer says: *"Do not use `Arrays.sort()`, `Collections.sort()`, or `PriorityQueue`. Find the $k$ weakest rows using only traditional loops"*:
+If an interviewer says: *"Do not use `Arrays.sort()`, `Collections.sort()`, or `PriorityQueue`. Find the k weakest rows using only traditional loops"*:
 
-We do **not** need to sort all $m$ elements ($O(m \log m)$)!  
-We can use a **Partial Selection Sort**: run the outer loop only $k$ times. Each pass finds the minimum (weakest) element in the remaining unsorted subarray and swaps it to the front.
+We do **not** need to sort all m elements (O(m log m))!  
+We can use a **Partial Selection Sort**: run the outer loop only k times. Each pass finds the minimum (weakest) element in the remaining unsorted subarray and swaps it to the front.
 
-* **Time Complexity:** $O(k \cdot m)$ — when $k \ll m$, this is faster than $O(m \log m)$!
-* **Space Complexity:** $O(1)$ auxiliary space.
+* **Time Complexity:** O(k * m) — when k << m, this is faster than O(m log m)!
+* **Space Complexity:** O(1) auxiliary space.
 
 ```java
 // Helper method for comparison
@@ -411,15 +413,15 @@ class Solution {
 ```
 
 ### Execution Mechanics:
-1. **Loop over rows:** For each row $i$, binary search locates `high`.
+1. **Loop over rows:** For each row i, binary search locates `high`.
    * For `[1, 1, 0]`, `high = 1` (2 soldiers).
    * For `[0, 0, 0]`, `high = -1` (0 soldiers).
-   * Notice that $-1 < 0 < 1 < 2$, so sorting by `high` produces the identical relative ordering as sorting by actual count!
+   * Notice that -1 < 0 < 1 < 2, so sorting by `high` produces the identical relative ordering as sorting by actual count!
 2. **Comparator correctness:**
    * Primary sort on `a.col` (soldier indicator).
    * Secondary sort on `a.row` (original row index).
 3. **Extraction:**
-   * `.limit(k)` takes the first $k$.
+   * `.limit(k)` takes the first k.
    * `.mapToInt(r -> r.row)` maps each `Pair` back to its original row index `i`.
    * `.toArray()` returns `int[]`.
 
@@ -436,9 +438,9 @@ class Solution {
    * `low` ends at `3` (`nums.length`), `high` ends at `2`.
 3. **Ties in Soldier Counts:**
    * If rows 0, 2, and 3 all have 1 soldier, secondary tie-breaker ensures order `0 -> 2 -> 3`.
-4. **$k == m$:**
+4. **k == m:**
    * Returns all row indices sorted from weakest to strongest.
-5. **$k == 1$:**
+5. **k == 1:**
    * Returns a single-element array containing the absolute weakest row.
 
 ---
@@ -446,16 +448,16 @@ class Solution {
 # 6. All Alternative & Optimal Solutions
 
 ### Approach 1: User's Binary Search + Stream Sort
-* **Time Complexity:** $O(m \log n + m \log m)$
-* **Space Complexity:** $O(m)$
+* **Time Complexity:** O(m log n + m log m)
+* **Space Complexity:** O(m)
 * Clean and concise, standard streaming solution.
 
 ---
 
-### Approach 2: Binary Search + Max-Heap of Size $k$ ($O(m \log n + m \log k)$ — Optimal for $k \ll m$)
+### Approach 2: Binary Search + Max-Heap of Size k (O(m log n + m log k) — Optimal for k << m)
 
-When $m$ is large (e.g. $10^6$) and $k$ is small (e.g. $k = 5$), sorting all $m$ elements ($O(m \log m)$) is wasteful.
-A **Max-Heap of size $k$** keeps the $k$ weakest rows seen so far. The top of the heap is the *strongest* among the $k$ weakest. Whenever the heap exceeds $k$, we evict the strongest.
+When m is large (e.g. 10^6) and k is small (e.g. k = 5), sorting all m elements (O(m log m)) is wasteful.
+A **Max-Heap of size k** keeps the k weakest rows seen so far. The top of the heap is the *strongest* among the k weakest. Whenever the heap exceeds k, we evict the strongest.
 
 ```java
 public int[] kWeakestRowsMaxHeap(int[][] mat, int k) {
@@ -485,14 +487,18 @@ public int[] kWeakestRowsMaxHeap(int[][] mat, int k) {
 
 ---
 
-### Approach 3: Bit/Integer Packing ($O(m \log n + m \log m)$ — Ultra-Fast 1ms)
+### Approach 3: Bit/Integer Packing (O(m log n + m log m) — Ultra-Fast 1ms)
 
-Since $m \le 100$, row index $i < 1000$.
+Since m <= 100, row index i < 1000.
 We can encode `(soldiers, rowIndex)` into a single integer:
-$$\text{encoded} = \text{soldiers} \times 1000 + i$$
-Because `soldiers` is multiplied by $1000$, standard integer comparison automatically sorts by `soldiers` first, and uses `i` as the natural tie-breaker!
+```text
+encoded = soldiers * 1000 + i
+```
+Because `soldiers` is multiplied by 1000, standard integer comparison automatically sorts by `soldiers` first, and uses `i` as the natural tie-breaker!
 To retrieve the row index:
-$$i = \text{encoded} \pmod{1000}$$
+```text
+i = encoded % 1000
+```
 
 ```java
 public int[] kWeakestRowsEncoded(int[][] mat, int k) {
@@ -516,11 +522,11 @@ public int[] kWeakestRowsEncoded(int[][] mat, int k) {
 
 ---
 
-### Approach 4: Vertical Scan (No Sorting, $O(m \times n)$)
+### Approach 4: Vertical Scan (No Sorting, O(m * n))
 
-Traverse column by column from $c = 0$ to $n - 1$.
-The first time we see `mat[r][c] == 0` and row $r$ hasn't been added, row $r$ has exactly $c$ soldiers.
-Because we scan rows $0$ through $m - 1$ within each column, ties are automatically ordered by row index!
+Traverse column by column from c = 0 to n - 1.
+The first time we see `mat[r][c] == 0` and row r hasn't been added, row r has exactly c soldiers.
+Because we scan rows 0 through m - 1 within each column, ties are automatically ordered by row index!
 
 ```java
 public int[] kWeakestRowsVerticalScan(int[][] mat, int k) {
@@ -557,21 +563,21 @@ public int[] kWeakestRowsVerticalScan(int[][] mat, int k) {
 
 | Approach | Time Complexity | Space Complexity | Pros | Cons | When to use in Interviews |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1. User: BS + Stream** | $O(m \log n + m \log m)$ | $O(m)$ | Clean, modern Java functional style | Higher constant factor / stream overhead | When asked to demonstrate modern Java 8 idioms |
-| **2. BS + Max-Heap** | $O(m \log n + m \log k)$ | $O(k)$ | **Optimal when $k \ll m$**; avoids full sort | Slightly more verbose | **Best standard interview answer** |
-| **3. BS + Value Encoding** | $O(m \log n + m \log m)$ | $O(m)$ | Fastest runtime (0–1ms), primitive arrays | Relies on constraint bounds ($m \le 100$) | Great trick to impress interviewer with bit/math packing |
-| **4. Vertical Scan** | $O(m \times n)$ | $O(m)$ | No sorting, simple logic | $O(m \times n)$ can be slower than $O(m \log n)$ when $n$ is large | When matrix is small or rows cannot be binary searched |
+| **1. User: BS + Stream** | O(m log n + m log m) | O(m) | Clean, modern Java functional style | Higher constant factor / stream overhead | When asked to demonstrate modern Java 8 idioms |
+| **2. BS + Max-Heap** | O(m log n + m log k) | O(k) | **Optimal when k << m**; avoids full sort | Slightly more verbose | **Best standard interview answer** |
+| **3. BS + Value Encoding** | O(m log n + m log m) | O(m) | Fastest runtime (0–1ms), primitive arrays | Relies on constraint bounds (m <= 100) | Great trick to impress interviewer with bit/math packing |
+| **4. Vertical Scan** | O(m * n) | O(m) | No sorting, simple logic | O(m * n) can be slower than O(m log n) when n is large | When matrix is small or rows cannot be binary searched |
 
 ---
 
 # 8. Interview Follow-Up Questions
 
-### Q1: What if $m = 10^7$ (10 million rows) and $k = 10$?
-* **Answer:** Sorting all $m$ elements requires $O(m \log m)$ time and $\approx 10^7 \times 8$ bytes $\approx 80$ MB of memory.
-* Using a **Max-Heap of size $k = 10$**, we only store 10 elements in memory. Processing takes $O(m \log n + m \log 10) \approx O(m \log n)$ time.
+### Q1: What if m = 10^7 (10 million rows) and k = 10?
+* **Answer:** Sorting all m elements requires O(m log m) time and ~ 10^7 * 8 bytes ~ 80 MB of memory.
+* Using a **Max-Heap of size k = 10**, we only store 10 elements in memory. Processing takes O(m log n + m log 10) ~ O(m log n) time.
 
 ### Q2: What if the matrix is too large to fit in RAM and is streamed row-by-row from disk?
-* **Answer:** Maintain a streaming Max-Heap of size $k$. Read one row from disk, binary search its soldier count in $O(\log n)$, push to heap, and prune to size $k$. Memory footprint remains strictly $O(k)$.
+* **Answer:** Maintain a streaming Max-Heap of size k. Read one row from disk, binary search its soldier count in O(log n), push to heap, and prune to size k. Memory footprint remains strictly O(k).
 
 ### Q3: What if the rows are NOT sorted?
-* **Answer:** If `1`s and `0`s are scattered arbitrarily, binary search is impossible. You must sum or count `1`s in $O(n)$ per row (or using `Integer.bitCount` if bit-packed), giving $O(m \times n)$ total time.
+* **Answer:** If `1`s and `0`s are scattered arbitrarily, binary search is impossible. You must sum or count `1`s in O(n) per row (or using `Integer.bitCount` if bit-packed), giving O(m * n) total time.

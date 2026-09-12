@@ -482,7 +482,7 @@ return high;
 
 # 11. Square Root — Complete Derivation
 
-**Problem:** `sqrt(x)` — find largest integer `i` such that $i^2 \le x$.
+**Problem:** `sqrt(x)` — find largest integer `i` such that i^2 <= x.
 
 ### Step 1 — Define the predicate
 ```java
@@ -490,7 +490,7 @@ isValid(i) = (long) i * i <= x
 ```
 
 ### Step 2 — Check monotonicity
-If $i^2 \le x$, then every smaller non-negative integer is also valid.
+If i^2 <= x, then every smaller non-negative integer is also valid.
 ```text
 T T T T F F F F
 ```
@@ -499,8 +499,8 @@ T T T T F F F F
 We want: **LAST TRUE**.
 
 ### Step 4 — Decide what to do at `mid`
-- If $mid^2 \le x$: `mid` is valid. Search right: `low = mid + 1;`
-- If $mid^2 > x$: `mid` and everything right are invalid. Search left: `high = mid - 1;`
+- If mid^2 <= x: `mid` is valid. Search right: `low = mid + 1;`
+- If mid^2 > x: `mid` and everything right are invalid. Search left: `high = mid - 1;`
 
 ### Step 5 — Code
 
@@ -574,14 +574,14 @@ You could use:
 ```java
 high = x;
 ```
-because $\sqrt{x} \le x$ for every non-negative integer $x$.
+because sqrt(x) <= x for every non-negative integer x.
 
 For example:
-- $\sqrt{10} \approx 3$
-- $\sqrt{100} = 10$
-- $\sqrt{1000} \approx 31$
+- sqrt(10) ~ 3
+- sqrt(100) = 10
+- sqrt(1000) ~ 31
 
-So $x$ is always a valid upper bound for the answer.
+So x is always a valid upper bound for the answer.
 
 ### Trace for `x = 0`:
 ```text
@@ -636,16 +636,16 @@ Ask:
 ### Question 1: What exactly am I searching for?
 Examples:
 - Exact target
-- First position $\ge$ target
-- Last position $\le$ target
+- First position >= target
+- Last position <= target
 - Minimum possible answer
 - Maximum possible answer
 
 ### Question 2: Can I define a monotonic True/False predicate?
 Examples:
 - `nums[i] >= target`
-- $i^2 \le x$
-- Can we ship all packages within $D$ days?
+- i^2 <= x
+- Can we ship all packages within D days?
 
 ### Question 3: Am I finding FIRST TRUE or LAST TRUE?
 Draw it:
@@ -687,7 +687,7 @@ The exact boundary update follows from that decision.
 If you forget binary search six months from now, reconstruct it using this process:
 
 - **Step 1:** Write the answer in plain English.
-  *(e.g., "I need the largest integer whose square is $\le x$")*
+  *(e.g., "I need the largest integer whose square is <= x")*
 - **Step 2:** Turn it into a predicate.
   *(e.g., `valid(i) = (long) i * i <= x`)*
 - **Step 3:** Draw the predicate.
@@ -698,11 +698,11 @@ If you forget binary search six months from now, reconstruct it using this proce
   - If valid: search right for better → `low = mid + 1;`
   - If invalid: eliminate `mid` and right → `high = mid - 1;`
 - **Step 6:** Choose a loop that guarantees progress.
-  - FIRST TRUE $\to$ `while (low < high)`
-  - LAST TRUE  $\to$ `while (low <= high)`
+  - FIRST TRUE -> `while (low < high)`
+  - LAST TRUE  -> `while (low <= high)`
 - **Step 7:** Ask what remains when the loop stops.
-  - For FIRST TRUE: `low == high` $\to$ return `low`
-  - For LAST TRUE: `low > high` $\to$ return `high`
+  - For FIRST TRUE: `low == high` -> return `low`
+  - For LAST TRUE: `low > high` -> return `high`
 
 ---
 
@@ -830,5 +830,5 @@ The code may vary slightly depending on the invariant, but the reasoning stays t
 And the single question to remember is:
 
 > **"Can `mid` still be the answer?"**
-> - **Yes** $\to$ keep it.
-> - **No** $\to$ eliminate it.
+> - **Yes** -> keep it.
+> - **No** -> eliminate it.

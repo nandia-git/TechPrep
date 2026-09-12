@@ -60,11 +60,11 @@ Explanation: The empty subsequence is the only subsequence having a sum <= 1, so
 ---
 
 ### Constraints
-* $n == \text{nums.length}$
-* $m == \text{queries.length}$
-* $1 \le n, m \le 1000$
-* $1 \le \text{nums}[i] \le 10^6$
-* $1 \le \text{queries}[i] \le 10^9$
+* n == nums.length
+* m == queries.length
+* 1 <= n, m <= 1000
+* 1 <= nums[i] <= 10^6
+* 1 <= queries[i] <= 10^9
 
 ---
 
@@ -73,10 +73,10 @@ Explanation: The empty subsequence is the only subsequence having a sum <= 1, so
 ### Step 1: The Greedy Choice Property
 A subsequence allows picking **any subset** of elements from `nums`. The order in which we pick them does not matter for their sum.
 
-To **maximize the count** of chosen elements while staying within a budget $Q$:
+To **maximize the count** of chosen elements while staying within a budget Q:
 * Which numbers should we choose first?
 * **Always pick the smallest available numbers!**
-* Picking a larger number instead of a smaller one uses up more of the budget $Q$ without providing any additional elements.
+* Picking a larger number instead of a smaller one uses up more of the budget Q without providing any additional elements.
 
 Therefore, sorting `nums` in **ascending order** is provably optimal.
 
@@ -84,10 +84,14 @@ Therefore, sorting `nums` in **ascending order** is provably optimal.
 
 ### Step 2: The Monotonic Prefix Sum Array
 Once `nums` is sorted:
-$$\text{nums} = [1, 2, 4, 5]$$
+```text
+nums = [1, 2, 4, 5]
+```
 
 Compute its cumulative running sum (prefix sum):
-$$\text{prefix} = [1, 3, 7, 12]$$
+```text
+prefix = [1, 3, 7, 12]
+```
 
 Meaning of `prefix[i]`:
 * `prefix[0] = 1`: Minimum sum to pick **1** element.
@@ -95,16 +99,20 @@ Meaning of `prefix[i]`:
 * `prefix[2] = 7`: Minimum sum to pick **3** elements.
 * `prefix[3] = 12`: Minimum sum to pick **4** elements.
 
-Because all $\text{nums}[i] \ge 1$ (strictly positive), the `prefix` array is **strictly monotonically increasing**:
-$$\text{prefix}[0] < \text{prefix}[1] < \text{prefix}[2] < \dots < \text{prefix}[n - 1]$$
+Because all nums[i] >= 1 (strictly positive), the `prefix` array is **strictly monotonically increasing**:
+```text
+prefix[0] < prefix[1] < prefix[2] < ... < prefix[n - 1]
+```
 
 ---
 
 ### Step 3: Binary Search on Prefix Sums (LAST TRUE / Upper Bound)
 
-For each query $Q$, we want to find the **maximum number of elements** whose sum is $\le Q$.
+For each query Q, we want to find the **maximum number of elements** whose sum is <= Q.
 This translates directly to finding the **last index `high`** where:
-$$\text{prefix}[mid] \le Q$$
+```text
+prefix[mid] <= Q
+```
 
 ```text
 prefix:      [ 1,     3,     7,     12 ]   Query Q = 10
@@ -116,8 +124,8 @@ Predicate:     T      T      T       F
 Result: Size = high + 1 = 2 + 1 = 3 elements!
 ```
 
-* If $Q < \text{prefix}[0]$ (e.g. $Q = 0$): `high` ends at `-1` $\implies$ Size = `high + 1 = 0`.
-* If $Q \ge \text{prefix}[n - 1]$: `high` ends at $n - 1$ $\implies$ Size = `n`.
+* If Q < prefix[0] (e.g. Q = 0): `high` ends at `-1` => Size = `high + 1 = 0`.
+* If Q >= prefix[n - 1]: `high` ends at n - 1 => Size = `n`.
 
 > [!TIP]
 > Notice that `high + 1` automatically gives the exact answer for all cases, including when no elements can be picked (`high = -1` gives `-1 + 1 = 0`).  
@@ -164,45 +172,45 @@ class Solution {
 ```
 
 ### Execution Mechanics & Invariants:
-1. **Sorting:** `Arrays.sort(nums)` takes $O(n \log n)$ to sort elements greedily.
-2. **Prefix Sum Construction:** `prefix[i] = prefix[i - 1] + nums[i]` takes $O(n)$ time.
+1. **Sorting:** `Arrays.sort(nums)` takes O(n log n) to sort elements greedily.
+2. **Prefix Sum Construction:** `prefix[i] = prefix[i - 1] + nums[i]` takes O(n) time.
 3. **`getLastLessEqual` (LAST TRUE Pattern):**
    * Predicate: `prefix[mid] <= target`.
-   * When `prefix[mid] <= target`: `mid` is a valid candidate; we check right $\implies low = mid + 1$.
-   * When `prefix[mid] > target`: `mid` exceeds the budget; we check left $\implies high = mid - 1$.
-   * At loop termination, `high` is the index of the largest prefix sum $\le target$.
+   * When `prefix[mid] <= target`: `mid` is a valid candidate; we check right => low = mid + 1.
+   * When `prefix[mid] > target`: `mid` exceeds the budget; we check left => high = mid - 1.
+   * At loop termination, `high` is the index of the largest prefix sum <= target.
    * If even `prefix[0] > target`, `high` becomes `-1`.
 4. **Answer Mapping:**
-   * If `x == -1`: No elements fit in the budget $\implies ans[i] = 0$.
-   * Otherwise: Elements from index $0$ through $x$ can be taken $\implies ans[i] = x + 1$.
+   * If `x == -1`: No elements fit in the budget => ans[i] = 0.
+   * Otherwise: Elements from index 0 through x can be taken => ans[i] = x + 1.
 
 ---
 
 # 4. Subtle Pitfalls & Edge Cases
 
-1. **Query Smaller Than Smallest Element ($Q < nums[0]$):**
-   * `x = -1` $\implies ans[i] = 0$. Handled cleanly.
-2. **Query Larger Than Total Sum ($Q \ge prefix[n-1]$):**
-   * `x = n - 1` $\implies ans[i] = n$. All elements can be selected.
+1. **Query Smaller Than Smallest Element (Q < nums[0]):**
+   * `x = -1` => ans[i] = 0. Handled cleanly.
+2. **Query Larger Than Total Sum (Q >= prefix[n-1]):**
+   * `x = n - 1` => ans[i] = n. All elements can be selected.
 3. **Integer Overflow Check:**
-   * Constraints: $nums[i] \le 10^6$ and $n \le 1000$.
-   * Maximum possible prefix sum = $1000 \times 10^6 = 10^9$.
-   * Since $10^9 < 2.14 \times 10^9$ (`Integer.MAX_VALUE`), the prefix sums **safely fit within standard 32-bit signed integers** (`int`).
-4. **Single Element Array ($n = 1$):**
-   * `nums = [5], queries = [4, 5, 6]` $\implies ans = [0, 1, 1]$.
+   * Constraints: nums[i] <= 10^6 and n <= 1000.
+   * Maximum possible prefix sum = 1000 * 10^6 = 10^9.
+   * Since 10^9 < 2.14 * 10^9 (`Integer.MAX_VALUE`), the prefix sums **safely fit within standard 32-bit signed integers** (`int`).
+4. **Single Element Array (n = 1):**
+   * `nums = [5], queries = [4, 5, 6]` => ans = [0, 1, 1].
 
 ---
 
 # 5. All Alternative & Optimal Solutions
 
 ### Approach 1: User's Greedy Sort + Prefix Sum + Binary Search
-* **Time Complexity:** $O(n \log n + m \log n)$
-* **Space Complexity:** $O(n)$ for prefix array
+* **Time Complexity:** O(n log n + m log n)
+* **Space Complexity:** O(n) for prefix array
 * Clean and modular.
 
 ---
 
-### Approach 2: In-Place Prefix Sum ($O(n \log n + m \log n)$ Time, $O(1)$ Space)
+### Approach 2: In-Place Prefix Sum (O(n log n + m log n) Time, O(1) Space)
 
 We don't even need a separate `prefix` array! We can accumulate the prefix sum directly in `nums`:
 
@@ -237,12 +245,12 @@ private int upperBound(int[] arr, int target) {
 
 ---
 
-### Approach 3: Using Java Built-In `Arrays.binarySearch` ($O(n \log n + m \log n)$)
+### Approach 3: Using Java Built-In `Arrays.binarySearch` (O(n log n + m log n))
 
 Java's `Arrays.binarySearch` returns:
 * `index >= 0`: Exact match found. The count is `index + 1`.
 * `index < 0`: Not found. Returns `-(insertion_point) - 1`.
-* In both cases, the count of elements $\le target$ is:
+* In both cases, the count of elements <= target is:
   ```java
   int idx = Arrays.binarySearch(nums, queries[i]);
   ans[i] = idx >= 0 ? idx + 1 : -idx - 1;
@@ -250,7 +258,7 @@ Java's `Arrays.binarySearch` returns:
 
 ---
 
-### Approach 4: Offline Two-Pointer Scan ($O(n \log n + m \log m)$ Time, $O(m)$ Space)
+### Approach 4: Offline Two-Pointer Scan (O(n log n + m log m) Time, O(m) Space)
 
 If queries are sorted offline by value, we can use a two-pointer sliding window without binary searching:
 
@@ -287,10 +295,10 @@ public int[] answerQueriesOffline(int[] nums, int[] queries) {
 
 | Approach | Time Complexity | Space Complexity | Pros | Cons | Best Use Case |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1. User: BS + Prefix** | $O(n \log n + m \log n)$ | $O(n)$ | Clean, modular, intuitive LAST TRUE pattern | Extra array allocation | Standard interview practice |
-| **2. In-Place BS** | $O(n \log n + m \log n)$ | $O(1)$ auxiliary | Zero extra space, `low` directly gives size | Overwrites input `nums` | **Most optimal interview code** |
-| **3. `Arrays.binarySearch`** | $O(n \log n + m \log n)$ | $O(1)$ auxiliary | 3 lines of code using Java standard library | Requires knowing `-(ins) - 1` formula | Quick CP / LeetCode implementation |
-| **4. Offline Two Pointers** | $O(n \log n + m \log m)$ | $O(m)$ | Linear scan after sorting, no BS | Higher overhead for sorting queries | When $m \gg n$ or queries are pre-sorted |
+| **1. User: BS + Prefix** | O(n log n + m log n) | O(n) | Clean, modular, intuitive LAST TRUE pattern | Extra array allocation | Standard interview practice |
+| **2. In-Place BS** | O(n log n + m log n) | O(1) auxiliary | Zero extra space, `low` directly gives size | Overwrites input `nums` | **Most optimal interview code** |
+| **3. `Arrays.binarySearch`** | O(n log n + m log n) | O(1) auxiliary | 3 lines of code using Java standard library | Requires knowing `-(ins) - 1` formula | Quick CP / LeetCode implementation |
+| **4. Offline Two Pointers** | O(n log n + m log m) | O(m) | Linear scan after sorting, no BS | Higher overhead for sorting queries | When m >> n or queries are pre-sorted |
 
 ---
 
@@ -299,7 +307,7 @@ public int[] answerQueriesOffline(int[] nums, int[] queries) {
 ### Q1: What if elements in `nums` could be negative or zero?
 * **Answer:** If elements can be negative, the greedy strategy of sorting breaks down! A negative number *reduces* the sum, allowing you to pick even more elements. The problem transforms into the NP-complete **0/1 Knapsack Problem / Dynamic Programming**.
 
-### Q2: What if $n = 10^5$ and $m = 10^5$?
-* Sorting `nums` takes $O(n \log n) \approx 1.7 \times 10^6$ ops.
-* Each of the $m$ queries takes $\log_2(n) \approx 17$ ops $\implies 1.7 \times 10^6$ ops.
-* Total operations $\approx 3.4 \times 10^6$, which easily executes in $\approx 20$ ms. Binary Search scales exceptionally well!
+### Q2: What if n = 10^5 and m = 10^5?
+* Sorting `nums` takes O(n log n) ~ 1.7 * 10^6 ops.
+* Each of the m queries takes log2(n) ~ 17 ops => 1.7 * 10^6 ops.
+* Total operations ~ 3.4 * 10^6, which easily executes in ~ 20 ms. Binary Search scales exceptionally well!

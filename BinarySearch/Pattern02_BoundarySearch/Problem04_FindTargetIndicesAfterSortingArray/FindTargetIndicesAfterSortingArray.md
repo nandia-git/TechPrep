@@ -71,16 +71,18 @@ Explanation: 4 does not exist in nums.
 ---
 
 ### Constraints
-* $1 \le \text{nums.length} \le 100$
-* $1 \le \text{nums}[i], \text{target} \le 100$
+* 1 <= nums.length <= 100
+* 1 <= nums[i], target <= 100
 
 ---
 
 # 2. Core Mental Model
 
-### Pattern A: Binary Search on Sorted Array ($O(n \log n)$)
+### Pattern A: Binary Search on Sorted Array (O(n log n))
 Once `nums` is sorted, all occurrences of `target` are clustered together in a single **contiguous segment**:
-$$[\text{firstIndex}, \; \text{lastIndex}]$$
+```text
+[firstIndex, lastIndex]
+```
 
 ```text
 Sorted nums:   [ 1,    2,    2,    3,    5 ]   target = 2
@@ -100,7 +102,7 @@ To locate this contiguous segment:
 
 ---
 
-### Pattern B: Single-Pass Counting ($O(n)$ Time, $O(1)$ Space) — **Globally Optimal Without Sorting!**
+### Pattern B: Single-Pass Counting (O(n) Time, O(1) Space) — **Globally Optimal Without Sorting!**
 
 Ask the fundamental question:  
 > *"What determines the final position of `target` in a sorted array?"*
@@ -108,11 +110,17 @@ Ask the fundamental question:
 In any sorted array:
 1. Every element **strictly smaller than `target`** will be placed **before `target`**.
    Therefore, the **first occurrence** of `target` will be at index:
-   $$\text{lessCount} = \text{number of elements in } nums < target$$
+   ```text
+   lessCount = number of elements in nums < target
+   ```
 2. How many times does `target` appear?
-   $$\text{targetCount} = \text{number of elements in } nums == target$$
+   ```text
+   targetCount = number of elements in nums == target
+   ```
 3. Therefore, in the sorted array, `target` will occupy the indices:
-   $$[\text{lessCount}, \; \text{lessCount} + 1, \; \dots, \; \text{lessCount} + \text{targetCount} - 1]$$
+   ```text
+   [lessCount, lessCount + 1, ..., lessCount + targetCount - 1]
+   ```
 
 ```text
 Example: nums = [1, 2, 5, 2, 3], target = 2
@@ -128,8 +136,8 @@ Indices are: 1, 2 -> Return [1, 2]!
 ```
 
 * **No sorting needed!**
-* **Time:** $O(n)$ strictly linear.
-* **Space:** $O(1)$ auxiliary.
+* **Time:** O(n) strictly linear.
+* **Space:** O(1) auxiliary.
 * Runs in **0ms** on LeetCode!
 
 ---
@@ -163,12 +171,12 @@ class Solution {
 ```
 
 ### Execution Mechanics & Invariants:
-1. **Sorting:** `Arrays.sort(nums)` takes $O(n \log n)$.
+1. **Sorting:** `Arrays.sort(nums)` takes O(n log n).
 2. **Binary Search (`low < high`):**
    * Predicate: `nums[mid] >= target`.
-   * When `nums[mid] < target`: `mid` is too small $\implies low = mid + 1$.
-   * When `nums[mid] >= target`: `mid` could be the first occurrence $\implies high = mid$.
-   * At loop termination (`low == high`), `low` is the **lower bound index** (first element $\ge target$).
+   * When `nums[mid] < target`: `mid` is too small => low = mid + 1.
+   * When `nums[mid] >= target`: `mid` could be the first occurrence => high = mid.
+   * At loop termination (`low == high`), `low` is the **lower bound index** (first element >= target).
 3. **Linear Collection:**
    * Starting at `low`, iterate while `nums[i] == target`.
    * As soon as `nums[i] != target`, break immediately.
@@ -201,13 +209,13 @@ class Solution {
 # 5. All Alternative & Optimal Solutions
 
 ### Approach 1: User's Binary Search (Lower Bound + Linear Scan)
-* **Time Complexity:** $O(n \log n)$
-* **Space Complexity:** $O(1)$ auxiliary
+* **Time Complexity:** O(n log n)
+* **Space Complexity:** O(1) auxiliary
 * Clean and intuitive.
 
 ---
 
-### Approach 2: Pure Dual Binary Search ($O(n \log n)$ Sort, $O(\log n)$ Search)
+### Approach 2: Pure Dual Binary Search (O(n log n) Sort, O(log n) Search)
 
 Find both the first occurrence and the last occurrence strictly using binary search:
 
@@ -264,7 +272,7 @@ private int findLast(int[] nums, int target) {
 
 ---
 
-### Approach 3: Single-Pass Counting ($O(n)$ Time, $O(1)$ Space — **Globally Optimal 0ms**)
+### Approach 3: Single-Pass Counting (O(n) Time, O(1) Space — **Globally Optimal 0ms**)
 
 No sorting required at all!
 
@@ -295,7 +303,7 @@ public List<Integer> targetIndicesCounting(int[] nums, int target) {
 
 ---
 
-### Approach 4: Simple Sort + Full Scan ($O(n \log n)$)
+### Approach 4: Simple Sort + Full Scan (O(n log n))
 
 ```java
 public List<Integer> targetIndicesSortAndScan(int[] nums, int target) {
@@ -316,17 +324,17 @@ public List<Integer> targetIndicesSortAndScan(int[] nums, int target) {
 
 | Approach | Time Complexity | Space Complexity | Pros | Cons | Best Use Case |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1. Single-Pass Counting** | $O(n)$ | $O(1)$ auxiliary | **Globally optimal (0ms)**, no sorting needed | Requires mathematical insight | **Best interview answer** |
-| **2. User: BS + Scan** | $O(n \log n)$ | $O(1)$ auxiliary | Fast search once sorted | Modifies array / sorts | Good binary search practice |
-| **3. Dual Binary Search** | $O(n \log n)$ | $O(1)$ auxiliary | Pure $O(\log n)$ search phase | More lines of code | Classic LeetCode 34 pattern |
-| **4. Sort + Linear Scan** | $O(n \log n)$ | $O(1)$ auxiliary | Easiest to write | Scans entire array | Quick baseline |
+| **1. Single-Pass Counting** | O(n) | O(1) auxiliary | **Globally optimal (0ms)**, no sorting needed | Requires mathematical insight | **Best interview answer** |
+| **2. User: BS + Scan** | O(n log n) | O(1) auxiliary | Fast search once sorted | Modifies array / sorts | Good binary search practice |
+| **3. Dual Binary Search** | O(n log n) | O(1) auxiliary | Pure O(log n) search phase | More lines of code | Classic LeetCode 34 pattern |
+| **4. Sort + Linear Scan** | O(n log n) | O(1) auxiliary | Easiest to write | Scans entire array | Quick baseline |
 
 ---
 
 # 7. Interview Follow-Up Questions
 
-### Q1: Can we solve this problem in $O(n)$ time without modifying the input array?
-* **Answer:** Yes! **Approach 3 (Single-Pass Counting)** counts elements $< target$ and elements $== target$ in $O(n)$ time without sorting or modifying `nums` at all.
+### Q1: Can we solve this problem in O(n) time without modifying the input array?
+* **Answer:** Yes! **Approach 3 (Single-Pass Counting)** counts elements < target and elements == target in O(n) time without sorting or modifying `nums` at all.
 
 ### Q2: What if the array is already sorted?
-* **Answer:** If `nums` is pre-sorted, sorting is bypassed ($0$ ms). Use **Approach 2 (Dual Binary Search)** to find `first` and `last` in $O(\log n)$ time, then output the indices in $O(\text{targetCount})$ time. Total time becomes $O(\log n + k)$.
+* **Answer:** If `nums` is pre-sorted, sorting is bypassed (0 ms). Use **Approach 2 (Dual Binary Search)** to find `first` and `last` in O(log n) time, then output the indices in O(targetCount) time. Total time becomes O(log n + k).

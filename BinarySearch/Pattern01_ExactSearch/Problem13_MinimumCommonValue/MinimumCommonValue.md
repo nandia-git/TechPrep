@@ -59,8 +59,8 @@ Explanation: There are no common elements in nums1 and nums2, so return -1.
 ---
 
 ### Constraints
-* $1 \le \text{nums1.length}, \text{nums2.length} \le 10^5$
-* $1 \le \text{nums1}[i], \text{nums2}[j] \le 10^9$
+* 1 <= nums1.length, nums2.length <= 10^5
+* 1 <= nums1[i], nums2[j] <= 10^9
 * Both `nums1` and `nums2` are sorted in **non-decreasing order**.
 
 ---
@@ -71,15 +71,15 @@ Since both arrays are already sorted in ascending order, there are two primary a
 
 ---
 
-### Method 1: Two Pointers ($O(n + m)$ Time, $O(1)$ Space) — **Optimal for Similar Sizes ($n \approx m$)**
+### Method 1: Two Pointers (O(n + m) Time, O(1) Space) — **Optimal for Similar Sizes (n ~ m)**
 
 Maintain pointer `i` at `nums1[0]` and pointer `j` at `nums2[0]`:
 * If `nums1[i] == nums2[j]`:
   * Since we process both arrays in ascending order, the very first match we encounter is **guaranteed to be the minimum common value**! Return it immediately.
 * If `nums1[i] < nums2[j]`:
-  * `nums1[i]` is strictly smaller than the current element in `nums2`. Since `nums2` is sorted, `nums1[i]` cannot match `nums2[j]` or anything after it. Move $i++$!
+  * `nums1[i]` is strictly smaller than the current element in `nums2`. Since `nums2` is sorted, `nums1[i]` cannot match `nums2[j]` or anything after it. Move i++!
 * If `nums1[i] > nums2[j]`:
-  * `nums2[j]` is strictly smaller. Move $j++$!
+  * `nums2[j]` is strictly smaller. Move j++!
 
 ```text
 nums1 = [ 1,   2,   3,   6 ]      nums2 = [ 2,   3,   4,   5 ]
@@ -95,25 +95,25 @@ nums1[1] = 2 == nums2[0] = 2 -> MATCH! Return 2!
 
 ---
 
-### Method 2: Binary Search ($O(n \log m)$) — **Optimal for Asymmetric Sizes ($n \ll m$)**
+### Method 2: Binary Search (O(n log m)) — **Optimal for Asymmetric Sizes (n << m)**
 
 For each element `num` in `nums1`, binary search for its existence in `nums2`:
 * Because `nums1` is sorted, the first `num` that exists in `nums2` is the minimum common value.
-* Search takes $O(\log m)$ per element.
+* Search takes O(log m) per element.
 
 ---
 
 ### Deep Interview Trade-Off: When is Binary Search Faster Than Two Pointers?
 
-| Scenario | Array Sizes | Two Pointers $O(n + m)$ | Binary Search $O(n \log m)$ | Winner |
+| Scenario | Array Sizes | Two Pointers O(n + m) | Binary Search O(n log m) | Winner |
 | :--- | :--- | :--- | :--- | :--- |
-| **Similar Lengths** | $n = 10^5, m = 10^5$ | $\approx 2 \times 10^5$ ops | $10^5 \times \log_2(10^5) \approx 1.7 \times 10^6$ ops | **Two Pointers ($8\times$ faster)** |
-| **Heavily Asymmetric** | $n = 5, m = 10^7$ | $\approx 10^7$ ops | $5 \times \log_2(10^7) \approx 5 \times 24 = \mathbf{120}$ ops | **Binary Search ($80,000\times$ faster!)** |
+| **Similar Lengths** | n = 10^5, m = 10^5 | ~ 2 * 10^5 ops | 10^5 * log2(10^5) ~ 1.7 * 10^6 ops | **Two Pointers (8 * faster)** |
+| **Heavily Asymmetric** | n = 5, m = 10^7 | ~ 10^7 ops | 5 * log2(10^7) ~ 5 * 24 = 120 ops | **Binary Search (80,000 * faster!)** |
 
 > [!TIP]
 > **Key Interview Takeaway:**  
-> When both arrays are comparable in size ($n \approx m$), **Two Pointers** is optimal.  
-> When one array is vastly smaller ($n \ll m$), **Binary Search on the larger array** dominates because $\log m \ll m$.
+> When both arrays are comparable in size (n ~ m), **Two Pointers** is optimal.  
+> When one array is vastly smaller (n << m), **Binary Search on the larger array** dominates because log m << m.
 
 ---
 
@@ -144,13 +144,13 @@ class Solution {
 
 ### Execution Mechanics:
 1. **Iterate sequentially through `nums1`:**
-   * Because `nums1` is sorted, numbers are tested in strictly increasing order ($nums1[0] \le nums1[1] \le \dots$).
+   * Because `nums1` is sorted, numbers are tested in strictly increasing order (nums1[0] <= nums1[1] <= ...).
    * The first number that returns `true` from `inArray` is guaranteed to be the minimum common value.
 2. **`inArray` (Exact Match Binary Search):**
    * Standard 3-branch binary search on `nums2`.
    * When `nums[mid] == x`: found, returns `true`.
-   * When `nums[mid] > x`: target is smaller, look left $\implies high = mid - 1$.
-   * When `nums[mid] < x`: target is larger, look right $\implies low = mid + 1$.
+   * When `nums[mid] > x`: target is smaller, look left => high = mid - 1.
+   * When `nums[mid] < x`: target is larger, look right => low = mid + 1.
 3. **If loop completes with no match:** Returns `-1`.
 
 ---
@@ -162,14 +162,14 @@ class Solution {
    * Two pointers advance alternately until both pointers reach the end. Returns `-1`.
 2. **Match at the Very First Element:**
    * `nums1 = [2, 5, 8]`, `nums2 = [2, 9, 10]`.
-   * Instantly returns `2` in $O(1)$ comparisons.
+   * Instantly returns `2` in O(1) comparisons.
 3. **Arrays with Heavy Duplicates:**
    * `nums1 = [2, 2, 2, 2]`, `nums2 = [2, 2]`.
    * Handled cleanly without extra conditions.
 4. **Disjoint Value Ranges:**
    * `nums1 = [1, 2, 3]`, `nums2 = [100, 200, 300]`.
    * Pointers for `nums1` advance to the end without matching.
-5. **Array Sizes $n \gg m$ vs $n \ll m$:**
+5. **Array Sizes n >> m vs n << m:**
    * In binary search, always search the **larger** array while iterating over the **smaller** array:
      ```java
      if (nums1.length > nums2.length) return getCommon(nums2, nums1);
@@ -179,13 +179,13 @@ class Solution {
 
 # 5. All Alternative & Optimal Solutions
 
-### Approach 1: User's Binary Search ($O(n \log m)$ Time, $O(1)$ Space)
+### Approach 1: User's Binary Search (O(n log m) Time, O(1) Space)
 * Iterates through `nums1` and binary searches in `nums2`.
-* Time: $O(n \log m)$.
+* Time: O(n log m).
 
 ---
 
-### Approach 2: Two Pointers ($O(n + m)$ Time, $O(1)$ Space — **Globally Optimal for Similar Sizes**)
+### Approach 2: Two Pointers (O(n + m) Time, O(1) Space — **Globally Optimal for Similar Sizes**)
 
 ```java
 public int getCommonTwoPointers(int[] nums1, int[] nums2) {
@@ -208,7 +208,7 @@ public int getCommonTwoPointers(int[] nums1, int[] nums2) {
 
 ---
 
-### Approach 3: Adaptive Binary Search ($O(\min(n, m) \log(\max(n, m)))$ Time, $O(1)$ Space)
+### Approach 3: Adaptive Binary Search (O(min(n, m) log(max(n, m))) Time, O(1) Space)
 
 Always iterate over the smaller array to minimize the number of binary searches:
 
@@ -241,7 +241,7 @@ private boolean binarySearch(int[] nums, int target) {
 
 ---
 
-### Approach 4: Hash Set ($O(n + m)$ Time, $O(n)$ Space)
+### Approach 4: Hash Set (O(n + m) Time, O(n) Space)
 
 Insert all elements of `nums1` into a `HashSet`, then find the first element of `nums2` present in the set:
 
@@ -263,17 +263,17 @@ public int getCommonHashSet(int[] nums1, int[] nums2) {
 
 | Approach | Time Complexity | Space Complexity | Pros | Cons | Best Use Case |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1. Two Pointers** | $O(n + m)$ | $O(1)$ auxiliary | **Fastest when $n \approx m$**, single pass | Inefficient if $n \ll m$ | Standard interview choice |
-| **2. Adaptive BS** | $O(\min(n, m) \log(\max(n, m)))$ | $O(1)$ auxiliary | **Vastly superior if $n \ll m$** | Slightly more comparisons if $n \approx m$ | When sizes differ by orders of magnitude |
-| **3. User: BS** | $O(n \log m)$ | $O(1)$ auxiliary | Clean separation | Unfavorable if $n > m$ | Good baseline BS |
-| **4. Hash Set** | $O(n + m)$ | $O(n)$ | Unordered data compatible | High memory overhead | When inputs are not sorted |
+| **1. Two Pointers** | O(n + m) | O(1) auxiliary | **Fastest when n ~ m**, single pass | Inefficient if n << m | Standard interview choice |
+| **2. Adaptive BS** | O(min(n, m) log(max(n, m))) | O(1) auxiliary | **Vastly superior if n << m** | Slightly more comparisons if n ~ m | When sizes differ by orders of magnitude |
+| **3. User: BS** | O(n log m) | O(1) auxiliary | Clean separation | Unfavorable if n > m | Good baseline BS |
+| **4. Hash Set** | O(n + m) | O(n) | Unordered data compatible | High memory overhead | When inputs are not sorted |
 
 ---
 
 # 7. Interview Follow-Up Questions
 
-### Q1: What if `nums1` has size 10 and `nums2` has size $10^9$ (1 billion elements)?
-* **Answer:** Two Pointers would take up to $10^9$ steps! Using **Binary Search**, we only perform 10 searches of $\log_2(10^9) \approx 30$ operations each $\implies 300$ operations total. Binary search is astronomically faster here.
+### Q1: What if `nums1` has size 10 and `nums2` has size 10^9 (1 billion elements)?
+* **Answer:** Two Pointers would take up to 10^9 steps! Using **Binary Search**, we only perform 10 searches of log2(10^9) ~ 30 operations each => 300 operations total. Binary search is astronomically faster here.
 
 ### Q2: What if neither array was sorted?
-* **Answer:** Use **Approach 4 (HashSet)** in $O(n + m)$ time, keeping track of the minimum common element found.
+* **Answer:** Use **Approach 4 (HashSet)** in O(n + m) time, keeping track of the minimum common element found.

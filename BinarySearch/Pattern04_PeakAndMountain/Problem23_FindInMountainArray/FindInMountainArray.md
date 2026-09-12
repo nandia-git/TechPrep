@@ -22,9 +22,9 @@ interface MountainArray {
 ```
 
 ### Constraints & Call Budget
-- $3 \le \text{mountainArr.length()} \le 10^4$
-- $0 \le \text{target} \le 10^9$
-- $0 \le \text{mountainArr.get(index)} \le 10^9$
+- 3 <= mountainArr.length() <= 10^4
+- 0 <= target <= 10^9
+- 0 <= mountainArr.get(index) <= 10^9
 - **Call Budget:** At most **100 calls** to `mountainArr.get(index)`. Exceeding this budget causes an automatic *Wrong Answer*.
 
 ---
@@ -42,46 +42,48 @@ Slope     /        \ Slope
 ```
 
 ### Why a Single Binary Search Cannot Work
-A mountain array is **not monotonic** over its entire domain $[0, n-1]$. A single binary search comparison `arr[mid] vs target` fails because a value smaller than `target` could lie either to the left (on the rising slope) or to the right (on the falling slope).
+A mountain array is **not monotonic** over its entire domain [0, n-1]. A single binary search comparison `arr[mid] vs target` fails because a value smaller than `target` could lie either to the left (on the rising slope) or to the right (on the falling slope).
 
 However, a mountain array is piecewise monotonic:
-1. The sub-array $[0, P]$ is **strictly increasing** ($arr[i] < arr[i+1]$).
-2. The sub-array $[P, n-1]$ is **strictly decreasing** ($arr[i] > arr[i+1]$).
+1. The sub-array [0, P] is **strictly increasing** (arr[i] < arr[i+1]).
+2. The sub-array [P, n-1] is **strictly decreasing** (arr[i] > arr[i+1]).
 
 ### The 3-Phase Architecture
-1. **Phase 1 — Find Peak Index ($P$):**
+1. **Phase 1 — Find Peak Index (P):**
    - Use the peak-finding algorithm from [LC 852 (Peak Index in Mountain Array)](file:///c:/Study/DSA/BinarySearch/Pattern04_PeakAndMountain/Problem22_PeakIndexInAMountainArray/PeakIndexInAMountainArray.md).
-   - Invariant: If `arr[mid] < arr[mid + 1]`, slope is rising $\implies$ peak is in $[mid + 1, high]$.
-   - Else, slope is falling or at peak $\implies$ peak is in $[low, mid]$.
-   - Terminates in $\lceil \log_2(n) \rceil$ iterations.
+   - Invariant: If `arr[mid] < arr[mid + 1]`, slope is rising => peak is in [mid + 1, high].
+   - Else, slope is falling or at peak => peak is in [low, mid].
+   - Terminates in ceil( log2(n) ) iterations.
 
-2. **Phase 2 — Search Ascending Slope $[0, P]$:**
+2. **Phase 2 — Search Ascending Slope [0, P]:**
    - Standard ascending binary search.
    - If `arr[mid] == target`, **return `mid` immediately!**
-   - Because the ascending slope has indices $\le P$, any match here is guaranteed to have a smaller index than any potential match on the descending slope ($> P$). This satisfies the **minimum index** requirement without even touching the right slope!
+   - Because the ascending slope has indices <= P, any match here is guaranteed to have a smaller index than any potential match on the descending slope (> P). This satisfies the **minimum index** requirement without even touching the right slope!
 
-3. **Phase 3 — Search Descending Slope $[P + 1, n - 1]$:**
+3. **Phase 3 — Search Descending Slope [P + 1, n - 1]:**
    - Only executed if Phase 2 fails.
    - Strictly decreasing binary search with **reversed comparison polarity**:
-     - `arr[mid] > target` $\implies$ target is smaller $\implies$ move right ($low = mid + 1$).
-     - `arr[mid] < target` $\implies$ target is larger $\implies$ move left ($high = mid - 1$).
+     - `arr[mid] > target` => target is smaller => move right (low = mid + 1).
+     - `arr[mid] < target` => target is larger => move left (high = mid - 1).
    - If found, return `mid`. Otherwise, return `-1`.
 
 ---
 
 ## 3. Call Budget Arithmetic
 
-Is 100 calls sufficient? Let $N = 10^4$:
-$$\lceil \log_2(10000) \rceil = 14$$
+Is 100 calls sufficient? Let N = 10^4:
+```text
+ceil( log2(10000) ) = 14
+```
 
 | Phase | Search Range | Steps | Calls per Step | Max Calls |
 |---|---|---|---|---|
-| **1. Peak Finding** | $[1, n-2]$ | $\le 14$ | $2$ (`mid`, `mid+1`) | $\le 28$ |
-| **2. Ascending Slope** | $[0, P]$ | $\le 14$ | $1$ (`mid`) | $\le 14$ |
-| **3. Descending Slope** | $[P+1, n-1]$ | $\le 14$ | $1$ (`mid`) | $\le 14$ |
-| **Total Worst Case** | — | — | — | **$\le 56$ calls** |
+| **1. Peak Finding** | [1, n-2] | <= 14 | 2 (`mid`, `mid+1`) | <= 28 |
+| **2. Ascending Slope** | [0, P] | <= 14 | 1 (`mid`) | <= 14 |
+| **3. Descending Slope** | [P+1, n-1] | <= 14 | 1 (`mid`) | <= 14 |
+| **Total Worst Case** | — | — | — | **<= 56 calls** |
 
-$56 \ll 100$, well within the budget! Caching with a `Map<Integer, Integer>` or array cache reduces duplicate calls further.
+56 << 100, well within the budget! Caching with a `Map<Integer, Integer>` or array cache reduces duplicate calls further.
 
 ---
 
@@ -146,12 +148,12 @@ while (low <= high) {
    - Mixing up this condition leads to infinite loops or incorrect `-1` returns.
 
 2. **The "Minimum Index" Invariant:**
-   - If `target` exists on both slopes (e.g. $[1, 3, 5, 3, 1]$ with `target = 3`), both index 1 and index 3 match.
-   - Searching the ascending slope $[0, P]$ *first* guarantees returning the smaller index (1) without needing to evaluate the descending slope.
+   - If `target` exists on both slopes (e.g. [1, 3, 5, 3, 1] with `target = 3`), both index 1 and index 3 match.
+   - Searching the ascending slope [0, P] *first* guarantees returning the smaller index (1) without needing to evaluate the descending slope.
 
 3. **Peak Boundary Invariant:**
    - A mountain array guarantees strictly increasing before peak and strictly decreasing after.
-   - The peak cannot be at index $0$ or index $n-1$. Thus, peak search space is strictly $[1, n-2]$.
+   - The peak cannot be at index 0 or index n-1. Thus, peak search space is strictly [1, n-2].
 
 4. **Call Count Overhead:**
    - Calling `arr.get(mid)` multiple times inside the same iteration (e.g., once for `< target` and once for `== target`) doubles API usage.
@@ -163,19 +165,19 @@ while (low <= high) {
 
 | Approach | Time Complexity | Space Complexity | Max API Calls | Call Budget Safety | Interview Recommendation |
 |---|---|---|---|---|---|
-| **Linear Scan** | $O(N)$ | $O(1)$ | Up to $10,000$ | ❌ Fails ($> 100$ calls) | Disqualified by problem constraints |
-| **Tri-Phase BS (No Cache)** | $O(\log N)$ | $O(1)$ | $\approx 56$ | 🟢 Safe ($56 < 100$) | Acceptable, but duplicate queries exist |
-| **Tri-Phase BS + Memoized Cache (Optimal)** | $O(\log N)$ | $O(\log N)$ | $\approx 35 - 45$ | 🟢 Highly Safe ($< 50$) | **Globally Optimal for Interviews** |
+| **Linear Scan** | O(N) | O(1) | Up to 10,000 | ❌ Fails (> 100 calls) | Disqualified by problem constraints |
+| **Tri-Phase BS (No Cache)** | O(log N) | O(1) | ~ 56 | 🟢 Safe (56 < 100) | Acceptable, but duplicate queries exist |
+| **Tri-Phase BS + Memoized Cache (Optimal)** | O(log N) | O(log N) | ~ 35 - 45 | 🟢 Highly Safe (< 50) | **Globally Optimal for Interviews** |
 
 ---
 
 ## 7. Interview Follow-Up Questions
 
 1. **What if the call budget was reduced to 30 calls?**
-   - In Phase 1, `mid` and `mid + 1` takes 2 calls per step ($2 \times 14 = 28$ calls), leaving only 2 calls for slopes!
+   - In Phase 1, `mid` and `mid + 1` takes 2 calls per step (2 * 14 = 28 calls), leaving only 2 calls for slopes!
    - *Optimization:* Use **Golden Section Search** or **Ternary Search** with point reuse, or bound the peak search range dynamically based on target comparison.
 2. **What if the array could have duplicate elements (Bitonic with plateaus)?**
-   - If plateaus exist (e.g., $[1, 2, 2, 2, 3, 2, 1]$), binary search on local slopes fails because `arr[mid] == arr[mid+1]` gives no directional gradient.
-   - Worst-case complexity degrades to $O(N)$, making a sub-100 call limit impossible without probabilistic or randomized guarantees.
+   - If plateaus exist (e.g., [1, 2, 2, 2, 3, 2, 1]), binary search on local slopes fails because `arr[mid] == arr[mid+1]` gives no directional gradient.
+   - Worst-case complexity degrades to O(N), making a sub-100 call limit impossible without probabilistic or randomized guarantees.
 3. **Can we generalize this to multi-peak arrays?**
-   - If there are $K$ peaks, divide-and-conquer or extreme-point sampling is required; binary search alone cannot guarantee finding all peaks without inspecting slopes.
+   - If there are K peaks, divide-and-conquer or extreme-point sampling is required; binary search alone cannot guarantee finding all peaks without inspecting slopes.

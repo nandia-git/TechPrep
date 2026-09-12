@@ -71,8 +71,8 @@ predicate:  F   F   F   T   T   T   T   T
 ```
 
 Where:
-- `isBadVersion(v) == false` $\to$ **FALSE** (Good version)
-- `isBadVersion(v) == true`  $\to$ **TRUE**  (Bad version)
+- `isBadVersion(v) == false` -> **FALSE** (Good version)
+- `isBadVersion(v) == true`  -> **TRUE**  (Bad version)
 
 The problem reduces entirely to:
 
@@ -160,7 +160,9 @@ Because:
    - Either `low` increases (`low = mid + 1`)
    - Or `high` decreases (`high = mid`)
 3. The loop terminates the exact moment:
-   $$\text{low} == \text{high}$$
+   ```text
+   low == high
+   ```
 4. When `low == high`, exactly **one candidate remains**. That remaining candidate is guaranteed to be the first bad version.
 
 ```java
@@ -171,7 +173,7 @@ return low; // (or return high, since low == high)
 
 # 6. Critical Detail: Integer Midpoint Overflow
 
-In this problem, $n$ can be up to $2^{31} - 1$ (`Integer.MAX_VALUE = 2147483647`).
+In this problem, n can be up to 2^31 - 1 (`Integer.MAX_VALUE = 2147483647`).
 
 If you calculate `mid` using the naive formula:
 ```java
@@ -180,14 +182,14 @@ int mid = (low + high) / 2; // BUG!
 
 When `low` and `high` are both large (e.g., `low = 2000000000`, `high = 2147483647`):
 - `low + high` equals `4147483647`.
-- This exceeds $2^{31} - 1$, overflowing into a **negative number** (`-147483649`).
+- This exceeds 2^31 - 1, overflowing into a **negative number** (`-147483649`).
 - `mid` becomes negative, triggering unexpected behavior or infinite loops.
 
 ### The Overflow-Safe Formula:
 ```java
 int mid = low + (high - low) / 2;
 ```
-Because `high >= low`, `high - low` is always $\ge 0$ and never exceeds `Integer.MAX_VALUE`.
+Because `high >= low`, `high - low` is always >= 0 and never exceeds `Integer.MAX_VALUE`.
 
 ---
 
@@ -288,9 +290,9 @@ public class Solution extends VersionControl {
 
 | Metric | Linear Scan | Binary Search |
 |:---|:---|:---|
-| **Time Complexity** | $O(n)$ | **$O(\log n)$** |
-| **Space Complexity** | $O(1)$ | **$O(1)$** |
-| **API Calls for $n = 2^{31} - 1$** | Up to **$2,147,483,647$** calls (Time Limit Exceeded) | At most **$31$** calls |
+| **Time Complexity** | O(n) | **O(log n)** |
+| **Space Complexity** | O(1) | **O(1)** |
+| **API Calls for n = 2^31 - 1** | Up to **2,147,483,647** calls (Time Limit Exceeded) | At most **31** calls |
 
 Because the problem explicitly demands *"minimize the number of calls to the API"*, Binary Search is the **only acceptable solution**.
 
@@ -308,6 +310,6 @@ Look at how identical all First True problems are:
 | **4. First Bad Version** | `isBadVersion(mid)` | `[1, n]` | `high = mid;` | `low = mid + 1;` |
 
 > **Whenever the shape is `F F F F T T T T`:**
-> - `isValid(mid)` is TRUE $\implies$ **Keep `mid`** (`high = mid`)
-> - `isValid(mid)` is FALSE $\implies$ **Throw away `mid`** (`low = mid + 1`)
+> - `isValid(mid)` is TRUE => **Keep `mid`** (`high = mid`)
+> - `isValid(mid)` is FALSE => **Throw away `mid`** (`low = mid + 1`)
 > - Terminate at `low == high`, return `low`.

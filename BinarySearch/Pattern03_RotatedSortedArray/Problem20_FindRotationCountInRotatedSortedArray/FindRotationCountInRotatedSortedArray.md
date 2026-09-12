@@ -13,18 +13,18 @@
 | Dimension | Specification |
 | :--- | :--- |
 | **1. Search Space** | Array indices: `low = 0, high = nums.length - 1`. |
-| **2. The Core Equivalence** | In an array initially sorted in ascending order and rotated clockwise by $k$ positions: <br>$$\text{Rotation Count } k == \text{Index of the Minimum Element}$$ |
-| **3. Comparison Anchor** | Anchor against `nums[high]`: <br>• If `nums[mid] > nums[high]`, the cliff/minimum is strictly to the right $\implies low = mid + 1$. <br>• If `nums[mid] <= nums[high]`, `mid` could be the minimum index $\implies high = mid$. |
+| **2. The Core Equivalence** | In an array initially sorted in ascending order and rotated clockwise by k positions: <br>`Rotation Count k == Index of the Minimum Element` |
+| **3. Comparison Anchor** | Anchor against `nums[high]`: <br>• If `nums[mid] > nums[high]`, the cliff/minimum is strictly to the right => low = mid + 1. <br>• If `nums[mid] <= nums[high]`, `mid` could be the minimum index => high = mid. |
 | **4. Target Type & Invariant** | **First False** of `nums[mid] > nums[high]` using `while (low < high)`. Converges when `low == high`, returning the index `low` (or `high`). |
-| **5. Edge Cases & Hazards** | Fully unrotated array ($k = 0 \implies$ naturally converges to index 0); single element ($k = 0$); rotation by 1 ($k = 1$); rotation by $n - 1$ ($k = n - 1$). |
+| **5. Edge Cases & Hazards** | Fully unrotated array (k = 0 => naturally converges to index 0); single element (k = 0); rotation by 1 (k = 1); rotation by n - 1 (k = n - 1). |
 
 ---
 
 ## ChatGPT Pattern Mastery Insight
 
-> **The Rotation Count $\iff$ Minimum Index Duality**  
+> **The Rotation Count <=> Minimum Index Duality**  
 > 
-> When an ascending array of distinct elements is rotated right (clockwise) by $k$ steps:
+> When an ascending array of distinct elements is rotated right (clockwise) by k steps:
 > 
 > ```text
 > Original (k = 0):
@@ -49,7 +49,9 @@
 > Because the smallest element was originally at index `0`, wherever the smallest element ends up after rotating right is **precisely the number of steps it was shifted**!
 > 
 > Therefore:
-> $$\text{findRotationCount}(nums) \equiv \text{indexOfMinimum}(nums)$$
+> ```text
+> findRotationCount(nums) == indexOfMinimum(nums)
+> ```
 > 
 > In **LC 153**, you returned `nums[low]` (the value).  
 > In **Problem 20**, you return `low` (the index itself)!
@@ -58,11 +60,11 @@
 
 ## 1. Problem Statement
 
-Given an integer array `nums` of **distinct** integers that was initially sorted in ascending order and then rotated right (clockwise) by an unknown number of times $k$ ($0 \le k < \text{nums.length}$).
+Given an integer array `nums` of **distinct** integers that was initially sorted in ascending order and then rotated right (clockwise) by an unknown number of times k (0 <= k < nums.length).
 
-Find the value of $k$ (the **rotation count**).
+Find the value of k (the **rotation count**).
 
-You must write an algorithm that runs in **$O(\log n)$ time** and **$O(1)$ space**.
+You must write an algorithm that runs in **O(log n) time** and **O(1) space**.
 
 ### Example 1
 ```text
@@ -88,10 +90,10 @@ Explanation: The array is fully sorted and not rotated (k = 0).
 ```
 
 ### Constraints
-- $1 \le \text{nums.length} \le 10^5$
-- $-10^5 \le \text{nums}[i] \le 10^5$
+- 1 <= nums.length <= 10^5
+- -10^5 <= nums[i] <= 10^5
 - All integers in `nums` are **distinct**.
-- Array is sorted in ascending order and rotated right between $0$ and $n - 1$ times.
+- Array is sorted in ascending order and rotated right between 0 and n - 1 times.
 
 ---
 
@@ -125,14 +127,14 @@ class Solution {
 1. **The Anchor `nums[high]`:**
    - In any rotated sorted array, the segment to the right of the cliff is strictly smaller than the segment to the left.
    - Comparing `nums[mid]` with `nums[high]` determines which side of the cliff `mid` lies on:
-     - If `nums[mid] > nums[high]`: `mid` is on the higher ramp. The minimum element must be to the right $\implies low = mid + 1$.
-     - If `nums[mid] <= nums[high]`: `mid` is on the lower ramp (or the array is unrotated). The minimum could be `mid` itself $\implies high = mid$.
+     - If `nums[mid] > nums[high]`: `mid` is on the higher ramp. The minimum element must be to the right => low = mid + 1.
+     - If `nums[mid] <= nums[high]`: `mid` is on the lower ramp (or the array is unrotated). The minimum could be `mid` itself => high = mid.
 2. **Termination:**
    - The loop runs while `low < high`. It terminates when the search space contracts to size 1: `low == high`.
-   - Returning `high` (or `low`) gives the exact index of the minimum element, which equals $k$.
+   - Returning `high` (or `low`) gives the exact index of the minimum element, which equals k.
 3. **Unrotated Invariance:**
    - For an unrotated array `[1, 2, 3, 4, 5]`, `nums[mid] <= nums[high]` is always true.
-   - `high` repeatedly contracts towards $0$. The loop finishes with `low == high == 0`, returning $0$ with zero special branches!
+   - `high` repeatedly contracts towards 0. The loop finishes with `low == high == 0`, returning 0 with zero special branches!
 
 ---
 
@@ -153,4 +155,4 @@ If the array contains duplicate elements (analogous to **LC 154**):
 | **LC 153 (Find Min Unique)** | Find minimum value | `nums[low]` (value) | `nums[mid] > nums[high] ? low=mid+1 : high=mid` |
 | **LC 81 (Search Duplicates)** | Check target existence | `true` or `false` | 3-way deadlock `low++; high--;` |
 | **LC 154 (Find Min Duplicates)**| Find minimum value | `nums[low]` (value) | `nums[mid] == nums[high] ? high-- : ...` |
-| **Problem 20 (Rotation Count)** | Find rotation count $k$ | **`low` (index)** | **Identical to LC 153, returning the index!** |
+| **Problem 20 (Rotation Count)** | Find rotation count k | **`low` (index)** | **Identical to LC 153, returning the index!** |

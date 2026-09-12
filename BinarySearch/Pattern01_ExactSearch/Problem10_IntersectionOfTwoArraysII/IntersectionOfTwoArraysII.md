@@ -30,7 +30,7 @@
 Given two integer arrays `nums1` and `nums2`, return an array of their **intersection**.
 
 ### Important Rules (Difference from Intersection I):
-* Each element in the result must appear **as many times as it shows in both arrays** ($\min(\text{count}_1, \text{count}_2)$).
+* Each element in the result must appear **as many times as it shows in both arrays** (min(count_1, count_2)).
 * The result can be returned in **any order**.
 
 ### Example 1
@@ -59,7 +59,7 @@ Explanation:
 
 | Feature | LeetCode 349 (Intersection I) | LeetCode 350 (Intersection II) |
 |:---|:---|:---|
-| **Duplicates in Result** | Strictly **unique** | Preserves **multiplicity** ($\min(\text{count}_1, \text{count}_2)$) |
+| **Duplicates in Result** | Strictly **unique** | Preserves **multiplicity** (min(count_1, count_2)) |
 | **Example (`[2, 2]` & `[2, 2]`)** | `[2]` | `[2, 2]` |
 | **Primary Data Structure** | `HashSet<Integer>` | `HashMap<Integer, Integer>` (Frequency Map) |
 | **Binary Search Strategy** | Exact match, skip duplicate queries | Lower bound with **shifting `startIndex = idx + 1`** |
@@ -67,7 +67,7 @@ Explanation:
 
 ---
 
-# 3. Approach 1: Frequency Map (HashMap) — $O(m + n)$
+# 3. Approach 1: Frequency Map (HashMap) — O(m + n)
 
 This is the **optimal general-purpose solution** when arrays are unsorted.
 
@@ -111,19 +111,19 @@ class Solution {
 ```
 
 ### Complexity:
-- **Time:** $O(m + n)$ — Single pass over both arrays.
-- **Space:** $O(\min(m, n))$ — HashMap stores the frequencies of the smaller array.
+- **Time:** O(m + n) — Single pass over both arrays.
+- **Space:** O(min(m, n)) — HashMap stores the frequencies of the smaller array.
 
 ---
 
-# 4. Approach 2: Sorting + Two Pointers — $O(m \log m + n \log n)$ Time, $O(1)$ Space
+# 4. Approach 2: Sorting + Two Pointers — O(m log m + n log n) Time, O(1) Space
 
-If the arrays are already sorted (or if sorting in-place is permitted with $O(1)$ extra memory), Two Pointers is the cleanest approach.
+If the arrays are already sorted (or if sorting in-place is permitted with O(1) extra memory), Two Pointers is the cleanest approach.
 
 ### Algorithm:
 1. Sort both arrays.
-2. Initialize pointers $i = 0$ (for `nums1`) and $j = 0$ (for `nums2`).
-3. While $i < \text{nums1.length}$ and $j < \text{nums2.length}$:
+2. Initialize pointers i = 0 (for `nums1`) and j = 0 (for `nums2`).
+3. While i < nums1.length and j < nums2.length:
    - If `nums1[i] == nums2[j]`:
      - Match found! Add `nums1[i]` to answer.
      - Advance **both** pointers: `i++`, `j++` (consumes one pair).
@@ -161,8 +161,8 @@ class Solution {
 ```
 
 ### Complexity:
-- **Time:** $O(m \log m + n \log n)$ for sorting; $O(m + n)$ for the scan.
-- **Space:** $O(1)$ auxiliary space (ignoring output).
+- **Time:** O(m log m + n log n) for sorting; O(m + n) for the scan.
+- **Space:** O(1) auxiliary space (ignoring output).
 
 ---
 
@@ -177,7 +177,7 @@ How do we preserve duplicates using Binary Search without matching the same inde
 * All future binary searches will only search in the remaining range `[startIndex, length - 1]`.
 
 Because both arrays are sorted:
-* When we iterate through the first array, elements are non-decreasing ($x_1 \le x_2 \le x_3 \dots$).
+* When we iterate through the first array, elements are non-decreasing (x_1 <= x_2 <= x_3 ...).
 * Therefore, the matching position in the second array **never moves backward**.
 * `startIndex` **strictly moves forward**!
 
@@ -252,28 +252,28 @@ startIndex = 0
 * **`i = 0`, `num = 1`:**
   - `existInArray(1, nums2, 0)`:
   - Range `[0, 1]`, `nums2 = [2, 2]`.
-  - `nums2[mid] = 2 >= 1` $\to high = 0$.
-  - `low = 0`, but `nums2[0] = 2 != 1` $\to$ returns `-1`.
+  - `nums2[mid] = 2 >= 1` -> high = 0.
+  - `low = 0`, but `nums2[0] = 2 != 1` -> returns `-1`.
   - Not found. `startIndex` remains `0`.
 
 * **`i = 1`, `num = 1`:**
-  - `existInArray(1, nums2, 0)` $\to$ returns `-1`.
+  - `existInArray(1, nums2, 0)` -> returns `-1`.
   - Not found. `startIndex` remains `0`.
 
 * **`i = 2`, `num = 2`:**
   - `existInArray(2, nums2, 0)`:
   - Range `[0, 1]`.
-  - `mid = 0`, `nums2[0] = 2 >= 2` $\to high = 0$.
-  - `low = 0`, `nums2[0] == 2` $\to$ **returns index 0**!
-  - Add `2` to `list` $\to [2]$.
+  - `mid = 0`, `nums2[0] = 2 >= 2` -> high = 0.
+  - `low = 0`, `nums2[0] == 2` -> **returns index 0**!
+  - Add `2` to `list` -> [2].
   - Update `startIndex = 0 + 1 = 1`.
 
 * **`i = 3`, `num = 2`:**
   - `existInArray(2, nums2, 1)`:
   - Range `[1, 1]`.
   - Loop ends immediately (`low == high == 1`).
-  - `nums2[1] == 2` $\to$ **returns index 1**!
-  - Add `2` to `list` $\to [2, 2]$.
+  - `nums2[1] == 2` -> **returns index 1**!
+  - Add `2` to `list` -> [2, 2].
   - Update `startIndex = 1 + 1 = 2`.
 
 * **Loop ends:**
@@ -287,28 +287,28 @@ Notice the two options for the binary search loop:
 
 | Option | What We Iterate | What We Binary Search | Search Operations |
 |:---|:---|:---|:---|
-| **Option A (Your Code)** | Iterate **larger** ($n$ elements) | Binary search **smaller** ($m$ elements) | $n \times \log_2(m)$ |
-| **Option B** | Iterate **smaller** ($m$ elements) | Binary search **larger** ($n$ elements) | $m \times \log_2(n)$ |
+| **Option A (Your Code)** | Iterate **larger** (n elements) | Binary search **smaller** (m elements) | n * log2(m) |
+| **Option B** | Iterate **smaller** (m elements) | Binary search **larger** (n elements) | m * log2(n) |
 
-### Example: $m = 10$, $n = 1,000,000$
-* **Option A:** $10^6 \times \log_2(10) \approx 10^6 \times 3.32 = \mathbf{3,320,000 \text{ operations}}$.
-* **Option B:** $10 \times \log_2(10^6) \approx 10 \times 20 = \mathbf{200 \text{ operations}}$.
+### Example: m = 10, n = 1,000,000
+* **Option A:** 10^6 * log2(10) ~ 10^6 * 3.32 = 3,320,000 operations.
+* **Option B:** 10 * log2(10^6) ~ 10 * 20 = 200 operations.
 
-> **Key Takeaway:** If you binary search, **iterating through the smaller array and binary searching into the larger array (Option B)** is vastly faster during the search phase ($200$ vs $3.32$ million operations)!
+> **Key Takeaway:** If you binary search, **iterating through the smaller array and binary searching into the larger array (Option B)** is vastly faster during the search phase (200 vs 3.32 million operations)!
 
 ---
 
 # 8. Complete Comparison Table
 
 Let:
-- $m = \text{nums1.length}$, $n = \text{nums2.length}$
+- m = nums1.length, n = nums2.length
 
 | Approach | Time Complexity | Auxiliary Space | Best Used When |
 |:---|:---|:---|:---|
-| **HashMap (Frequency Map)** | **$O(m + n)$** | $O(\min(m, n))$ | **Optimal default** for unsorted inputs |
-| **Two Pointers** | $O(m \log m + n \log n)$ | **$O(1)$** | **Optimal** when arrays are already sorted or no extra space is permitted |
-| **Binary Search (Option B: search in larger)** | $O(m \log m + n \log n)$ *(or $O(m \log n)$ if sorted)* | **$O(1)$** | One array is huge ($m \ll n$) and already sorted |
-| **Counting Array** | $O(m + n)$ | $O(U)$ where $U \le 1001$ | Value range is strictly bounded ($0 \dots 1000$) |
+| **HashMap (Frequency Map)** | **O(m + n)** | O(min(m, n)) | **Optimal default** for unsorted inputs |
+| **Two Pointers** | O(m log m + n log n) | **O(1)** | **Optimal** when arrays are already sorted or no extra space is permitted |
+| **Binary Search (Option B: search in larger)** | O(m log m + n log n) *(or O(m log n) if sorted)* | **O(1)** | One array is huge (m << n) and already sorted |
+| **Counting Array** | O(m + n) | O(U) where U <= 1001 | Value range is strictly bounded (0 ... 1000) |
 
 ---
 
@@ -318,16 +318,18 @@ LeetCode 350 has three official follow-up questions that interviewers ask consta
 
 ### Follow-up 1: *"What if the given arrays are already sorted? How would you optimize your algorithm?"*
 * **Answer:**
-  * If already sorted, sorting cost is $0$.
-  * **Two Pointers** runs in **$O(m + n)$ time and $O(1)$ space**.
+  * If already sorted, sorting cost is 0.
+  * **Two Pointers** runs in **O(m + n) time and O(1) space**.
   * No extra hash map overhead!
 
-### Follow-up 2: *"What if `nums1`'s size is small compared to `nums2`'s size ($m \ll n$)?"*
+### Follow-up 2: *"What if `nums1`'s size is small compared to `nums2`'s size (m << n)?"*
 * **Answer:**
-  * If arrays are sorted and $m \ll n$ (e.g., $m = 10, n = 10^7$):
-  * Two Pointers scans $10^7$ elements $\to 10,000,000$ operations.
+  * If arrays are sorted and m << n (e.g., m = 10, n = 10^7):
+  * Two Pointers scans 10^7 elements -> 10,000,000 operations.
   * **Binary Search** iterates through `nums1` and searches into `nums2`:
-    $$m \times \log_2(n) = 10 \times \log_2(10^7) \approx 10 \times 24 = \mathbf{240 \text{ operations!}}$$
+    ```text
+    m * log2(n) = 10 * log2(10^7) ~ 10 * 24 = 240 operations!
+    ```
   * Binary Search is **40,000 times faster** than Two Pointers!
 
 ### Follow-up 3: *"What if elements of `nums2` are stored on disk, and memory is limited such that you cannot load all elements into memory at once?"*
@@ -335,4 +337,4 @@ LeetCode 350 has three official follow-up questions that interviewers ask consta
   * Since `nums1` is small, fit `nums1` entirely into memory (build a HashMap or keep `nums1` sorted in RAM).
   * Read `nums2` from disk sequentially in chunks (e.g., 64KB blocks).
   * For each number streamed from disk, look it up in memory (`nums1`), decrement the count, and append matches to an output file.
-  * Memory footprint remains $O(\min(m, n))$, independent of the size of the disk file!
+  * Memory footprint remains O(min(m, n)), independent of the size of the disk file!

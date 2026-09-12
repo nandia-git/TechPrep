@@ -9,7 +9,7 @@ You are climbing a staircase. It takes `n` steps to reach the top.
 Each time you can either climb **1** or **2** steps. In how many distinct ways can you climb to the top?
 
 ### Constraints
-- $1 \le n \le 45$
+- 1 <= n <= 45
 
 ### Visualizing the Choices
 
@@ -21,25 +21,29 @@ Each time you can either climb **1** or **2** steps. In how many distinct ways c
                  Step n-1    Step n-2
 ```
 
-To land on step $n$, you must have come from either:
-1. Step $n - 1$ by taking a $1$-step stride.
-2. Step $n - 2$ by taking a $2$-step stride.
+To land on step n, you must have come from either:
+1. Step n - 1 by taking a 1-step stride.
+2. Step n - 2 by taking a 2-step stride.
 
 Therefore:
-$$\text{ways}(n) = \text{ways}(n - 1) + \text{ways}(n - 2)$$
+```text
+ways(n) = ways(n - 1) + ways(n - 2)
+```
 This is isomorphic to the **Fibonacci sequence**:
-- $n = 1 \implies 1$ way: `[1]`
-- $n = 2 \implies 2$ ways: `[1, 1]`, `[2]`
-- $n = 3 \implies 3$ ways: `[1, 1, 1]`, `[1, 2]`, `[2, 1]`
-- $n = 4 \implies 5$ ways: $3 + 2 = 5$
-- $n = 5 \implies 8$ ways: $5 + 3 = 8$
+- n = 1 => 1 way: `[1]`
+- n = 2 => 2 ways: `[1, 1]`, `[2]`
+- n = 3 => 3 ways: `[1, 1, 1]`, `[1, 2]`, `[2, 1]`
+- n = 4 => 5 ways: 3 + 2 = 5
+- n = 5 => 8 ways: 5 + 3 = 8
 
 ---
 
 ## 2. The 4-Stage Dynamic Programming Evolution
 
 The user's comment in their submission outlined the gold-standard interview progression:
-$$\text{Pure Recursion} \longrightarrow \text{Memoization (Top-Down)} \longrightarrow \text{Tabulation (Bottom-Up)} \longrightarrow \text{Space-Optimized } O(1)$$
+```text
+Pure Recursion -> Memoization (Top-Down) -> Tabulation (Bottom-Up) -> Space-Optimized O(1)
+```
 
 ```
                                     ways(5)
@@ -54,7 +58,7 @@ Notice how subproblem `ways(3)` and `ways(2)` are solved redundantly multiple ti
 
 ---
 
-## 3. All Implementations (From Brute Force to $O(\log n)$)
+## 3. All Implementations (From Brute Force to O(log n))
 
 ### Approach 1: Pure Recursion (Brute Force)
 ```java
@@ -63,9 +67,9 @@ public int climbStairs(int n) {
     return climbStairs(n - 1) + climbStairs(n - 2);
 }
 ```
-- **Time Complexity:** $O(2^n)$ (Binary recursion tree of height $n$).
-- **Space Complexity:** $O(n)$ (Call stack depth).
-- **Verdict:** TLE (Time Limit Exceeded) on LeetCode for $n \ge 40$.
+- **Time Complexity:** O(2^n) (Binary recursion tree of height n).
+- **Space Complexity:** O(n) (Call stack depth).
+- **Verdict:** TLE (Time Limit Exceeded) on LeetCode for n >= 40.
 
 ---
 
@@ -82,8 +86,8 @@ private int helper(int n, int[] memo) {
     return memo[n] = helper(n - 1, memo) + helper(n - 2, memo);
 }
 ```
-- **Time Complexity:** $O(n)$ (Each subproblem is computed exactly once).
-- **Space Complexity:** $O(n)$ table + $O(n)$ recursion stack $= O(n)$.
+- **Time Complexity:** O(n) (Each subproblem is computed exactly once).
+- **Space Complexity:** O(n) table + O(n) recursion stack = O(n).
 
 ---
 
@@ -100,13 +104,13 @@ public int climbStairs(int n) {
     return dp[n];
 }
 ```
-- **Time Complexity:** $O(n)$ (Single iterative pass).
-- **Space Complexity:** $O(n)$ (DP array, no recursion call stack).
+- **Time Complexity:** O(n) (Single iterative pass).
+- **Space Complexity:** O(n) (DP array, no recursion call stack).
 
 ---
 
 ### Approach 4: Space-Optimized Iterative (User's Solution - Globally Optimal for Interviews)
-Because computing state $i$ only requires the immediate two preceding states $i-1$ and $i-2$, we discard the full array and maintain two rolling variables:
+Because computing state i only requires the immediate two preceding states i-1 and i-2, we discard the full array and maintain two rolling variables:
 ```java
 public int climbStairs(int n) {
     if (n <= 1) return 1;
@@ -121,12 +125,12 @@ public int climbStairs(int n) {
     return prev1;
 }
 ```
-- **Time Complexity:** $O(n)$
-- **Space Complexity:** $O(1)$
+- **Time Complexity:** O(n)
+- **Space Complexity:** O(1)
 
 ---
 
-### Approach 5: Matrix Exponentiation ($O(\log n)$ Time - Senior Interview Flex)
+### Approach 5: Matrix Exponentiation (O(log n) Time - Senior Interview Flex)
 
 ```java
 public int climbStairsMatrix(int n) {
@@ -193,18 +197,18 @@ Now let `x = prev1 = F_k` and `y = prev2 = F_{k-1}`:
 ```
 
 ##### Concrete Numerical Trace
-Suppose we are at step $k = 2$:
-* $F_2 = 2$ (`prev1 = 2`)
-* $F_1 = 1$ (`prev2 = 1`)
+Suppose we are at step k = 2:
+* F_2 = 2 (`prev1 = 2`)
+* F_1 = 1 (`prev2 = 1`)
 Our state vector is `[ 2, 1 ]`.
 
-Multiply by $T$:
+Multiply by T:
 ```
 [ 1  1 ] * [ 2 ] = [ 1*2 + 1*1 ] = [ 2 + 1 ] = [ 3 ]  (F3)
 [ 1  0 ]   [ 1 ]   [ 1*2 + 0*1 ]   [ 2 + 0 ]   [ 2 ]  (F2)
 ```
 
-Multiply by $T$ again to take another step:
+Multiply by T again to take another step:
 ```
 [ 1  1 ] * [ 3 ] = [ 1*3 + 1*2 ] = [ 3 + 2 ] = [ 5 ]  (F4)
 [ 1  0 ]   [ 2 ]   [ 1*3 + 0*2 ]   [ 3 + 0 ]   [ 3 ]  (F3)
@@ -212,7 +216,7 @@ Multiply by $T$ again to take another step:
 
 ##### Why This Connects to T^n
 Advancing 1 step forward in your loop is equivalent to **multiplying by T once**.
-Advancing $n$ steps forward from base state `[ F1, F0 ] = [ 1, 1 ]` is equivalent to multiplying by $T$ $n$ times:
+Advancing n steps forward from base state `[ F1, F0 ] = [ 1, 1 ]` is equivalent to multiplying by T n times:
 ```
 [ F(n+1) ] = (T * T * ... * T) * [ F1 ] = T^n * [ 1 ]
 [  F(n)  ]   \_____ n times _/   [ F0 ]         [ 1 ]
@@ -223,23 +227,23 @@ By mathematical induction:
 T^n = [ 1  1 ]^n = [ F(n+1)   F(n)   ]
       [ 1  0 ]     [  F(n)    F(n-1) ]
 ```
-Notice that the top-left element `T^n[0][0]` is always $F_{n+1} = \text{ways}(n)$!
+Notice that the top-left element `T^n[0][0]` is always F_(n+1) = ways(n)!
 
 ---
 
 #### 2. What is the Identity Matrix (I) and Why Do We Need It?
 
 In standard scalar math, when accumulating a running product:
-* For addition, you start with the **additive identity**: `int sum = 0;` ($x + 0 = x$)
-* For scalar multiplication, you start with the **multiplicative identity**: `long product = 1;` ($x \times 1 = x$)
+* For addition, you start with the **additive identity**: `int sum = 0;` (x + 0 = x)
+* For scalar multiplication, you start with the **multiplicative identity**: `long product = 1;` (x * 1 = x)
 
-In matrix arithmetic, the **Identity Matrix (I)** is the matrix equivalent of the number $1$:
+In matrix arithmetic, the **Identity Matrix (I)** is the matrix equivalent of the number 1:
 ```
 I = [ 1  0 ]
     [ 0  1 ]
 ```
 
-For any matrix $M$:
+For any matrix M:
 ```
 M * I = I * M = M
 ```
@@ -254,32 +258,36 @@ In our code:
 ```java
 int[][] res = {{1, 0}, {0, 1}}; // Initialized to Identity Matrix
 ```
-If you initialized `res` to all zeros (`{{0, 0}, {0, 0}}`), multiplying any matrix by it would result in all zeros (just like multiplying by 0 in scalar math). $I$ ensures that the first multiplication `res * M` correctly becomes $M$.
+If you initialized `res` to all zeros (`{{0, 0}, {0, 0}}`), multiplying any matrix by it would result in all zeros (just like multiplying by 0 in scalar math). I ensures that the first multiplication `res * M` correctly becomes M.
 
 ---
 
-#### 3. The Grand Analogy: How Scalar $a^b$ Becomes Matrix $M^b$ in $O(\log b)$
+#### 3. The Grand Analogy: How Scalar a^b Becomes Matrix M^b in O(log b)
 
-To truly understand Matrix Exponentiation, let's start with regular numbers you already know: **How do we compute $a^b$ (e.g., $3^{13}$) in $O(\log b)$ time?**
+To truly understand Matrix Exponentiation, let's start with regular numbers you already know: **How do we compute a^b (e.g., 3^13) in O(log b) time?**
 
 ---
 
-##### Part A: Regular Scalar Fast Power ($a^b$ in $O(\log b)$)
+##### Part A: Regular Scalar Fast Power (a^b in O(log b))
 
-Suppose you want to compute $3^{13}$.
-- **Naive approach:** $3 \times 3 \times 3 \times \dots$ (13 times) $\implies 12$ multiplications ($O(b)$ time).
-- **The Binary Insight:** Write the exponent $13$ in binary:
-  $$13 = 8 + 4 + 1 = 1101_2$$
+Suppose you want to compute 3^13.
+- **Naive approach:** 3 * 3 * 3 * ... (13 times) => 12 multiplications (O(b) time).
+- **The Binary Insight:** Write the exponent 13 in binary:
+  ```text
+  13 = 8 + 4 + 1 = 1101_2
+  ```
   Therefore:
-  $$3^{13} = 3^8 \times 3^4 \times 3^1$$
+  ```text
+  3^13 = 3^8 * 3^4 * 3^1
+  ```
 
-Notice the powers of 3: $3^1 \to 3^2 \to 3^4 \to 3^8 \to 3^{16}$.
+Notice the powers of 3: 3^1 -> 3^2 -> 3^4 -> 3^8 -> 3^16.
 Every term is simply the **square of the previous term**:
-* $3^2 = 3 \times 3 = 9$
-* $3^4 = 9 \times 9 = 81$
-* $3^8 = 81 \times 81 = 6561$
+* 3^2 = 3 * 3 = 9
+* 3^4 = 9 * 9 = 81
+* 3^8 = 81 * 81 = 6561
 
-Instead of multiplying by $3$ thirteen times, we can just **keep squaring the base** (`a = a * a`), and whenever the current binary bit of the exponent is `1`, we multiply that squared base into our running result (`res = res * a`)!
+Instead of multiplying by 3 thirteen times, we can just **keep squaring the base** (`a = a * a`), and whenever the current binary bit of the exponent is `1`, we multiply that squared base into our running result (`res = res * a`)!
 
 ```java
 // Standard Binary Exponentiation for numbers: a^b in O(log b)
@@ -296,23 +304,23 @@ long power(long a, long b) {
 }
 ```
 
-###### 🔍 Trace of $3^{13}$ ($b = 13 = 1101_2$):
-| Step | Exponent $b$ | Bit (`b & 1`) | Running Result `res` | Base $a$ | Next $b$ (`b >>= 1`) |
+###### 🔍 Trace of 3^13 (b = 13 = 1101_2):
+| Step | Exponent b | Bit (`b & 1`) | Running Result `res` | Base a | Next b (`b >>= 1`) |
 |---|---|---|---|---|---|
-| **Init** | $13$ (`1101`) | — | `res = 1` | $a = 3$ ($3^1$) | — |
-| **Iter 1** | $13$ (`1101`) | **1** (Odd) | `res = 1 * 3 = 3` | $a = 3 \times 3 = 9$ ($3^2$) | $b = 6$ (`0110`) |
-| **Iter 2** | $6$ (`0110`) | **0** (Even) | `res = 3` *(skipped)* | $a = 9 \times 9 = 81$ ($3^4$) | $b = 3$ (`0011`) |
-| **Iter 3** | $3$ (`0011`) | **1** (Odd) | `res = 3 * 81 = 243` | $a = 81 \times 81 = 6561$ ($3^8$) | $b = 1$ (`0001`) |
-| **Iter 4** | $1$ (`0001`) | **1** (Odd) | `res = 243 * 6561 = 1,594,323` | $a = 6561 \times 6561$ | $b = 0$ (`0000`) |
-| **End** | $0$ | — | **$1,594,323$ ($= 3^{13}$)** | Loop terminates | — |
+| **Init** | 13 (`1101`) | — | `res = 1` | a = 3 (3^1) | — |
+| **Iter 1** | 13 (`1101`) | **1** (Odd) | `res = 1 * 3 = 3` | a = 3 * 3 = 9 (3^2) | b = 6 (`0110`) |
+| **Iter 2** | 6 (`0110`) | **0** (Even) | `res = 3` *(skipped)* | a = 9 * 9 = 81 (3^4) | b = 3 (`0011`) |
+| **Iter 3** | 3 (`0011`) | **1** (Odd) | `res = 3 * 81 = 243` | a = 81 * 81 = 6561 (3^8) | b = 1 (`0001`) |
+| **Iter 4** | 1 (`0001`) | **1** (Odd) | `res = 243 * 6561 = 1,594,323` | a = 6561 * 6561 | b = 0 (`0000`) |
+| **End** | 0 | — | **1,594,323 (= 3^13)** | Loop terminates | — |
 
-**Result:** In just **4 multiplications** (instead of 13), we calculated $3^{13}$!
+**Result:** In just **4 multiplications** (instead of 13), we calculated 3^13!
 
 ---
 
-##### Part B: Direct 1-to-1 Mapping from Scalar $a^b$ to Matrix $M^b$
+##### Part B: Direct 1-to-1 Mapping from Scalar a^b to Matrix M^b
 
-Now, what if the base is not a scalar number $a = 3$, but a 2x2 matrix $M$?
+Now, what if the base is not a scalar number a = 3, but a 2x2 matrix M?
 
 We can represent it cleanly in code as `int[][] M = {{1, 1}, {1, 0}}`:
 ```
@@ -323,13 +331,13 @@ M = [ 1  1 ]
 **The algorithm is 100% identical!** 
 We don't change a single step of the logic. We only replace the scalar operations with matrix equivalents:
 
-| Concept | Scalar Fast Power ($a^b$) | Matrix Fast Power ($M^b$) | Why the exact 1-to-1 match? |
+| Concept | Scalar Fast Power (a^b) | Matrix Fast Power (M^b) | Why the exact 1-to-1 match? |
 |---|---|---|---|
 | **The Base** | `long a = 3;` | `int[][] M = {{1, 1}, {1, 0}};` | The object being multiplied |
 | **The Exponent** | `long b = 13;` | `int p = 13;` | Still just a normal integer! |
-| **Starting Identity** | `long res = 1;` | `int[][] res = {{1, 0}, {0, 1}};` | $x \times 1 = x$, and $M \times I = M$ |
+| **Starting Identity** | `long res = 1;` | `int[][] res = {{1, 0}, {0, 1}};` | x * 1 = x, and M * I = M |
 | **If bit is 1 (`& 1`)** | `res = res * a;` | `multiply(res, M);` | Accumulate current power into `res` |
-| **Square the Base** | `a = a * a;` | `multiply(M, M);` | $M \to M^2 \to M^4 \to M^8 \dots$ |
+| **Square the Base** | `a = a * a;` | `multiply(M, M);` | M -> M^2 -> M^4 -> M^8 ... |
 | **Halve the Exponent** | `b >>= 1;` | `p >>= 1;` | Move to next binary bit |
 
 ---
@@ -376,10 +384,12 @@ void powerMatrix(int[][] M, int p) {
 ```
 
 Every single line in `powerMatrix` is an exact clone of `powerScalar`!
-* In scalar, multiplying two numbers takes $O(1)$ time.
-* In a $2 \times 2$ matrix, multiplying two matrices takes $(2 \times 2 \times 2) = 8$ scalar multiplications and $4$ additions $\implies$ **still $O(1)$ time!**
+* In scalar, multiplying two numbers takes O(1) time.
+* In a 2 * 2 matrix, multiplying two matrices takes (2 * 2 * 2) = 8 scalar multiplications and 4 additions => **still O(1) time!**
 * Therefore, the entire loop runs in:
-  $$\text{number of bits in } n = \log_2(n) \text{ iterations} \times O(1) \text{ matrix mult} = \mathbf{O(\log n) \text{ time!}}$$
+  ```text
+  number of bits in n = log2(n) iterations * O(1) matrix mult = O(log n) time!
+  ```
 
 ---
 
@@ -401,25 +411,25 @@ return prev1;
 ```
 
 ### Invariant & Base Case Proof
-* **Base Case:** At $n = 0$, there is $1$ way (standing still, the empty sequence). At $n = 1$, there is $1$ way (taking a $1$-step). Thus, `prev2 = 1` and `prev1 = 1`.
-* **Loop Invariant:** At the beginning of iteration $i$:
-  - `prev2` stores $\text{ways}(i - 2)$
-  - `prev1` stores $\text{ways}(i - 1)$
-* **Transition:** `curr = prev1 + prev2` computes $\text{ways}(i)$.
-* **Shift:** `prev2 = prev1` and `prev1 = curr` prepares the rolling window for step $i + 1$.
-* **Termination:** When the loop finishes at $i = n$, `prev1` holds $\text{ways}(n)$.
+* **Base Case:** At n = 0, there is 1 way (standing still, the empty sequence). At n = 1, there is 1 way (taking a 1-step). Thus, `prev2 = 1` and `prev1 = 1`.
+* **Loop Invariant:** At the beginning of iteration i:
+  - `prev2` stores ways(i - 2)
+  - `prev1` stores ways(i - 1)
+* **Transition:** `curr = prev1 + prev2` computes ways(i).
+* **Shift:** `prev2 = prev1` and `prev1 = curr` prepares the rolling window for step i + 1.
+* **Termination:** When the loop finishes at i = n, `prev1` holds ways(n).
 
 ---
 
 ## 5. Subtle Pitfalls & Edge Cases
 
-1. **Base Case $n = 0$ vs $n = 1$:**
-   - In combinatorial problems, $\text{ways}(0) = 1$ is an essential identity (1 way to take 0 steps: do nothing). If you set $\text{ways}(0) = 0$, the formula $\text{ways}(2) = \text{ways}(1) + \text{ways}(0) = 1 + 0 = 1$ produces the wrong result! $\text{ways}(2)$ must be $2$.
-2. **Integer Overflow for Large $N$:**
-   - For $n \le 45$, $\text{ways}(45) = 1,836,311,903$, which fits within a signed 32-bit integer (`Integer.MAX_VALUE` is $2,147,483,647$).
-   - For $n \ge 47$, $\text{ways}(n)$ overflows 32-bit `int` and requires `long` or modulo arithmetic ($10^9 + 7$).
+1. **Base Case n = 0 vs n = 1:**
+   - In combinatorial problems, ways(0) = 1 is an essential identity (1 way to take 0 steps: do nothing). If you set ways(0) = 0, the formula ways(2) = ways(1) + ways(0) = 1 + 0 = 1 produces the wrong result! ways(2) must be 2.
+2. **Integer Overflow for Large N:**
+   - For n <= 45, ways(45) = 1,836,311,903, which fits within a signed 32-bit integer (`Integer.MAX_VALUE` is 2,147,483,647).
+   - For n >= 47, ways(n) overflows 32-bit `int` and requires `long` or modulo arithmetic (10^9 + 7).
 3. **Binet's Formula Precision Loss:**
-   - While `F(n) = (phi^n - psi^n) / sqrt(5)` gives an $O(1)$ closed-form math formula, floating-point rounding errors in `Math.pow` and `Math.sqrt` make it unreliable in production for large $n$.
+   - While `F(n) = (phi^n - psi^n) / sqrt(5)` gives an O(1) closed-form math formula, floating-point rounding errors in `Math.pow` and `Math.sqrt` make it unreliable in production for large n.
 
 ---
 
@@ -427,22 +437,26 @@ return prev1;
 
 | Approach | Time Complexity | Space Complexity | Pros | Cons | Interview Verdict |
 |---|---|---|---|---|---|
-| **1. Pure Recursion** | $O(2^n)$ | $O(n)$ | Matches definition | Exponential runtime (TLE) | ❌ Must not stop here |
-| **2. Top-Down Memo** | $O(n)$ | $O(n)$ | Intuitive cache | Stack overhead | 🟡 Good discussion starter |
-| **3. Bottom-Up Tabulation** | $O(n)$ | $O(n)$ | No recursion | $O(n)$ extra memory | 🟡 Solid |
-| **4. Space-Optimized (User)** | $O(n)$ | $O(1)$ | Optimal memory, clean | None | 🟢 **Standard Interview Gold** |
-| **5. Matrix Exponentiation** | $O(\log n)$ | $O(1)$ | Sub-linear time | Higher code complexity | 💎 **Senior/Staff Flex** |
+| **1. Pure Recursion** | O(2^n) | O(n) | Matches definition | Exponential runtime (TLE) | ❌ Must not stop here |
+| **2. Top-Down Memo** | O(n) | O(n) | Intuitive cache | Stack overhead | 🟡 Good discussion starter |
+| **3. Bottom-Up Tabulation** | O(n) | O(n) | No recursion | O(n) extra memory | 🟡 Solid |
+| **4. Space-Optimized (User)** | O(n) | O(1) | Optimal memory, clean | None | 🟢 **Standard Interview Gold** |
+| **5. Matrix Exponentiation** | O(log n) | O(1) | Sub-linear time | Higher code complexity | 💎 **Senior/Staff Flex** |
 
 ---
 
 ## 7. High-Yield Interview Follow-Up Questions
 
-1. **What if you can climb 1, 2, or up to $k$ steps at a time?**
+1. **What if you can climb 1, 2, or up to k steps at a time?**
    - Recurrence generalizes to:
-     $$\text{ways}(n) = \sum_{j=1}^{\min(k, n)} \text{ways}(n - j)$$
-   - Can be computed in $O(n \cdot k)$ with a simple loop, or optimized to $O(n)$ using a **Sliding Window Sum** over the last $k$ values!
+     ```text
+     ways(n) = sum (from j=1 to min(k, n)) ways(n - j)
+     ```
+   - Can be computed in O(n * k) with a simple loop, or optimized to O(n) using a **Sliding Window Sum** over the last k values!
 2. **What if each step has a cost, and we want the minimum total cost to reach the top?**
-   - This transforms the problem from *counting paths* to *optimization* $\implies$ [LC 746 — Min Cost Climbing Stairs](https://leetcode.com/problems/min-cost-climbing-stairs/):
-     $$dp[i] = \text{cost}[i] + \min(dp[i-1], dp[i-2])$$
+   - This transforms the problem from *counting paths* to *optimization* => [LC 746 — Min Cost Climbing Stairs](https://leetcode.com/problems/min-cost-climbing-stairs/):
+     ```text
+     dp[i] = cost[i] + min(dp[i-1], dp[i-2])
+     ```
 3. **What if some steps are broken (forbidden)?**
-   - Introduce a boolean check: if step $i$ is broken, set $\text{ways}(i) = 0$.
+   - Introduce a boolean check: if step i is broken, set ways(i) = 0.

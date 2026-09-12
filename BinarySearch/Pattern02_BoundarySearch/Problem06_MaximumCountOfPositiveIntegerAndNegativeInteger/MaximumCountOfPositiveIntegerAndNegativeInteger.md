@@ -29,8 +29,8 @@
 
 Given an array `nums` sorted in **non-decreasing order**, return the maximum between the number of **positive integers** and the number of **negative integers**.
 
-* An integer $x$ is **positive** if $x > 0$.
-* An integer $x$ is **negative** if $x < 0$.
+* An integer x is **positive** if x > 0.
+* An integer x is **negative** if x < 0.
 * Note that `0` is **neither** positive nor negative.
 
 ---
@@ -74,11 +74,11 @@ Explanation: No positive and no negative integers exist.
 ---
 
 ### Constraints
-* $1 \le \text{nums.length} \le 2000$
-* $-2000 \le \text{nums}[i] \le 2000$
+* 1 <= nums.length <= 2000
+* -2000 <= nums[i] <= 2000
 * `nums` is sorted in non-decreasing order.
 
-**Follow up:** Can you solve it in $O(\log n)$ time complexity?
+**Follow up:** Can you solve it in O(log n) time complexity?
 
 ---
 
@@ -97,15 +97,17 @@ nums:    [ -3,   -2,   -1,    0,    0,    1,    2 ]
               (count = 3)    (ignored)   (count = 2)
 ```
 
-To find the counts in $O(\log n)$ without scanning:
+To find the counts in O(log n) without scanning:
 1. **Count of Negatives:**
-   * All negative numbers are strictly $< 0$.
-   * In a sorted integer array, negative numbers end right before the **first element $\ge 0$**.
-   * Therefore, the index of the first element $\ge 0$ is **identically equal to the count of negative numbers**!
+   * All negative numbers are strictly < 0.
+   * In a sorted integer array, negative numbers end right before the **first element >= 0**.
+   * Therefore, the index of the first element >= 0 is **identically equal to the count of negative numbers**!
 2. **Count of Positives:**
-   * All positive numbers are integers $\ge 1$.
-   * If we locate the **first element $\ge 1$** (say at index `firstPos`), the number of positive elements is simply:
-     $$\text{posCount} = n - \text{firstPos}$$
+   * All positive numbers are integers >= 1.
+   * If we locate the **first element >= 1** (say at index `firstPos`), the number of positive elements is simply:
+     ```text
+     posCount = n - firstPos
+     ```
 
 ---
 
@@ -113,10 +115,12 @@ To find the counts in $O(\log n)$ without scanning:
 
 Instead of writing two different binary searches with different boundary rules, **both counts can be solved using one unified `lowerBound` function**:
 
-$$\text{lowerBound}(\text{target}) = \text{first index } i \text{ where } \text{nums}[i] \ge \text{target}$$
+```text
+lowerBound(target) = first index i where nums[i] >= target
+```
 
-1. First index $\ge 0 \implies \mathbf{\text{negCount} = \text{lowerBound}(0)}$
-2. First index $\ge 1 \implies \mathbf{\text{posCount} = n - \text{lowerBound}(1)}$
+1. First index >= 0 => negCount = lowerBound(0)
+2. First index >= 1 => posCount = n - lowerBound(1)
 
 ```java
 int negCount = lowerBound(nums, 0);
@@ -124,7 +128,7 @@ int posCount = nums.length - lowerBound(nums, 1);
 return Math.max(negCount, posCount);
 ```
 
-This solves the entire problem in $2 \times O(\log n) = O(\log n)$ with just **6 lines of clean code**!
+This solves the entire problem in 2 * O(log n) = O(log n) with just **6 lines of clean code**!
 
 ---
 
@@ -175,15 +179,15 @@ class Solution {
 ### Execution Mechanics & Invariants:
 1. **`lastNeg` (LAST TRUE with `low <= high`):**
    * Predicate: `nums[mid] < 0`.
-   * If `nums[mid] < 0`: valid negative; look further right $\implies low = mid + 1$.
-   * If `nums[mid] >= 0`: non-negative; look left $\implies high = mid - 1$.
+   * If `nums[mid] < 0`: valid negative; look further right => low = mid + 1.
+   * If `nums[mid] >= 0`: non-negative; look left => high = mid - 1.
    * At loop termination, `high` points to the index of the last negative number.
    * If no negatives exist, `high` ends at `-1`.
-   * Notice: `negIndex + 1` naturally produces $0$ when `negIndex = -1` (`-1 + 1 = 0`), so the ternary `negIndex == -1 ? 0 : negIndex + 1` is completely safe.
+   * Notice: `negIndex + 1` naturally produces 0 when `negIndex = -1` (`-1 + 1 = 0`), so the ternary `negIndex == -1 ? 0 : negIndex + 1` is completely safe.
 2. **`firstPos` (FIRST TRUE with `low < high`):**
    * Predicate: `nums[mid] > 0`.
-   * If `nums[mid] > 0`: candidate positive; look left $\implies high = mid$.
-   * If `nums[mid] <= 0`: not positive; look right $\implies low = mid + 1$.
+   * If `nums[mid] > 0`: candidate positive; look left => high = mid.
+   * If `nums[mid] <= 0`: not positive; look right => low = mid + 1.
    * Loop ends with `low == high`. The guard `if (nums[low] <= 0) return -1;` cleanly checks if any positive element actually existed in the array.
 
 ---
@@ -201,22 +205,22 @@ class Solution {
 4. **All Positives (`[1, 2, 3]`):**
    * `negCount = 0`, `posCount = 3`, answer = `3`.
 5. **Single Element Array:**
-   * `[0]` $\implies 0$
-   * `[-10]` $\implies 1$
-   * `[10]` $\implies 1$
+   * `[0]` => 0
+   * `[-10]` => 1
+   * `[10]` => 1
 
 ---
 
 # 5. All Alternative & Optimal Solutions
 
 ### Approach 1: User's Dual Binary Search (`lastNeg` + `firstPos`)
-* **Time Complexity:** $O(\log n)$
-* **Space Complexity:** $O(1)$
+* **Time Complexity:** O(log n)
+* **Space Complexity:** O(1)
 * Correctly decouples finding the last negative and the first positive.
 
 ---
 
-### Approach 2: Unified Lower Bound ($O(\log n)$ Time, $O(1)$ Space — **Globally Optimal**)
+### Approach 2: Unified Lower Bound (O(log n) Time, O(1) Space — **Globally Optimal**)
 
 A single reusable `lowerBound` helper function handles both boundaries cleanly:
 
@@ -256,7 +260,7 @@ Trace for nums = [-3, -2, -1, 0, 0, 1, 2] (n = 7):
 
 ---
 
-### Approach 3: Linear Scan ($O(n)$ Time, $O(1)$ Space)
+### Approach 3: Linear Scan (O(n) Time, O(1) Space)
 
 Scan the array once and count directly:
 
@@ -270,11 +274,11 @@ public int maximumCountLinear(int[] nums) {
     return Math.max(neg, pos);
 }
 ```
-* **When to use:** When the array is unsorted, or when $n$ is very small ($n \le 2000$).
+* **When to use:** When the array is unsorted, or when n is very small (n <= 2000).
 
 ---
 
-### Approach 4: Java Built-in `Arrays.binarySearch` ($O(\log n)$)
+### Approach 4: Java Built-in `Arrays.binarySearch` (O(log n))
 
 ```java
 public int maximumCountBuiltIn(int[] nums) {
@@ -291,16 +295,16 @@ public int maximumCountBuiltIn(int[] nums) {
 
 | Approach | Time Complexity | Space Complexity | Pros | Cons | Best Use Case |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **1. Unified Lower Bound** | $O(\log n)$ | $O(1)$ | **Single helper function**, no boundary edge cases | Requires understanding lower bound concept | **Best interview answer** |
-| **2. User: Dual BS** | $O(\log n)$ | $O(1)$ | Independent logic for negative and positive | Two separate functions and ternary guards | Good practice for both BS patterns |
-| **3. Linear Scan** | $O(n)$ | $O(1)$ | 5 lines of code, works on unsorted arrays | Ignores the sorted property ($O(n)$ vs $O(\log n)$) | When input is unsorted |
+| **1. Unified Lower Bound** | O(log n) | O(1) | **Single helper function**, no boundary edge cases | Requires understanding lower bound concept | **Best interview answer** |
+| **2. User: Dual BS** | O(log n) | O(1) | Independent logic for negative and positive | Two separate functions and ternary guards | Good practice for both BS patterns |
+| **3. Linear Scan** | O(n) | O(1) | 5 lines of code, works on unsorted arrays | Ignores the sorted property (O(n) vs O(log n)) | When input is unsorted |
 
 ---
 
 # 7. Interview Follow-Up Questions
 
-### Q1: The problem has follow-up: "Can you solve it in $O(\log n)$ time?"
-* **Answer:** Yes, via the **Unified Lower Bound** approach. By finding the lower bound of `0` (which gives the negative count) and the lower bound of `1` (which gives the start of positive numbers), we answer the problem in $2 \times O(\log n) = O(\log n)$ time and $O(1)$ space.
+### Q1: The problem has follow-up: "Can you solve it in O(log n) time?"
+* **Answer:** Yes, via the **Unified Lower Bound** approach. By finding the lower bound of `0` (which gives the negative count) and the lower bound of `1` (which gives the start of positive numbers), we answer the problem in 2 * O(log n) = O(log n) time and O(1) space.
 
-### Q2: What if $n = 10^{12}$ and the array is distributed across servers?
-* **Answer:** Binary search requires only $\approx 40$ remote index lookups. You query the remote server for `nums[mid]` to determine the partition boundaries in milliseconds.
+### Q2: What if n = 10^12 and the array is distributed across servers?
+* **Answer:** Binary search requires only ~ 40 remote index lookups. You query the remote server for `nums[mid]` to determine the partition boundaries in milliseconds.

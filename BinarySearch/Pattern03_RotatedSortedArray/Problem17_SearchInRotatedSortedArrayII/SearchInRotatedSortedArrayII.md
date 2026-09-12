@@ -16,24 +16,26 @@
 | **2. The 3-Way Deadlock Invariant** | If `nums[low] == nums[mid] == nums[high]`, the inflection point (cliff) could be in **either** the left or right half. You **cannot** determine which half is sorted. |
 | **3. Deadlock Resolution** | Because `nums[mid] == target` is checked first, if `nums[low] == nums[mid] == nums[high]`, neither `nums[low]` nor `nums[high]` can be the target. We safely contract both boundaries: `low++; high--; continue;`. |
 | **4. Unambiguous Branching** | Once the deadlock is broken: <br>• If `nums[low] <= nums[mid]`, the **left half** is guaranteed to be sorted. Check if `nums[low] <= target && target <= nums[mid]`. <br>• Else, the **right half** is sorted. Check if `nums[mid] <= target && target <= nums[high]`. |
-| **5. Edge Cases & Complexity Hazard** | All elements identical (`[1, 1, 1, 1, 1]` with target `2`) degrades binary search to **$O(n)$** linear scan; single-element array; target located at the duplicate boundaries. |
+| **5. Edge Cases & Complexity Hazard** | All elements identical (`[1, 1, 1, 1, 1]` with target `2`) degrades binary search to **O(n)** linear scan; single-element array; target located at the duplicate boundaries. |
 
 ---
 
 ## ChatGPT Pattern Mastery Insight
 
-> **The 3-Way Equality Deadlock: Why Duplicates Break Pure $O(\log n)$**  
+> **The 3-Way Equality Deadlock: Why Duplicates Break Pure O(log n)**  
 > 
 > In **LC 33 (Unique Elements)**, comparing `nums[low] <= nums[mid]` gave 100% certainty that the left half was sorted.
 > 
-> With duplicates, consider these two arrays with $target = 0$:
+> With duplicates, consider these two arrays with target = 0:
 > ```text
 > Array A: [ 1,  0,  1,  1,  1 ]      Array B: [ 1,  1,  1,  0,  1 ]
 >            ^       ^       ^                   ^       ^       ^
 >           low     mid    high                 low     mid    high
 > ```
 > In both cases:
-> $$\text{nums}[low] == \text{nums}[mid] == \text{nums}[high] == 1$$
+> ```text
+> nums[low] == nums[mid] == nums[high] == 1
+> ```
 > - In Array A, the target `0` is in the **left** half `[low ... mid]`.
 > - In Array B, the target `0` is in the **right** half `[mid ... high]`.
 > 
@@ -53,8 +55,8 @@
 > 3. Discarding both `low` and `high` loses zero valid solutions and shrinks the ambiguous boundary until the deadlock breaks.
 > 
 > ### Complexity Implication:
-> - **Average Case:** $O(\log n)$ when duplicates are sparse.
-> - **Worst Case:** $O(n)$ when all elements are identical (`[1, 1, 1, 1, 1]` looking for `2`). Every iteration only shrinks by 2 elements.
+> - **Average Case:** O(log n) when duplicates are sparse.
+> - **Worst Case:** O(n) when all elements are identical (`[1, 1, 1, 1, 1]` looking for `2`). Every iteration only shrinks by 2 elements.
 
 ---
 
@@ -62,8 +64,10 @@
 
 There is an integer array `nums` sorted in non-decreasing order (not necessarily with distinct values).
 
-Before being passed to your function, `nums` is rotated at an unknown pivot index $k$ ($0 \le k < \text{nums.length}$) such that the resulting array is:
-$$[\text{nums}[k], \text{nums}[k+1], \dots, \text{nums}[n-1], \text{nums}[0], \text{nums}[1], \dots, \text{nums}[k-1]]$$
+Before being passed to your function, `nums` is rotated at an unknown pivot index k (0 <= k < nums.length) such that the resulting array is:
+```text
+[nums[k], nums[k+1], ..., nums[n-1], nums[0], nums[1], ..., nums[k-1]]
+```
 
 Given the array `nums` after the rotation and an integer `target`, return `true` if `target` is in `nums`, or `false` if it is not in `nums`.
 
@@ -82,10 +86,10 @@ Output: false
 ```
 
 ### Constraints
-- $1 \le \text{nums.length} \le 5000$
-- $-10^4 \le \text{nums}[i] \le 10^4$
+- 1 <= nums.length <= 5000
+- -10^4 <= nums[i] <= 10^4
 - `nums` is guaranteed to be rotated at some pivot.
-- $-10^4 \le \text{target} \le 10^4$
+- -10^4 <= target <= 10^4
 
 ---
 
@@ -150,9 +154,9 @@ class Solution {
 | **Sorted-Half Detection** | `nums[low] <= nums[mid]` unconditionally proves left half is sorted. | Deadlock when `nums[low] == nums[mid] == nums[high]`. |
 | **Deadlock Handling** | Never occurs. | Must contract boundaries: `low++; high--;`. |
 | **Return Type** | Exact index (`int`) or `-1`. | Existence boolean (`boolean`). |
-| **Best / Average Time** | $O(\log n)$ | $O(\log n)$ |
-| **Worst-Case Time** | $\mathbf{O(\log n)}$ | $\mathbf{O(n)}$ (e.g. `[1, 1, 1, 1, 1]`) |
-| **Auxiliary Space** | $O(1)$ | $O(1)$ |
+| **Best / Average Time** | O(log n) | O(log n) |
+| **Worst-Case Time** | O(log n) | O(n) (e.g. `[1, 1, 1, 1, 1]`) |
+| **Auxiliary Space** | O(1) | O(1) |
 
 ---
 
@@ -162,7 +166,7 @@ class Solution {
    - If you contract boundaries before checking `nums[mid] == target`, you might skip the target when `target == nums[low] == nums[mid] == nums[high]`. Checking `mid` first completely eliminates this hazard.
 2. **All Elements Identical (`[1, 1, 1, 1, 1]` with target `0`):**
    - Each iteration shrinks `low` by 1 and `high` by 1.
-   - Loop runs $\lceil n / 2 \rceil$ times and safely returns `false`.
+   - Loop runs ceil( n / 2 ) times and safely returns `false`.
 3. **Pivot Buried in Duplicates (`[1, 1, 1, 0, 1]` with target `0`):**
    - First iteration shrinks `low` to 1 and `high` to 3.
    - Subarray becomes `[1, 1, 0]`. Now `nums[low] = 1, nums[high] = 0` (no deadlock!).

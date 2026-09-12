@@ -4,7 +4,7 @@
 
 ## 1. Problem Statement & Rules
 
-Koko loves to eat bananas. There are `n` piles of bananas, where the $i$-th pile has `piles[i]` bananas. The guards have gone and will return in `h` hours.
+Koko loves to eat bananas. There are `n` piles of bananas, where the i-th pile has `piles[i]` bananas. The guards have gone and will return in `h` hours.
 
 Koko can decide her bananas-per-hour eating speed of `k`. Each hour, she chooses some pile of bananas and eats `k` bananas from that pile:
 - If the pile has fewer than `k` bananas, she eats all of them and will **not** eat any more bananas during that hour.
@@ -13,9 +13,9 @@ Koko can decide her bananas-per-hour eating speed of `k`. Each hour, she chooses
 Return the **minimum integer `k`** such that she can eat all the bananas within `h` hours.
 
 ### Constraints
-- $1 \le piles.length \le 10^4$
-- $piles.length \le h \le 10^9$
-- $1 \le piles[i] \le 10^9$
+- 1 <= piles.length <= 10^4
+- piles.length <= h <= 10^9
+- 1 <= piles[i] <= 10^9
 
 ---
 
@@ -30,26 +30,28 @@ Feasible (<=h): F     F     F    [T]    T     T  ... T
 ```
 
 ### Why Search the Answer Space?
-- Direct sorting or greedy selection of piles does not tell us the optimal speed $k$.
+- Direct sorting or greedy selection of piles does not tell us the optimal speed k.
 - However, the problem has a **strictly monotonic decision function**:
-  - As speed $k$ increases, the total hours $T(k) = \sum_{i=0}^{n-1} \lceil piles[i] / k \rceil$ **strictly decreases or stays the same**.
-  - If speed $k$ is fast enough to finish within $h$ hours ($T(k) \le h$), any speed greater than $k$ ($k+1, k+2, \dots$) will *also* finish within $h$ hours.
-  - If speed $k$ cannot finish within $h$ hours, no smaller speed can either.
+  - As speed k increases, the total hours T(k) = sum (from i=0 to n-1) ceil( piles[i] / k ) **strictly decreases or stays the same**.
+  - If speed k is fast enough to finish within h hours (T(k) <= h), any speed greater than k (k+1, k+2, ...) will *also* finish within h hours.
+  - If speed k cannot finish within h hours, no smaller speed can either.
 - The decision profile across the speed domain is:
-  $$\mathbf{[F, F, F, \dots, F, \underline{T}, T, T, \dots, T]}$$
-- This is the canonical **First True** binary search problem: find the smallest $k$ where $P(k) = \text{true}$.
+  ```text
+  [F, F, F, ..., F, T, T, T, ..., T]
+  ```
+- This is the canonical **First True** binary search problem: find the smallest k where P(k) = true.
 
 ---
 
-## 3. The Search Space $[low, high]$
+## 3. The Search Space [low, high]
 
 1. **Lower Bound (`low = 1`):**
-   - Koko must eat at least $1$ banana per hour ($k \ge 1$). Speed cannot be $0$ (division by zero).
+   - Koko must eat at least 1 banana per hour (k >= 1). Speed cannot be 0 (division by zero).
 2. **Upper Bound (`high = max(piles)`):**
-   - Why not $\sum piles$? Because Koko can eat from **at most one pile per hour**.
-   - If $k = \max(piles)$, Koko eats every pile in exactly $1$ hour.
-   - Total hours needed at $k = \max(piles)$ is $n = piles.length$.
-   - By problem constraints, $h \ge piles.length$. Thus, $\max(piles)$ is **always guaranteed to be feasible**! Eating faster than $\max(piles)$ yields zero additional benefit.
+   - Why not sum piles? Because Koko can eat from **at most one pile per hour**.
+   - If k = max(piles), Koko eats every pile in exactly 1 hour.
+   - Total hours needed at k = max(piles) is n = piles.length.
+   - By problem constraints, h >= piles.length. Thus, max(piles) is **always guaranteed to be feasible**! Eating faster than max(piles) yields zero additional benefit.
 
 ---
 
@@ -89,22 +91,22 @@ private boolean isValid(long k, int[] piles, int h) {
    - When `isValid(mid)` is false, `mid` cannot be the answer, so `low = mid + 1`.
    - Loop exits when `low == high`, guaranteed to point to the minimal valid speed.
 2. **Ceiling Division Without Float:**
-   - `(pile + k - 1) / k` computes $\lceil pile / k \rceil$ accurately without IEEE-754 precision hazards.
+   - `(pile + k - 1) / k` computes ceil( pile / k ) accurately without IEEE-754 precision hazards.
 3. **64-bit Accumulator:**
-   - `long hoursRequired = 0;` prevents 32-bit overflow when $k=1$ and sum of hours reaches $10^4 \times 10^9 = 10^{13}$.
+   - `long hoursRequired = 0;` prevents 32-bit overflow when k=1 and sum of hours reaches 10^4 * 10^9 = 10^13.
 4. **Early Exit Pruning:**
-   - `if (hoursRequired > h) return false;` short-circuits the $O(N)$ validation loop as soon as the limit is breached, dramatically improving runtime on slow candidates.
+   - `if (hoursRequired > h) return false;` short-circuits the O(N) validation loop as soon as the limit is breached, dramatically improving runtime on slow candidates.
 
 ---
 
 ## 5. Subtle Pitfalls & Edge Cases
 
 1. **Integer Overflow on `hoursRequired`:**
-   - If `hoursRequired` were `int`, a test case with $10^4$ piles of $10^9$ bananas and $k = 1$ would cause `hoursRequired` to wrap around into negative numbers, causing `isValid` to falsely return `true`!
+   - If `hoursRequired` were `int`, a test case with 10^4 piles of 10^9 bananas and k = 1 would cause `hoursRequired` to wrap around into negative numbers, causing `isValid` to falsely return `true`!
 2. **Floating-Point Precision Loss:**
-   - Using `(int) Math.ceil((double) pile / k)` fails for numbers near $10^9$ because `double` has only 53 bits of mantissa, leading to off-by-one errors on boundary divisions.
+   - Using `(int) Math.ceil((double) pile / k)` fails for numbers near 10^9 because `double` has only 53 bits of mantissa, leading to off-by-one errors on boundary divisions.
 3. **Alternative Ceiling Division Formula:**
-   - `(pile + k - 1) / k` can theoretically overflow `int` if both `pile` and `k` are $10^9$. Casting `k` to `long` (as the user did) prevents this.
+   - `(pile + k - 1) / k` can theoretically overflow `int` if both `pile` and `k` are 10^9. Casting `k` to `long` (as the user did) prevents this.
    - Another overflow-safe alternative is `(pile - 1) / k + 1`.
 
 ---
@@ -113,11 +115,13 @@ private boolean isValid(long k, int[] piles, int h) {
 
 | Approach | Time Complexity | Space Complexity | Max Operations | Interview Verdict |
 |---|---|---|---|---|
-| **Brute Force Linear Scan** | $O(\max(piles) \times N)$ | $O(1)$ | $10^9 \times 10^4 = 10^{13}$ | ❌ Times out severely |
-| **Binary Search on Answer (Optimal)** | $O(N \log(\max(piles)))$ | $O(1)$ | $10^4 \times 30 \approx 3 \times 10^5$ | 🟢 **Globally Optimal** ($< 20\text{ ms}$) |
+| **Brute Force Linear Scan** | O(max(piles) * N) | O(1) | 10^9 * 10^4 = 10^13 | ❌ Times out severely |
+| **Binary Search on Answer (Optimal)** | O(N log(max(piles))) | O(1) | 10^4 * 30 ~ 3 * 10^5 | 🟢 **Globally Optimal** (< 20 ms) |
 
-$$\log_2(10^9) \approx 30 \text{ iterations}$$
-Each iteration scans $N = 10^4$ elements. Total operations $\approx 30 \times 10^4 = 300,000 \ll 10^8$ operations/sec.
+```text
+log2(10^9) ~ 30 iterations
+```
+Each iteration scans N = 10^4 elements. Total operations ~ 30 * 10^4 = 300,000 << 10^8 operations/sec.
 
 ---
 
@@ -125,9 +129,11 @@ Each iteration scans $N = 10^4$ elements. Total operations $\approx 30 \times 10
 
 1. **What if Koko could split an hour across multiple piles?**
    - If Koko doesn't waste the remaining hour on a pile, the problem collapses into a simple math formula:
-     $$\text{totalBananas} = \sum piles[i], \quad k = \left\lceil \frac{\text{totalBananas}}{h} \right\rceil$$
+     ```text
+     totalBananas = sum piles[i], k = <= ftceil( (totalBananas) / (h) \right)
+     ```
    - Binary search is only required because of the **greedy discrete penalty** (wasting the rest of the hour).
-2. **What if $h < piles.length$?**
-   - It is impossible to finish because she can visit at most $h$ piles in $h$ hours. The problem constraints guarantee $h \ge piles.length$.
+2. **What if h < piles.length?**
+   - It is impossible to finish because she can visit at most h piles in h hours. The problem constraints guarantee h >= piles.length.
 3. **What if the piles array is streamed dynamically?**
-   - We maintain a running $\max$ and frequency histogram/summary sketches to re-evaluate feasible speeds without buffering all piles in memory.
+   - We maintain a running max and frequency histogram/summary sketches to re-evaluate feasible speeds without buffering all piles in memory.
