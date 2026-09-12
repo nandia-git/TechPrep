@@ -84,7 +84,11 @@ Case B (Exclude House 0):
 > Notice that `1 .. n - 2` is a subset of **both** Case A (`0 .. n - 2`) and Case B (`1 .. n - 1`).  
 > Therefore, taking $\max(\text{Case A}, \text{Case B})$ is **strictly exhaustive and complete**!
 
-$$\text{Answer} = \begin{cases} \text{nums}[0] & \text{if } n = 1 \\ \max\big(\text{nums}[0], \text{nums}[1]\big) & \text{if } n = 2 \\ \max\Big(\text{robLinear}(0, n - 2),\; \text{robLinear}(1, n - 1)\Big) & \text{if } n \ge 3 \end{cases}$$
+```
+Answer = nums[0]                                            if n = 1
+         max(nums[0], nums[1])                              if n = 2
+         max(robLinear(0, n - 2), robLinear(1, n - 1))       if n >= 3
+```
 
 ---
 

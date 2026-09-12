@@ -270,8 +270,12 @@ In high-tier interviews (e.g., Google / Meta), you will often be asked:
 #### The Core Mental Model: "Interrogating" the DP Table
 Dynamic Programming computes the optimal numerical value, but standard DP loses the history of choices. To reconstruct the exact robbery plan, we **backtrack from house $n - 1$ down to house $0$**.
 
-Recall our recurrence relation:
-$$dp[curr] = \max \Big( \underbrace{dp[curr - 1]}_{\text{Choice 1: SKIP house } curr}, \quad \underbrace{\text{nums}[curr] + dp[curr - 2]}_{\text{Choice 2: ROB house } curr} \Big)$$
+```
+dp[curr] = max(
+    dp[curr - 1],              // Choice 1: SKIP house curr
+    nums[curr] + dp[curr - 2]  // Choice 2: ROB house curr
+)
+```
 
 Because $dp[curr]$ was chosen from the maximum of these two values, at least one of them must equal $dp[curr]$. We check:
 

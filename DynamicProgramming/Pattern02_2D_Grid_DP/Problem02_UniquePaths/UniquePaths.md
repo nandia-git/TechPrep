@@ -36,7 +36,7 @@ Given the two integers $m$ and $n$, return the **number of possible unique paths
 
 | Example | $m$ (Rows) | $n$ (Cols) | Output | Explanation |
 |---|---|---|---|---|
-| **Ex 1** | `3` | `7` | **`28`** | Robot takes 2 Down and 6 Right moves $\implies \binom{8}{2} = 28$. |
+| **Ex 1** | `3` | `7` | **`28`** | Robot takes 2 Down and 6 Right moves: `C(8, 2) = 28`. |
 | **Ex 2** | `3` | `2` | **`3`** | Path 1: `D -> D -> R`<br>Path 2: `D -> R -> D`<br>Path 3: `R -> D -> D` |
 | **Ex 3** | `1` | `1` | **`1`** | Already at the destination; 0 moves needed $\implies 1$ trivial path. |
 | **Ex 4** | `1` | `10` | **`1`** | Only 1 row; robot can only move Right. |
@@ -84,8 +84,10 @@ Row 1:   1   2   3   4   5   6   7
 Row 2:   1   3   6  10  15  21  28  <-- Pascal's Numbers!
 ```
 
-Every cell $(i, j)$ stores the binomial coefficient:
-$$dp[i][j] = \binom{i + j}{i} = \binom{i + j}{j}$$
+Every cell `(i, j)` stores the binomial coefficient:
+```
+dp[i][j] = C(i + j, i) = C(i + j, j)
+```
 
 ---
 
@@ -204,34 +206,43 @@ To remove the duplicate overcounting:
 - **Divide by $(n - 1)!$** to eliminate duplicates from identical `R` moves.
 
 This gives the universal **Combinations formula**:
-$$\mathbf{\text{Total Unique Paths} = \frac{(\text{Total Moves})!}{(\text{Down Moves})! \times (\text{Right Moves})!} = \frac{(m + n - 2)!}{(m - 1)! \times (n - 1)!} = \binom{m + n - 2}{m - 1}}$$
+```
+Total Unique Paths = (Total Moves)! / ( (Down Moves)! * (Right Moves)! )
+                   = (m + n - 2)! / ( (m - 1)! * (n - 1)! )
+                   = C(m + n - 2, m - 1)
+```
 
 ---
 
-### Step 4: The "Magic" Cancellation (Why We Don't Compute Huge Factorials)
+### Step 4: The Cancellation (Why We Don't Compute Huge Factorials)
 
 Suppose $m = 3$ and $n = 7$:
 - Total moves: $N = 3 + 7 - 2 = 8$.
 - Down moves: $k = 3 - 1 = 2$.
 - Right moves: $N - k = 7 - 1 = 6$.
 
-Let's write out the full factorials explicitly without skipping any numbers:
+Let's write out the full factorials explicitly:
+```
+C(8, 2) = 8! / (2! * 6!)
+        = (8 * 7 * [6 * 5 * 4 * 3 * 2 * 1]) / ((2 * 1) * [6 * 5 * 4 * 3 * 2 * 1])
+```
 
-$$\binom{8}{2} = \frac{8!}{2! \times 6!} = \frac{8 \times 7 \times \mathbf{6 \times 5 \times 4 \times 3 \times 2 \times 1}}{(2 \times 1) \times \mathbf{(6 \times 5 \times 4 \times 3 \times 2 \times 1)}}$$
+Notice that the entire tail `[6 * 5 * 4 * 3 * 2 * 1]` ($6!$) appears in **both** the numerator and denominator!
 
-Notice that the entire tail $\mathbf{6 \times 5 \times 4 \times 3 \times 2 \times 1}$ ($6!$) appears in **both** the numerator and denominator!
-
-We can cancel it out completely:
-
-$$\binom{8}{2} = \frac{8 \times 7 \times \cancel{\mathbf{6 \times 5 \times 4 \times 3 \times 2 \times 1}}}{(2 \times 1) \times \cancel{\mathbf{(6 \times 5 \times 4 \times 3 \times 2 \times 1)}}} = \frac{8 \times 7}{2 \times 1} = \frac{8 \times 7}{1 \times 2}$$
+Canceling it out completely leaves:
+```
+C(8, 2) = (8 * 7) / (2 * 1)
+        = 56 / 2
+        = 28
+```
 
 Look closely at what remains:
-- **Numerator:** Exactly **2** numbers counting down from $8$: $[8, 7]$
-- **Denominator:** Exactly **2** numbers counting up from $1$: $[1, 2]$
+- **Numerator:** Exactly **2** numbers counting down from $8$: `[8, 7]`
+- **Denominator:** Exactly **2** numbers counting up from $1$: `[1, 2]`
 
 > [!TIP]
 > **The Key Mathematical Pattern:**  
-> In **any** $\binom{N}{k}$, the larger factorial $(N - k)!$ always cancels out completely!  
+> In **any** combination $C(N, k)$, the larger factorial $(N - k)!$ always cancels out completely!  
 > What is left is:
 > - The top has **$k$ numbers** counting down: $N \times (N - 1) \times (N - 2) \times \dots \times (N - k + 1)$
 > - The bottom has **$k$ numbers** counting up: $1 \times 2 \times 3 \times \dots \times k$
@@ -256,19 +267,23 @@ $198!$ has **over 370 digits**! The computer will overflow and crash into negati
 
 ---
 
-### Step 6: How $\frac{8!}{2! \times 6!}$ Gets Converted Into the `for` Loop (The Detailed Bridge)
+### Step 6: How 8! / (2! * 6!) Gets Converted Into the `for` Loop (The Detailed Bridge)
 
 Let us connect the math to the code piece-by-piece so there is zero mystery.
 
 #### The Simplified Math We Want to Calculate:
-$$\frac{8 \times 7}{1 \times 2}$$
+```text
+(8 * 7) / (1 * 2)
+```
 
 Notice that we can split this single fraction into a product of **2 smaller fractions**:
-$$\frac{8 \times 7}{1 \times 2} = \left( \frac{8}{1} \right) \times \left( \frac{7}{2} \right)$$
+```text
+(8 * 7) / (1 * 2)  =  (8 / 1) * (7 / 2)
+```
 
 Look at the two terms:
-- **Term 1:** Numerator $= 8$, Denominator $= 1 \implies \frac{8}{1}$
-- **Term 2:** Numerator $= 7$, Denominator $= 2 \implies \frac{7}{2}$
+- **Term 1:** Numerator $= 8$, Denominator $= 1 \implies 8 / 1$
+- **Term 2:** Numerator $= 7$, Denominator $= 2 \implies 7 / 2$
 
 #### How Do We Generate These Numbers in a `for` Loop?
 Since there are **$k = 2$ terms**, our loop should run **$k$ times**:
@@ -280,8 +295,8 @@ Now watch how each iteration $i$ generates the exact numbers we need:
 
 | Loop Iteration $i$ | Target Numerator | How Formula `(totalSteps - i + 1)` Produces It | Target Denominator | How Formula `i` Produces It | Fraction Formed |
 |:---:|:---:|:---:|:---:|:---:|:---:|
-| **$i = 1$** | **`8`** | $8 - 1 + 1 = \mathbf{8}$ | **`1`** | $i = \mathbf{1}$ | $\mathbf{\frac{8}{1}}$ |
-| **$i = 2$** | **`7`** | $8 - 2 + 1 = \mathbf{7}$ | **`2`** | $i = \mathbf{2}$ | $\mathbf{\frac{7}{2}}$ |
+| **$i = 1$** | **`8`** | $8 - 1 + 1 = \mathbf{8}$ | **`1`** | $i = \mathbf{1}$ | `8 / 1` |
+| **$i = 2$** | **`7`** | $8 - 2 + 1 = \mathbf{7}$ | **`2`** | $i = \mathbf{2}$ | `7 / 2` |
 
 Look at why the numerator formula is `totalSteps - i + 1`:
 - At $i = 1$: `totalSteps - 1 + 1` $= totalSteps$ (starts at the maximum, $8$).
@@ -322,23 +337,28 @@ Let's watch what the computer memory does line-by-line:
   - Numerator part: `(totalSteps - i + 1) = (8 - 1 + 1) = 8`
   - Multiplication: `result * 8 = 1 * 8 = 8`
   - Division: `8 / i = 8 / 1 = 8`
-  - Memory now holds: `result = 8` (which is $\frac{8}{1}$)
+  - Memory now holds: `result = 8` (which is `8 / 1`)
 
 - **Iteration 2 ($i = 2$):**
   - Numerator part: `(totalSteps - i + 1) = (8 - 2 + 1) = 7`
   - Multiplication: `result * 7 = 8 * 7 = 56`
   - Division: `56 / i = 56 / 2 = 28`
-  - Memory now holds: `result = 28` (which is $\frac{8 \times 7}{1 \times 2}$)
+  - Memory now holds: `result = 28` (which is `(8 * 7) / (1 * 2)`)
 
 - **Loop Terminated ($i = 3 > k$):**
   - Returns `(int) result = 28`!
 
 ---
 
-### Step 7: A Second Example to Cement the Pattern ($\binom{10}{3}$)
+### Step 7: A Second Example to Cement the Pattern: C(10, 3)
 
 Suppose we have a grid where $totalSteps = 10$ and $k = 3$:
-$$\binom{10}{3} = \frac{10!}{3! \times 7!} = \frac{10 \times 9 \times 8 \times \cancel{7!}}{(1 \times 2 \times 3) \times \cancel{7!}} = \frac{10 \times 9 \times 8}{1 \times 2 \times 3} = \left(\frac{10}{1}\right) \times \left(\frac{9}{2}\right) \times \left(\frac{8}{3}\right)$$
+```
+C(10, 3) = 10! / (3! * 7!)
+         = (10 * 9 * 8 * [7!]) / ((1 * 2 * 3) * [7!])
+         = (10 * 9 * 8) / (1 * 2 * 3)
+         = (10 / 1) * (9 / 2) * (8 / 3)
+```
 
 Watch how the loop executes for $k = 3$:
 1. **$i = 1$:** `result = 1 * (10 - 1 + 1) / 1 = 1 * 10 / 1 = 10`
@@ -360,7 +380,7 @@ Final Answer = **120**!
 > `result = (result * (totalSteps - i + 1)) / i;`  
 > Notice that **multiplication happens FIRST**, before division!  
 >
-> At step $i$, `result` already represents $\binom{\text{something}}{i - 1}$.  
+> At step `i`, `result` already represents `C(current, i - 1)`.  
 > When you multiply by the next term, the numerator becomes the product of $i$ **consecutive integers**.  
 > **Universal Math Fact:** The product of any $i$ consecutive integers is **always divisible by $i!$ without any remainder!**  
 > - For $i = 2$: one of any two consecutive numbers is always even (divisible by 2).
@@ -385,7 +405,7 @@ Row \ Col |   Col 0   |   Col 1   |   Col 2   |   Col 3   |   Col 4   |   Col 5 
 ```
 
 - Total Steps: $(3 - 1) + (7 - 1) = 8$ steps.
-- Combinatorics: $\binom{8}{2} = \frac{8 \times 7}{2 \times 1} = \mathbf{28}$.
+- Combinatorics: `C(8, 2) = (8 * 7) / (2 * 1) = 28`.
 - Final Destination `dp[2][6]` = **`28`**.
 
 ---
@@ -394,10 +414,10 @@ Row \ Col |   Col 0   |   Col 1   |   Col 2   |   Col 3   |   Col 4   |   Col 5 
 
 | Scenario | Values | Expected | Why / How It Behaves |
 |---|---|:---:|---|
-| **Single Cell** | $m = 1, n = 1$ | **`1`** | Robot starts at $(0, 0)$ and is already at $(0, 0)$. Total steps $= 0$. $\binom{0}{0} = 1$. |
+| **Single Cell** | $m = 1, n = 1$ | **`1`** | Robot starts at $(0, 0)$ and is already at $(0, 0)$. Total steps $= 0$. `C(0, 0) = 1`. |
 | **Single Row** | $m = 1, n = 10$ | **`1`** | Robot cannot move Down. Only path is moving Right 9 times. |
 | **Single Column** | $m = 10, n = 1$ | **`1`** | Robot cannot move Right. Only path is moving Down 9 times. |
-| **Symmetric Grid** | $m = 7, n = 3$ | **`28`** | Swapping rows and columns produces identical path counts ($\binom{8}{2} = \binom{8}{6} = 28$). |
+| **Symmetric Grid** | $m = 7, n = 3$ | **`28`** | Swapping rows and columns produces identical path counts: `C(8, 2) = C(8, 6) = 28`. |
 | **32-Bit Overflow** | $m = 23, n = 12$ | **`193,536,720`** | Fits in 32-bit signed int, but naive intermediate multiplication overflows unless using 64-bit `long result`. |
 
 ---
@@ -418,7 +438,7 @@ Row \ Col |   Col 0   |   Col 1   |   Col 2   |   Col 3   |   Col 4   |   Col 5 
 
 ### Follow-Up 1: Unique Paths II (LeetCode 63 - Grid with Obstacles)
 - **Twist:** An obstacle grid where `grid[i][j] = 1` represents an obstacle the robot cannot pass through.
-- **Why Combinatorics Breaks:** Obstacles destroy the uniform symmetry of grid paths. $\binom{m+n-2}{m-1}$ is no longer valid.
+- **Why Combinatorics Breaks:** Obstacles destroy the uniform symmetry of grid paths. `C(m + n - 2, m - 1)` is no longer valid.
 - **Why DP Shines:** Simply add a guard condition:
   $$\text{if } \text{obstacleGrid}[i][j] == 1 \implies dp[i][j] = 0$$
   Otherwise: $dp[i][j] = dp[i - 1][j] + dp[i][j - 1]$.

@@ -145,8 +145,10 @@ There are two equally valid mental models for this binary search:
 ---
 
 ### Part B: Multi-Key Ordering Rule
-When ordering two rows $A$ and $B$:
-$$\text{Order}(A, B) = \begin{cases} A.\text{soldiers} - B.\text{soldiers}, & \text{if } A.\text{soldiers} \ne B.\text{soldiers} \\ A.\text{rowIndex} - B.\text{rowIndex}, & \text{otherwise} \end{cases}$$
+```
+Order(A, B) = A.soldiers - B.soldiers    if A.soldiers != B.soldiers
+              A.rowIndex - B.rowIndex    otherwise (tie-breaker)
+```
 
 ---
 

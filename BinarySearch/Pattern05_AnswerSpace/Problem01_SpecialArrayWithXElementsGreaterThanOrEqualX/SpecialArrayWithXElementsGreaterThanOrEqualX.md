@@ -261,8 +261,9 @@ private int countGreaterOrEqual(int[] nums, int target) {
   * Outer binary search over range $x \in [1, n]$: $O(\log n)$ iterations.
   * Inner binary search `countGreaterOrEqual`: $O(\log n)$ per check.
   * Search phase total: $O(\log n) \times O(\log n) = O(\log^2 n)$.
-* **Total Time:**
-  $$\text{Total Time} = \underbrace{O(n \log n)}_{\text{Sorting}} + \underbrace{O(\log^2 n)}_{\text{Nested BS}} = \mathbf{O(n \log n)}$$
+```
+Total Time = O(n log n) [Sorting] + O(log^2 n) [Nested BS] = O(n log n)
+```
   Since $n \log n$ dominates $\log^2 n$ (dividing both by $\log n$ yields $n \gg \log n$), the lower-order term $\log^2 n$ is dropped in Big-$O$ notation.
 
 > [!NOTE]

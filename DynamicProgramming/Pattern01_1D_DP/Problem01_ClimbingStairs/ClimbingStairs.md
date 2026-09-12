@@ -161,7 +161,7 @@ private void multiply(int[][] A, int[][] B) {
 
 #### 🎓 Deep Dive: How & Why Matrix Exponentiation Works
 
-#### 1. Intuitive Derivation of the Transition Matrix ($T = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$)
+#### 1. Intuitive Derivation of the Transition Matrix T
 
 Look directly at the inside of your iterative `for` loop:
 ```java
@@ -173,59 +173,88 @@ Notice the coefficients in front of `prev1` and `prev2`:
 * To compute `curr`: you take **`1`** of `prev1` and **`1`** of `prev2`.
 * To slide `prev1` into `next_prev2`: you take **`1`** of `prev1` and **`0`** of `prev2`.
 
-Arranging those 4 coefficients into a $2 \times 2$ grid gives our **Transition Matrix $T$**:
-$$T = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$$
+Arranging those 4 coefficients into a 2x2 grid gives our **Transition Matrix T**:
+```
+T = [ 1  1 ]
+    [ 1  0 ]
+```
 
 ##### The Matrix-Vector Multiplication Mechanics
 Recall how matrix-vector multiplication works (row dot-product with column):
-$$\begin{pmatrix} a & b \\ c & d \end{pmatrix} \begin{pmatrix} x \\ y \end{pmatrix} = \begin{pmatrix} a \cdot x + b \cdot y \\ c \cdot x + d \cdot y \end{pmatrix}$$
+```
+[ a  b ] * [ x ] = [ a*x + b*y ]
+[ c  d ]   [ y ]   [ c*x + d*y ]
+```
 
-Now let $x = \text{prev1} = F_k$ and $y = \text{prev2} = F_{k-1}$:
-$$\begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} \text{prev1} \\ \text{prev2} \end{pmatrix} = \begin{pmatrix} 1 \cdot \text{prev1} + 1 \cdot \text{prev2} \\ 1 \cdot \text{prev1} + 0 \cdot \text{prev2} \end{pmatrix} = \begin{pmatrix} \text{prev1} + \text{prev2} \\ \text{prev1} \end{pmatrix} = \begin{pmatrix} F_{k+1} \\ F_k \end{pmatrix}$$
+Now let `x = prev1 = F_k` and `y = prev2 = F_{k-1}`:
+```
+[ 1  1 ] * [ prev1 ] = [ 1*prev1 + 1*prev2 ] = [ prev1 + prev2 ] = [ F(k+1) ]
+[ 1  0 ]   [ prev2 ]   [ 1*prev1 + 0*prev2 ]   [     prev1     ]   [  F(k)  ]
+```
 
 ##### Concrete Numerical Trace
 Suppose we are at step $k = 2$:
 * $F_2 = 2$ (`prev1 = 2`)
 * $F_1 = 1$ (`prev2 = 1`)
-Our state vector is $\begin{pmatrix} 2 \\ 1 \end{pmatrix}$.
+Our state vector is `[ 2, 1 ]`.
 
 Multiply by $T$:
-$$\begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 2 \\ 1 \end{pmatrix} = \begin{pmatrix} (1 \times 2) + (1 \times 1) \\ (1 \times 2) + (0 \times 1) \end{pmatrix} = \begin{pmatrix} 2 + 1 \\ 2 + 0 \end{pmatrix} = \begin{pmatrix} \mathbf{3} \\ \mathbf{2} \end{pmatrix} = \begin{pmatrix} F_3 \\ F_2 \end{pmatrix}$$
+```
+[ 1  1 ] * [ 2 ] = [ 1*2 + 1*1 ] = [ 2 + 1 ] = [ 3 ]  (F3)
+[ 1  0 ]   [ 1 ]   [ 1*2 + 0*1 ]   [ 2 + 0 ]   [ 2 ]  (F2)
+```
 
 Multiply by $T$ again to take another step:
-$$\begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix} \begin{pmatrix} 3 \\ 2 \end{pmatrix} = \begin{pmatrix} (1 \times 3) + (1 \times 2) \\ (1 \times 3) + (0 \times 2) \end{pmatrix} = \begin{pmatrix} 3 + 2 \\ 3 + 0 \end{pmatrix} = \begin{pmatrix} \mathbf{5} \\ \mathbf{3} \end{pmatrix} = \begin{pmatrix} F_4 \\ F_3 \end{pmatrix}$$
+```
+[ 1  1 ] * [ 3 ] = [ 1*3 + 1*2 ] = [ 3 + 2 ] = [ 5 ]  (F4)
+[ 1  0 ]   [ 2 ]   [ 1*3 + 0*2 ]   [ 3 + 0 ]   [ 3 ]  (F3)
+```
 
-##### Why This Connects to $T^n$
-Advancing 1 step forward in your loop is equivalent to **multiplying by $T$ once**.
-Advancing $n$ steps forward from base state $\begin{pmatrix} F_1 \\ F_0 \end{pmatrix} = \begin{pmatrix} 1 \\ 1 \end{pmatrix}$ is equivalent to multiplying by $T$ $n$ times:
-$$\begin{pmatrix} F_{n+1} \\ F_n \end{pmatrix} = \underbrace{T \times T \times \dots \times T}_{n \text{ times}} \begin{pmatrix} F_1 \\ F_0 \end{pmatrix} = \mathbf{T^n} \begin{pmatrix} F_1 \\ F_0 \end{pmatrix}$$
+##### Why This Connects to T^n
+Advancing 1 step forward in your loop is equivalent to **multiplying by T once**.
+Advancing $n$ steps forward from base state `[ F1, F0 ] = [ 1, 1 ]` is equivalent to multiplying by $T$ $n$ times:
+```
+[ F(n+1) ] = (T * T * ... * T) * [ F1 ] = T^n * [ 1 ]
+[  F(n)  ]   \_____ n times _/   [ F0 ]         [ 1 ]
+```
 
 By mathematical induction:
-$$T^n = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}^n = \begin{pmatrix} F_{n+1} & F_n \\ F_n & F_{n-1} \end{pmatrix}$$
-Notice that the top-left element $T^n[0][0]$ is always $F_{n+1} = \text{ways}(n)$!
+```
+T^n = [ 1  1 ]^n = [ F(n+1)   F(n)   ]
+      [ 1  0 ]     [  F(n)    F(n-1) ]
+```
+Notice that the top-left element `T^n[0][0]` is always $F_{n+1} = \text{ways}(n)$!
 
 ---
 
-#### 2. What is the Identity Matrix ($I$) and Why Do We Need It?
+#### 2. What is the Identity Matrix (I) and Why Do We Need It?
 
 In standard scalar math, when accumulating a running product:
 * For addition, you start with the **additive identity**: `int sum = 0;` ($x + 0 = x$)
 * For scalar multiplication, you start with the **multiplicative identity**: `long product = 1;` ($x \times 1 = x$)
 
-In matrix arithmetic, the **Identity Matrix ($I$)** is the matrix equivalent of the number $1$:
-$$I = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$$
+In matrix arithmetic, the **Identity Matrix (I)** is the matrix equivalent of the number $1$:
+```
+I = [ 1  0 ]
+    [ 0  1 ]
+```
 
 For any matrix $M$:
-$$M \times I = I \times M = M$$
+```
+M * I = I * M = M
+```
 
 **Verification:**
-$$\begin{pmatrix} a & b \\ c & d \end{pmatrix} \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} a \cdot 1 + b \cdot 0 & a \cdot 0 + b \cdot 1 \\ c \cdot 1 + d \cdot 0 & c \cdot 0 + d \cdot 1 \end{pmatrix} = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$$
+```
+[ a  b ] * [ 1  0 ] = [ a*1 + b*0   a*0 + b*1 ] = [ a  b ]
+[ c  d ]   [ 0  1 ]   [ c*1 + d*0   c*0 + d*1 ]   [ c  d ]
+```
 
 In our code:
 ```java
 int[][] res = {{1, 0}, {0, 1}}; // Initialized to Identity Matrix
 ```
-If you initialized `res` to all zeros (`{{0, 0}, {0, 0}}`), multiplying any matrix by it would result in all zeros (just like multiplying by 0 in scalar math). $I$ ensures that the first multiplication $res \times M$ correctly becomes $M$.
+If you initialized `res` to all zeros (`{{0, 0}, {0, 0}}`), multiplying any matrix by it would result in all zeros (just like multiplying by 0 in scalar math). $I$ ensures that the first multiplication `res * M` correctly becomes $M$.
 
 ---
 
@@ -283,7 +312,13 @@ long power(long a, long b) {
 
 ##### Part B: Direct 1-to-1 Mapping from Scalar $a^b$ to Matrix $M^b$
 
-Now, what if the base is not a number $a = 3$, but a matrix $M = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}$?
+Now, what if the base is not a scalar number $a = 3$, but a 2x2 matrix $M$?
+
+We can represent it cleanly in code as `int[][] M = {{1, 1}, {1, 0}}`:
+```
+M = [ 1  1 ]
+    [ 1  0 ]
+```
 
 **The algorithm is 100% identical!** 
 We don't change a single step of the logic. We only replace the scalar operations with matrix equivalents:
@@ -384,7 +419,7 @@ return prev1;
    - For $n \le 45$, $\text{ways}(45) = 1,836,311,903$, which fits within a signed 32-bit integer (`Integer.MAX_VALUE` is $2,147,483,647$).
    - For $n \ge 47$, $\text{ways}(n)$ overflows 32-bit `int` and requires `long` or modulo arithmetic ($10^9 + 7$).
 3. **Binet's Formula Precision Loss:**
-   - While $F(n) = \frac{1}{\sqrt{5}}\left(\phi^n - \psi^n\right)$ gives an $O(1)$ math formula, floating-point rounding errors in `Math.pow` and `Math.sqrt` make it unreliable in production for large $n$.
+   - While `F(n) = (phi^n - psi^n) / sqrt(5)` gives an $O(1)$ closed-form math formula, floating-point rounding errors in `Math.pow` and `Math.sqrt` make it unreliable in production for large $n$.
 
 ---
 

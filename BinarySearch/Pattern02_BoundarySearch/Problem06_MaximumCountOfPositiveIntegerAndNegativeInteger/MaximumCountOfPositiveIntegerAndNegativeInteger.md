@@ -85,7 +85,9 @@ Explanation: No positive and no negative integers exist.
 # 2. Core Mental Model
 
 Since `nums` is sorted, elements naturally divide into three contiguous zones:
-$$[\underbrace{< 0}_{\text{Negatives}}, \quad \underbrace{0, \dots, 0}_{\text{Zeros (Neutral)}}, \quad \underbrace{> 0}_{\text{Positives}}]$$
+```
+[ Negatives (< 0)  |  Zeros (== 0, Neutral)  |  Positives (> 0) ]
+```
 
 ```text
 Index:      0     1     2     3     4     5     6

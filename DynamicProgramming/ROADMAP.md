@@ -14,7 +14,10 @@ $$dp[i] = \text{combine}(dp[i - 1], dp[i - 2], \dots, dp[i - k])$$
 $$dp[i][w] = \max(dp[i - 1][w], \text{val}[i] + dp[i - 1][w - \text{wt}[i]])$$
 
 ### 3. Longest Common Subsequence / Edit Distance (2-Sequence Alignment)
-$$dp[i][j] = \begin{cases} 1 + dp[i - 1][j - 1] & \text{if } s1[i] == s2[j] \\ \max(dp[i - 1][j], dp[i][j - 1]) & \text{otherwise} \end{cases}$$
+```
+dp[i][j] = 1 + dp[i - 1][j - 1]              if s1[i] == s2[j]
+           max(dp[i - 1][j], dp[i][j - 1])   otherwise
+```
 
 ### 4. Interval DP (Split Point Optimization)
 $$dp[i][j] = \min_{i \le k < j} (dp[i][k] + dp[k + 1][j] + \text{cost}(i, j, k))$$
