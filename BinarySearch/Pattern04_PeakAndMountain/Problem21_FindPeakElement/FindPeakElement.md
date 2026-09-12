@@ -13,7 +13,7 @@
 | Dimension | User's Boundary-Checked Approach | Canonical Slope-Following Approach |
 | :--- | :--- | :--- |
 | **1. Search Space** | `low = 0, high = nums.length - 1`. | `low = 0, high = nums.length - 1`. |
-| **2. The Local Slope Invariant** | Checks if `nums[mid]` is greater than both neighbors (`mid - 1` and `mid + 1`). If upward slope, go right; else go left. | Only compares `nums[mid]` with `nums[mid + 1]`. <br>• nums[mid] < nums[mid + 1]: Ascending slope (!= arrow) => peak guaranteed to the right. <br>• nums[mid] > nums[mid + 1]: Descending slope (\searrow) => peak guaranteed at `mid` or left. |
+| **2. The Local Slope Invariant** | Checks if `nums[mid]` is greater than both neighbors (`mid - 1` and `mid + 1`). If upward slope, go right; else go left. | Only compares `nums[mid]` with `nums[mid + 1]`. <br>• nums[mid] < nums[mid + 1]: Ascending slope (\nearrow) => peak guaranteed to the right. <br>• nums[mid] > nums[mid + 1]: Descending slope (\searrow) => peak guaranteed at `mid` or left. |
 | **3. Decision Logic** | Explicit `mid == 0` and `mid == n - 1` boundary checks. | Zero boundary checks needed! Because `low < high`, `mid + 1` is **always within array bounds** (mid < high <= n - 1). |
 | **4. Target Type & Invariant** | Exact match search using `while (low <= high)` with early return. | **First Local Maximum** using `while (low < high)` converging to `nums[low]`. |
 | **5. Edge Cases & Hazards** | Single element array (`[1]`); strictly increasing array (`[1, 2, 3]`); strictly decreasing array (`[3, 2, 1]`); valley shapes (`[3, 1, 2]`). | Guaranteed to never go out of bounds because `mid < high`. |

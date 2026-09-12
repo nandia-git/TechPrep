@@ -128,7 +128,7 @@ y - x = (S_B - S_A) / (2)
 ```
 
 ```text
-y = x + \frac{S_B - S_A{2}}
+y = x + (S_B - S_A) / 2
 ```
 
 Let Delta = (S_B - S_A) / (2).

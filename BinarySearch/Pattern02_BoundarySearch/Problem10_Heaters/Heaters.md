@@ -78,7 +78,7 @@ Explanation: The heater at 2 needs radius 3 to reach house 5 (|5 - 2| = 3).
 
 The mathematical formulation:
 ```text
-R = max_(h in houses) <= ft( min_(t in heaters) |h - t| )
+R = max_(h in houses) ( min_(t in heaters) |h - t| )
 ```
 
 * **Inner Min:** For a specific house h, which heater is closest?

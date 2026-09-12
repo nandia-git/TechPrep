@@ -497,7 +497,7 @@ encoded = soldiers * 1000 + i
 Because `soldiers` is multiplied by 1000, standard integer comparison automatically sorts by `soldiers` first, and uses `i` as the natural tie-breaker!
 To retrieve the row index:
 ```text
-i = encoded % 1000
+i = encoded mod 1000
 ```
 
 ```java

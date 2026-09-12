@@ -148,9 +148,9 @@ Any stone older than i - k (i.e., <= i - k - 1) is **dead and retired**—the fr
   - In a standard O(n) array, that value lives at index `i - j`.
   - In our circular buffer of length k, index `i - j` wraps around to slot:
     ```text
-    slot = (i - j) +/-od k
+    slot = (i - j) mod k
     ```
-* Because j <= i, the term (i - j) >= 0, meaning (i - j) +/-od k is always non-negative in Java.
+* Because j <= i, the term (i - j) >= 0, meaning (i - j) mod k is always non-negative in Java.
 * It directly retrieves the optimal cost to reach stone i - j.
 
 ---
@@ -158,13 +158,13 @@ Any stone older than i - k (i.e., <= i - k - 1) is **dead and retired**—the fr
 #### 2. What does `dp[i % k]` do? (The Write Operation)
 * Once we have evaluated all k jump options for stone i, we must store the optimal answer for stone i.
 * Where should stone i be stored?
-  In slot i +/-od k!
+  In slot i mod k!
 * **The "Aha!" Moment:** Notice that:
   ```text
-  (i - k) == i +/-od k
+  (i - k) == i mod k
   ```
-  Slot i +/-od k currently holds the result for stone i - k (the oldest element in our window).
-  * During the inner loop, when j = k, we **read** the cost of stone i - k from slot (i - k) +/-od k = i +/-od k.
+  Slot i mod k currently holds the result for stone i - k (the oldest element in our window).
+  * During the inner loop, when j = k, we **read** the cost of stone i - k from slot (i - k) mod k = i mod k.
   * **Only AFTER the inner loop finishes reading**, stone i - k officially retires.
   * We then safely **overwrite** that same slot with stone i:
     ```java

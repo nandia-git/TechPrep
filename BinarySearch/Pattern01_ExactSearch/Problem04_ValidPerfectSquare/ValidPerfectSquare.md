@@ -127,7 +127,7 @@ For num = 1,000,000, we search between 1 and 1,000,000.
 Notice:
 For any num >= 4:
 ```text
-<= ft((num) / (2))^2 = (num^2) / (4) >= num
+((num) / (2))^2 = (num^2) / (4) >= num
 ```
 
 * For num = 16: sqrt(16) = 4 <= 16 / 2 = 8.

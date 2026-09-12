@@ -173,22 +173,22 @@ k^2 + k - 2n <= 0
 
 Complete the square:
 ```text
-<= ft(k + (1) / (2))^2 - (1) / (4) - 2n <= 0
+(k + (1) / (2))^2 - (1) / (4) - 2n <= 0
 ```
 ```text
-<= ft(k + (1) / (2))^2 <= 2n + (1) / (4) = (8n + 1) / (4)
+(k + (1) / (2))^2 <= 2n + (1) / (4) = (8n + 1) / (4)
 ```
 ```text
-k + (1) / (2) <= \frac{sqrt(8n + 1)}{2}
+k + (1) / (2) <= (sqrt(8n + 1)) / (2)
 ```
 ```text
-k <= \frac{sqrt(8n + 1) - 1}{2}
+k <= (sqrt(8n + 1) - 1) / (2)
 ```
 
 Therefore, the maximum integer k is simply the floor:
 
 ```text
-k = <= ftfloor( \frac{sqrt(8n + 1) - 1}{2} \right)
+k = floor( (sqrt(8n + 1) - 1) / (2) )
 ```
 
 ```java

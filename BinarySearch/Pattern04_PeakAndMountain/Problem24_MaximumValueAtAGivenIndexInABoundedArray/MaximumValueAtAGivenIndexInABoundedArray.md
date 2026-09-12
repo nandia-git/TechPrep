@@ -161,4 +161,4 @@ Extracting a single helper `calculateSideSum(long count, long peakVal)` eliminat
    - The slope drops by k each step: peakVal - k, peakVal - 2k, ... until hitting 1.
    - The number of steps to hit 1 becomes ceil( (peakVal - 1) / k ), and arithmetic progressions use common difference k.
 3. **Can this be solved without binary search in O(1) time?**
-   - Yes! By analyzing the total sum as a piecewise quadratic function of peakVal based on whether the slopes reach 1 or not, we can invert the quadratic equation using the quadratic formula \frac{-b +/- sqrt(b^2 - 4ac)}{2a}. However, this requires handling 4 distinct geometric regimes, making it rarely expected in interviews.
+   - Yes! By analyzing the total sum as a piecewise quadratic function of peakVal based on whether the slopes reach 1 or not, we can invert the quadratic equation using the quadratic formula (-b +/- sqrt(b^2 - 4ac)) / (2a). However, this requires handling 4 distinct geometric regimes, making it rarely expected in interviews.

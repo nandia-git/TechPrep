@@ -104,9 +104,9 @@ If no character in `letters` is greater than `target` (e.g. `letters = ['c', 'f'
 The binary search will exhaust the array and converge to index n = letters.length.
 Instead of an explicit conditional, we can elegantly wrap around using the modulo operator:
 ```text
-result = letters[low +/-od n]
+result = letters[low mod n]
 ```
-When low = n, n +/-od n = 0 => letters[0].
+When low = n, n mod n = 0 => letters[0].
 
 ```text
                Search Space: [0, n]

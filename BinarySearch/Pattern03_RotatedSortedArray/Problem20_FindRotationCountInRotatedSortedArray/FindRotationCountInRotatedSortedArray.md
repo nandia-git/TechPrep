@@ -13,7 +13,7 @@
 | Dimension | Specification |
 | :--- | :--- |
 | **1. Search Space** | Array indices: `low = 0, high = nums.length - 1`. |
-| **2. The Core Equivalence** | In an array initially sorted in ascending order and rotated clockwise by k positions: <br>`Rotation Count k == Index of the Minimum Element` |
+| **2. The Core Equivalence** | In an array initially sorted in ascending order and rotated clockwise by k positions: <br>$Rotation Count k == Index of the Minimum Element$ |
 | **3. Comparison Anchor** | Anchor against `nums[high]`: <br>• If `nums[mid] > nums[high]`, the cliff/minimum is strictly to the right => low = mid + 1. <br>• If `nums[mid] <= nums[high]`, `mid` could be the minimum index => high = mid. |
 | **4. Target Type & Invariant** | **First False** of `nums[mid] > nums[high]` using `while (low < high)`. Converges when `low == high`, returning the index `low` (or `high`). |
 | **5. Edge Cases & Hazards** | Fully unrotated array (k = 0 => naturally converges to index 0); single element (k = 0); rotation by 1 (k = 1); rotation by n - 1 (k = n - 1). |

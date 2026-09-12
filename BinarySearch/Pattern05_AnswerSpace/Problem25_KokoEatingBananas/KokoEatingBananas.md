@@ -130,7 +130,7 @@ Each iteration scans N = 10^4 elements. Total operations ~ 30 * 10^4 = 300,000 <
 1. **What if Koko could split an hour across multiple piles?**
    - If Koko doesn't waste the remaining hour on a pile, the problem collapses into a simple math formula:
      ```text
-     totalBananas = sum piles[i], k = <= ftceil( (totalBananas) / (h) \right)
+     totalBananas = sum piles[i], k = ceil( (totalBananas) / (h) )
      ```
    - Binary search is only required because of the **greedy discrete penalty** (wasting the rest of the hour).
 2. **What if h < piles.length?**
