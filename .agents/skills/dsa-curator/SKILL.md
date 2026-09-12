@@ -65,6 +65,15 @@ Write a rich, beautifully formatted `.md` file containing:
    - Columns: Approach, Time Complexity, Space Complexity, Pros, Cons, When to use in interviews.
 7. **Interview Follow-Up Questions:**
    - Streaming data, duplicate handling, large data on disk.
+8. **STRICT FORMATTING RULE (NO LATEX MATH DELIMITERS):**
+   - **DO NOT USE LaTeX math delimiters or macros:** Never write `$...$` or `$$...$$` or commands like `\log`, `\cdot`, `\times`, `\le`, `\ge`, `\ne`, `\approx`, `\dots`, `\text{...}`, `\mathbf{...}`, `\frac{...}{...}`, `\sqrt{...}`, `\sum`, `\pmatrix`, `\cases`, etc.
+   - **Why:** The IDE (IntelliJ IDEA) markdown viewer does NOT render LaTeX math. Raw LaTeX displays as noisy, unreadable code soup (`$O(\log b)$`, `$$\begin{pmatrix}...$$`).
+   - **Always Use Clean Plain-Text / Code Blocks:**
+     - Big-O: `O(1)`, `O(n)`, `O(log n)`, `O(n log n)`, `O(m * n)`, `O(log b)` (no dollar signs).
+     - Formulas / transitions: Put in fenced code blocks (` ```text `) or plain text: `dp[i] = min(cost_1, cost_2)`.
+     - Matrices: Clean ASCII boxes (`[ a b ] * [ x ] = [ a*x + b*y ]`).
+     - Variables / elements: Backticks or plain text: `nums[i]`, `low`, `high`, `mid`, `n`, `k`, `10^9`, `log2(n)`.
+     - Arithmetic / logic: Standard operators: `*`, `/`, `+`, `-`, `<=`, `>=`, `!=`, `~`, `...`, `=>`, `->`.
 
 #### Step 4: Runnable Java Test Suite (`<ProblemName>.java`)
 Write a standalone, self-contained Java class matching `<ProblemName>.java`:
