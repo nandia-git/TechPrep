@@ -61,7 +61,7 @@ dp[i][j] = min_(i <= k < j) (dp[i][k] + dp[k + 1][j] + cost(i, j, k))
 | 02 | 62 | Unique Paths | `Pattern02_2D_Grid_DP` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem02_UniquePaths](file:///c:/Study/DSA/DynamicProgramming/Pattern02_2D_Grid_DP/Problem02_UniquePaths) |
 | 03 | 63 | Unique Paths II (Maze with Obstacles) | `Pattern02_2D_Grid_DP` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem03_UniquePathsII](file:///c:/Study/DSA/DynamicProgramming/Pattern02_2D_Grid_DP/Problem03_UniquePathsII) |
 | 04 | 64 | Minimum Path Sum | `Pattern02_2D_Grid_DP` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem04_MinimumPathSum](file:///c:/Study/DSA/DynamicProgramming/Pattern02_2D_Grid_DP/Problem04_MinimumPathSum) |
-| 05 | 120 | Triangle (Fixed-Start Variable-End) | `Pattern02_2D_Grid_DP` | Medium | ⬜ | `----` | |
+| 05 | 120 | Triangle (Fixed-Start Variable-End) | `Pattern02_2D_Grid_DP` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem05_Triangle](file:///c:/Study/DSA/DynamicProgramming/Pattern02_2D_Grid_DP/Problem05_Triangle) |
 | 06 | 931 | Minimum Falling Path Sum | `Pattern02_2D_Grid_DP` | Medium | ⬜ | `----` | |
 | 07 | 1463 | Cherry Pickup II (Simultaneous Traversal / 3D Grid DP) | `Pattern02_2D_Grid_DP` | Hard | ⬜ | `----` | |
 
@@ -72,7 +72,7 @@ dp[i][j] = min_(i <= k < j) (dp[i][k] + dp[k + 1][j] + cost(i, j, k))
 | Pattern | Phase | Mastery Condition | Verified Date |
 |---|---|---|---|
 | **1D Linear DP** | Phase 1 | Can write top-down, bottom-up, and space-optimized O(1) without hesitation. | 🟡 In Progress (5/12) |
-| **2D Grid DP** | Phase 2 | Can navigate grid boundaries, multi-choice constraints, and space-optimize to 1 row/variables. | 🟡 In Progress (4/7) |
+| **2D Grid DP** | Phase 2 | Can navigate grid boundaries, multi-choice constraints, and space-optimize to 1 row/variables. | 🟡 In Progress (5/7) |
 | **Knapsack Variants** | Phase 3 | Identifies 0/1 vs unbounded knapsack and direction of inner loop iteration. | ⬜ |
 | **LCS & String DP** | Phase 4 | Can derive 2D table transitions and reconstruct optimal path. | ⬜ |
 | **Interval DP** | Phase 5 | Can order loops by interval length and find split point k. | ⬜ |
