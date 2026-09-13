@@ -63,6 +63,7 @@
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern01_1D_DP/Problem06_HouseRobberII" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern02_2D_Grid_DP/Problem01_NinjasTraining" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern02_2D_Grid_DP/Problem02_UniquePaths" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern02_2D_Grid_DP/Problem03_UniquePathsII" isTestSource="false" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

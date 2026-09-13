@@ -59,7 +59,7 @@ dp[i][j] = min_(i <= k < j) (dp[i][k] + dp[k + 1][j] + cost(i, j, k))
 |---|---|---|---|---|---|---|---|
 | 01 | — | Ninja's Training (AtCoder Vacation / LC 256) | `Pattern02_2D_Grid_DP` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem01_NinjasTraining](file:///c:/Study/DSA/DynamicProgramming/Pattern02_2D_Grid_DP/Problem01_NinjasTraining) |
 | 02 | 62 | Unique Paths | `Pattern02_2D_Grid_DP` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem02_UniquePaths](file:///c:/Study/DSA/DynamicProgramming/Pattern02_2D_Grid_DP/Problem02_UniquePaths) |
-| 03 | 63 | Unique Paths II (Maze with Obstacles) | `Pattern02_2D_Grid_DP` | Medium | ⬜ | `----` | |
+| 03 | 63 | Unique Paths II (Maze with Obstacles) | `Pattern02_2D_Grid_DP` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem03_UniquePathsII](file:///c:/Study/DSA/DynamicProgramming/Pattern02_2D_Grid_DP/Problem03_UniquePathsII) |
 | 04 | 64 | Minimum Path Sum | `Pattern02_2D_Grid_DP` | Medium | ⬜ | `----` | |
 | 05 | 120 | Triangle (Fixed-Start Variable-End) | `Pattern02_2D_Grid_DP` | Medium | ⬜ | `----` | |
 | 06 | 931 | Minimum Falling Path Sum | `Pattern02_2D_Grid_DP` | Medium | ⬜ | `----` | |
@@ -72,7 +72,7 @@ dp[i][j] = min_(i <= k < j) (dp[i][k] + dp[k + 1][j] + cost(i, j, k))
 | Pattern | Phase | Mastery Condition | Verified Date |
 |---|---|---|---|
 | **1D Linear DP** | Phase 1 | Can write top-down, bottom-up, and space-optimized O(1) without hesitation. | 🟡 In Progress (5/12) |
-| **2D Grid DP** | Phase 2 | Can navigate grid boundaries, multi-choice constraints, and space-optimize to 1 row/variables. | 🟡 In Progress (2/7) |
+| **2D Grid DP** | Phase 2 | Can navigate grid boundaries, multi-choice constraints, and space-optimize to 1 row/variables. | 🟡 In Progress (3/7) |
 | **Knapsack Variants** | Phase 3 | Identifies 0/1 vs unbounded knapsack and direction of inner loop iteration. | ⬜ |
 | **LCS & String DP** | Phase 4 | Can derive 2D table transitions and reconstruct optimal path. | ⬜ |
 | **Interval DP** | Phase 5 | Can order loops by interval length and find split point k. | ⬜ |

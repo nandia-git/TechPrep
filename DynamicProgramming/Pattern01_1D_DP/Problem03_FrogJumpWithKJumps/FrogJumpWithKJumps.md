@@ -294,12 +294,194 @@ This terminates the loop early when j > i rather than checking the condition k -
 
 ---
 
-## 7. High-Yield Interview Follow-Up Questions
+## 7. Deep Dive: High-Yield Interview Follow-Up Solutions
 
-1. **Can we optimize time below O(n * k) using a Monotonic Queue (Sliding Window Min)?**
-   - In standard Sliding Window Min, the function to minimize is just dp[j].
-   - Here, the function to minimize is dp[j] + |height[i] - height[j]|.
-   - Because the term |height[i] - height[j]| depends on **both** current stone i and source stone j, standard monotonic deques cannot be applied directly without removing the absolute value.
-   - If height is monotonic (or separated into height[i] >= height[j] vs height[i] < height[j]), we can maintain **two Segment Trees or Fenwick Trees** to achieve **O(n log k)**!
-2. **What if the jump energy cost is quadratic: (height[i] - height[j])^2 + C?**
-   - Quadratic costs can be optimized to O(n) using **Convex Hull Trick (CHT)** / Li Chao Trees!
+---
+
+### Follow-Up 1: Optimizing Below O(n * k) — Why Monotonic Queue Fails & How Segment Trees Solve It
+
+#### Q: When k is large (e.g., k = 10^5, n = 10^5), O(n * k) = 10^10 operations gives TLE. Can we optimize below O(n * k)?
+
+#### Part A: Why Standard Monotonic Deque (Sliding Window Minimum) FAILS
+In standard Sliding Window Minimum problems (like LeetCode 239 or Jumping with constant step cost), the transition is:
+```text
+dp[i] = cost[i] + min_{i-k <= j < i} ( dp[j] )
+```
+Here, the candidate value inside the `min` is purely `dp[j]`, which depends **only on source index j**.
+- If stone `A < B` and `dp[A] >= dp[B]`, stone `B` is both *newer* (will expire later) and *cheaper* than `A`.
+- Therefore, stone `A` can **never** be the optimal choice for any future stone `i >= B`.
+- This strict, unconditional dominance allows a Monotonic Deque to discard `A` forever, giving `O(1)` amortized time per stone (`O(n)` total).
+
+**However, in Frog Jump with K Jumps, the transition is:**
+```text
+dp[i] = min_{i-k <= j < i} ( dp[j] + |height[i] - height[j]| )
+```
+Notice the term `|height[i] - height[j]|`. It couples **both** current stone `i` and past stone `j`!
+- Even if `dp[A] > dp[B]`, stone `A` might have `height[A] = 100`, while `height[B] = 10`.
+- If a future stone has `height[i] = 100`, jump from `A` incurs `|100 - 100| = 0` height penalty, whereas jump from `B` incurs `|100 - 10| = 90` penalty!
+- Because candidate dominance depends on the **unknown future height** `height[i]`, a candidate that looks worse right now can suddenly become the global winner later.
+- **Conclusion:** A simple 1D monotonic deque cannot solve this directly.
+
+---
+
+#### Part B: The Algebraic Breakthrough — Decoupling i and j
+To decouple `i` and `j`, we eliminate the absolute value sign by splitting the search space into two cases based on whether the frog jumps **up** or **down**:
+
+##### Case 1: Jumping UP or Level (height[j] <= height[i])
+When `height[i] >= height[j]`, `|height[i] - height[j]| = height[i] - height[j]`.
+The recurrence becomes:
+```text
+dp[i] = min ( dp[j] + height[i] - height[j] )
+      = height[i] + min_{j} ( dp[j] - height[j] )
+```
+> **Key Insight:** `height[i]` has been factored completely OUT of the `min`!  
+> Inside the `min`, the expression `(dp[j] - height[j])` depends **strictly on past stone j**!
+
+##### Case 2: Jumping DOWN (height[j] > height[i])
+When `height[i] < height[j]`, `|height[i] - height[j]| = -(height[i] - height[j]) = height[j] - height[i]`.
+The recurrence becomes:
+```text
+dp[i] = min ( dp[j] + height[j] - height[i] )
+      = -height[i] + min_{j} ( dp[j] + height[j] )
+```
+> **Key Insight:** `-height[i]` has been factored completely OUT of the `min`!  
+> Inside the `min`, the expression `(dp[j] + height[j])` depends **strictly on past stone j**!
+
+---
+
+#### Part C: The Segment Tree Architecture
+To query the minimum over both height ranges in `O(log(MAX_H))` time, we maintain **Two Coordinate-Indexed Segment Trees** (or Fenwick Trees) over the height domain `[0, MAX_H]`:
+
+1. **Tree 1 (`treeUp`):** Stores `dp[j] - height[j]` at coordinate `height[j]`.
+   - Query: `treeUp.query(0, height[i])` gives `min (dp[j] - height[j])` for all stones with `height[j] <= height[i]`.
+   - Candidate cost: `height[i] + treeUp.query(0, height[i])`.
+
+2. **Tree 2 (`treeDown`):** Stores `dp[j] + height[j]` at coordinate `height[j]`.
+   - Query: `treeDown.query(height[i] + 1, MAX_H)` gives `min (dp[j] + height[j])` for all stones with `height[j] > height[i]`.
+   - Candidate cost: `-height[i] + treeDown.query(height[i] + 1, MAX_H)`.
+
+3. **Overall Minimum:**
+   ```text
+   dp[i] = min(
+       height[i]  + treeUp.query(0, height[i]),
+       -height[i] + treeDown.query(height[i] + 1, MAX_H)
+   )
+   ```
+
+4. **Maintaining the Sliding Window of size k:**
+   - After computing `dp[i]`, insert stone `i` into both trees at coordinate `height[i]`.
+   - If `i >= k`, stone `i - k` expires from the window: remove / clear stone `i - k` from both trees.
+
+#### Complexity:
+- **Time Complexity:** `O(n * log(MAX_H))` (or `O(n * log n)` with coordinate compression).
+  - For `n = 10^5, k = 10^5`, operations drop from `10^10` (10 seconds, TLE) to `10^5 * 17 ~ 1.7 * 10^6` (less than 20 ms)!
+- **Space Complexity:** `O(MAX_H)` or `O(n)` for the segment trees.
+
+---
+
+### Follow-Up 2: Quadratic Energy Cost (height[i] - height[j])^2 + C (The Famous "Frog 3" Problem)
+
+#### Q: In AtCoder DP Contest (Problem Z - Frog 3), the jump energy cost is quadratic:
+```text
+cost(j -> i) = (height[i] - height[j])^2 + C
+```
+Can we solve this in **O(n)** time?
+
+#### Part A: Algebraic Transformation to the Equation of a Line (y = m * x + b)
+Let us expand the quadratic term:
+```text
+(height[i] - height[j])^2 = height[i]^2 - 2 * height[i] * height[j] + height[j]^2
+```
+
+Substitute this into the DP recurrence:
+```text
+dp[i] = min_{j < i} ( dp[j] + (height[i] - height[j])^2 + C )
+      = min_{j < i} ( dp[j] + height[i]^2 - 2 * height[i] * height[j] + height[j]^2 + C )
+```
+
+Now group terms into:
+1. Terms depending only on current stone `i` (can be pulled out of the `min`):
+2. Terms coupling `i` and `j`:
+3. Terms depending only on past stone `j`:
+
+```text
+dp[i] = (height[i]^2 + C) + min_{j < i} [ (-2 * height[j]) * height[i] + (dp[j] + height[j]^2) ]
+```
+
+Look closely at the expression inside `min_{j < i} [ ... ]`:
+```text
+Line_j(x) = m_j * x + b_j
+
+where:
+  x   = height[i]             (the query point for stone i)
+  m_j = -2 * height[j]        (the slope of the line contributed by stone j)
+  b_j = dp[j] + height[j]^2   (the y-intercept of the line contributed by stone j)
+```
+
+> **The Big Revelation:**  
+> Finding `dp[i]` is mathematically identical to:  
+> **"Given a collection of lines from previous stones, find the minimum y-value among all lines at x = height[i]!"**
+
+---
+
+#### Part B: The Convex Hull Trick (CHT) & The Lower Envelope
+In 2D geometry, the lower boundary formed by the intersection of multiple straight lines is called the **Lower Envelope** (a convex shape):
+
+```text
+  y
+  │
+  │     \           / Line 3
+  │Line 1\  Line 2 /
+  │       \  ___  /
+  │        \/   \/
+  │         \___/   <-- The Lower Envelope (Minimum y for any x)
+  └────────────────────────── x
+           x = height[i]
+```
+
+#### Why We Can Solve This in O(n) Total Time:
+When heights are strictly increasing (`height[0] < height[1] < ... < height[n-1]`):
+1. **Slopes are decreasing:** `m_j = -2 * height[j]` becomes more and more negative as `j` increases (`m_0 > m_1 > m_2 ...`).
+2. **Query points are increasing:** `x = height[i]` moves strictly from left to right.
+
+Because both slopes and query points are monotonic, we can maintain the active lower envelope lines in a **Monotonic Deque of Lines**:
+1. **Querying min at `x = height[i]`:**  
+   The optimal line is always at the front of the deque. While line 0 is worse than line 1 at `x = height[i]`, permanently pop line 0 from the front:
+   ```java
+   while (deque.size() >= 2 && deque.get(0).eval(x) >= deque.get(1).eval(x)) {
+       deque.pollFirst();
+   }
+   long minY = deque.peekFirst().eval(x);
+   dp[i] = minY + (long) height[i] * height[i] + C;
+   ```
+2. **Adding the new line for stone `i`:**  
+   A new line with slope `m_i = -2 * height[i]` is added to the back. If the new line makes the previous line completely redundant (the intersection of line `N` and `N-1` happens to the right of line `N-1` and `N-2`), pop the previous line from the back.
+
+#### Complexity:
+- Each line is inserted into the deque once and popped at most once.
+- Amortized time per stone: **`O(1)`**.
+- **Total Time Complexity:** **`O(n)` linear time!**
+- **Total Space Complexity:** **`O(n)`** for the deque.
+
+---
+
+### Follow-Up 3: Variable Jump Limits (`maxJumps[i]`) & Trampolines
+
+#### Q: What if each stone `i` has its own individual trampoline power `maxJumps[i]`, meaning from stone `i` you can jump at most `maxJumps[i]` stones forward?
+
+#### Pull DP vs Push DP Perspective:
+- **Pull DP (Looking backward):**
+  Stone `i` asks: *"Who could have jumped to me?"*  
+  Stone `j` can jump to `i` if and only if `j + maxJumps[j] >= i`.  
+  Because `maxJumps[j]` is different for every stone, the historical candidate window `[j]` is no longer a simple contiguous range `[i - k, i - 1]`.
+- **Push DP (Looking forward — Much Cleaner!):**
+  Stone `i` has already computed its optimal `dp[i]`. It then "pushes" its value forward to update its reachable neighbors:
+  ```java
+  for (int i = 0; i < n; i++) {
+      for (int step = 1; step <= maxJumps[i] && i + step < n; step++) {
+          int next = i + step;
+          dp[next] = Math.min(dp[next], dp[i] + Math.abs(height[next] - height[i]));
+      }
+  }
+  ```
+  Push DP naturally respects variable forward jump limits without needing complex inverted interval logic.
