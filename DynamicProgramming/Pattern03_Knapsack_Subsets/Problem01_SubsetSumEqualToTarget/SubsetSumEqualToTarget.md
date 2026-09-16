@@ -565,6 +565,42 @@ public boolean subsetSumBigInteger(int[] arr, int k) {
 
 ---
 
+#### G. Can BigInteger / BitSet Be Used in ANY Knapsack Problem?
+
+A critical interview question: **Can we use this `BigInteger` / BitSet trick for every knapsack or take/not-take problem?**
+
+The short answer: **It works like magic whenever the DP state is BOOLEAN (Reachability / Feasibility: Yes/No), but CANNOT directly solve problems that ask to MAXIMIZE VALUE or COUNT WAYS.**
+
+```text
+Is the DP table storing BOOLEANS (true/false)?
+  ├── YES: Use BigInteger / BitSet! (64x speedup, 5 lines of code)
+  └── NO  (it stores max profits, min costs, or combination counts): Must use regular integer arrays.
+```
+
+##### 1. Where BigInteger Works 100% (Feasibility / Reachability Family)
+Whenever the problem asks: *"Can we form target K?"* or *"What are ALL possible sums we can form?"*:
+
+| Problem | Question Asked | Can BigInteger be used? | How? |
+|---|---|:---:|---|
+| **Subset Sum (DP-14)** | Does a subset with sum `k` exist? | **YES** | `bs.testBit(k)` |
+| **Partition Equal Subset Sum (LC 416)** | Can array be split into two equal halves? | **YES** | Target is `sum / 2`. Check `bs.testBit(sum / 2)`. |
+| **Partition with Minimum Difference (LC 2035 / DP-16)** | Split array into two sets `S1, S2` to minimize `abs(S1 - S2)`. | **YES** | Run `BigInteger` on all numbers. Then check all bits from `sum / 2` down to `0`. The first bit that is `1` gives the optimal subset sum! |
+| **Target Sum (LC 494 - Reachability)** | Can we assign `+/-` to reach target? | **YES** | Transforms to finding if subset sum `(totalSum + target) / 2` is reachable. |
+
+##### 2. Where BigInteger Fails Directly: Value Optimization (Standard 0/1 Knapsack)
+* In standard 0/1 Knapsack, each item has a `weight` AND a `value` (profit).
+* Objective: Maximize total profit without exceeding weight limit `W`.
+* `dp[w]` must store an **integer value / profit** (e.g. `dp[7] = 120`), not just `true/false`.
+* A binary bit can only store `0` or `1`. It cannot store `120` or evaluate `Math.max(val1, val2)`.
+* *(Exception: If every item's `value == weight`, it reduces back to Subset Sum, and BigInteger works!)*
+
+##### 3. Where BigInteger Fails Directly: Counting Problems ("How Many Subsets?")
+* Problem: *"Count the total number of subsets that sum to K (DP-17)"*.
+* In binary logic: `1 | 1 = 1` (**Bitwise OR saturates**).
+* Whether there is `1` way or `100` ways to make sum `5`, bit 5 remains `1`. It records existence, not frequency. Regular integer DP is required to count distinct ways.
+
+---
+
 ## 7. Subtle Traps & Edge Cases
 
 1. **Target = 0:**
