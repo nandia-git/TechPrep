@@ -69,6 +69,7 @@
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern02_2D_Grid_DP/Problem06_MinimumFallingPathSum" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern02_2D_Grid_DP/Problem07_CherryPickupII" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem01_SubsetSumEqualToTarget" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem02_PartitionEqualSubsetSum" isTestSource="false" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

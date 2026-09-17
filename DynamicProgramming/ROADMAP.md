@@ -73,7 +73,7 @@ dp[i][j] = min_(i <= k < j) (dp[i][k] + dp[k + 1][j] + cost(i, j, k))
 | # | LC # | Problem Name | Pattern Folder | Difficulty | Status | RDCE | Solution Link |
 |---|---|---|---|---|---|---|---|
 | 01 | — | Subset Sum Equal to Target (DP-14) | `Pattern03_Knapsack_Subsets` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem01_SubsetSumEqualToTarget](file:///c:/Study/DSA/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem01_SubsetSumEqualToTarget) |
-| 02 | 416 | Partition Equal Subset Sum | `Pattern03_Knapsack_Subsets` | Medium | ⬜ | `----` | |
+| 02 | 416 | Partition Equal Subset Sum | `Pattern03_Knapsack_Subsets` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem02_PartitionEqualSubsetSum](file:///c:/Study/DSA/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem02_PartitionEqualSubsetSum) |
 | 03 | 2035 | Partition Array Into Two Arrays to Minimize Sum Difference | `Pattern03_Knapsack_Subsets` | Hard | ⬜ | `----` | |
 | 04 | — | Count Subsets with Sum K (DP-17) | `Pattern03_Knapsack_Subsets` | Medium | ⬜ | `----` | |
 | 05 | — | Count Partitions with Given Difference (DP-18) | `Pattern03_Knapsack_Subsets` | Medium | ⬜ | `----` | |
@@ -92,6 +92,6 @@ dp[i][j] = min_(i <= k < j) (dp[i][k] + dp[k + 1][j] + cost(i, j, k))
 |---|---|---|---|
 | **1D Linear DP** | Phase 1 | Can write top-down, bottom-up, and space-optimized O(1) without hesitation. | 🟡 In Progress (5/12) |
 | **2D Grid DP** | Phase 2 | Can navigate grid boundaries, multi-choice constraints, and space-optimize to 1 row/variables. | 🟢 Completed (7/7) |
-| **Knapsack Variants** | Phase 3 | Identifies 0/1 vs unbounded knapsack and direction of inner loop iteration. | 🟡 In Progress (1/11) |
+| **Knapsack Variants** | Phase 3 | Identifies 0/1 vs unbounded knapsack and direction of inner loop iteration. | 🟡 In Progress (2/11) |
 | **LCS & String DP** | Phase 4 | Can derive 2D table transitions and reconstruct optimal path. | ⬜ |
 | **Interval DP** | Phase 5 | Can order loops by interval length and find split point k. | ⬜ |
