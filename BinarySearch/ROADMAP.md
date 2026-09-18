@@ -244,6 +244,11 @@ Each problem is scored on two dimensions:
 | 59 | 1818 | Minimum Absolute Sum Difference | `Pattern09_HardVariants` | Medium | ⬜ | `----` | |
 | 60 | 1235 | Maximum Profit in Job Scheduling (BS + DP) | `Pattern09_HardVariants` | Hard | ⬜ | `----` | |
 
+#### Associated Pattern 09 Practice Completed (Meet in the Middle / Hard Variants)
+| # | LC # | Problem Name | Pattern Folder | Difficulty | Status | RDCE | Solution Link |
+|---|---|---|---|---|---|---|---|
+| P9-A | 2035 | Partition Array Into Two Arrays to Minimize Sum Difference | `Pattern09_HardVariants` | Hard | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem01_PartitionArrayIntoTwoArraysToMinimizeSumDifference](file:///c:/Study/DSA/BinarySearch/Pattern09_HardVariants/Problem01_PartitionArrayIntoTwoArraysToMinimizeSumDifference) |
+
 ---
 
 ### Phase 10: The Unseen Interview Gauntlet (10 Unseen Problems)
