@@ -77,6 +77,7 @@
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem07_TargetSum" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem08_CoinChange" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem09_CoinChangeII" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem10_UnboundedKnapsack" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern09_HardVariants/Problem01_PartitionArrayIntoTwoArraysToMinimizeSumDifference" isTestSource="false" />
     </content>
     <orderEntry type="inheritedJdk" />
