@@ -83,6 +83,7 @@
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern05_DP_on_Stocks/Problem02_BestTimeToBuyAndSellStockII" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern05_DP_on_Stocks/Problem03_BestTimeToBuyAndSellStockIII" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern05_DP_on_Stocks/Problem04_BestTimeToBuyAndSellStockIV" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern05_DP_on_Stocks/Problem05_BestTimeToBuyAndSellStockWithCooldown" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern05_DP_on_Stocks/Problem06_BestTimeToBuyAndSellStockWithTransactionFee" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern09_HardVariants/Problem01_PartitionArrayIntoTwoArraysToMinimizeSumDifference" isTestSource="false" />
     </content>
