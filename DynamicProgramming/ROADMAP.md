@@ -96,7 +96,7 @@ dp[i][j] = min_(i <= k < j) (dp[i][k] + dp[k + 1][j] + cost(i, j, k))
 | 03 | 123 | Best Time to Buy and Sell Stock III (At Most 2 Transactions) | `Pattern05_DP_on_Stocks` | Hard | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem03_BestTimeToBuyAndSellStockIII](file:///c:/Study/DSA/DynamicProgramming/Pattern05_DP_on_Stocks/Problem03_BestTimeToBuyAndSellStockIII) |
 | 04 | 188 | Best Time to Buy and Sell Stock IV (At Most K Transactions) | `Pattern05_DP_on_Stocks` | Hard | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem04_BestTimeToBuyAndSellStockIV](file:///c:/Study/DSA/DynamicProgramming/Pattern05_DP_on_Stocks/Problem04_BestTimeToBuyAndSellStockIV) |
 | 05 | 309 | Best Time to Buy and Sell Stock with Cooldown | `Pattern05_DP_on_Stocks` | Medium | ⬜ | `----` | |
-| 06 | 714 | Best Time to Buy and Sell Stock with Transaction Fee | `Pattern05_DP_on_Stocks` | Medium | ⬜ | `----` | |
+| 06 | 714 | Best Time to Buy and Sell Stock with Transaction Fee | `Pattern05_DP_on_Stocks` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem06_BestTimeToBuyAndSellStockWithTransactionFee](file:///c:/Study/DSA/DynamicProgramming/Pattern05_DP_on_Stocks/Problem06_BestTimeToBuyAndSellStockWithTransactionFee) |
 
 ---
 
