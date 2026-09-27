@@ -86,6 +86,20 @@ dp[i][j] = min_(i <= k < j) (dp[i][k] + dp[k + 1][j] + cost(i, j, k))
 
 ---
 
+### Phase 5: Dynamic Programming on Stocks (State Machine & Multi-Transaction Decisions)
+*Target: Master decision state tuples (day, buy/sell hold state, transaction cap k, cooldown), state machine transitions, and rolling variable space optimization.*
+
+| # | LC # | Problem Name | Pattern Folder | Difficulty | Status | RDCE | Solution Link |
+|---|---|---|---|---|---|---|---|
+| 01 | 121 | Best Time to Buy and Sell Stock (Single Transaction) | `Pattern05_DP_on_Stocks` | Easy | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem01_BestTimeToBuyAndSellStock](file:///c:/Study/DSA/DynamicProgramming/Pattern05_DP_on_Stocks/Problem01_BestTimeToBuyAndSellStock) |
+| 02 | 122 | Best Time to Buy and Sell Stock II (Infinite Transactions) | `Pattern05_DP_on_Stocks` | Medium | ⬜ | `----` | |
+| 03 | 123 | Best Time to Buy and Sell Stock III (At Most 2 Transactions) | `Pattern05_DP_on_Stocks` | Hard | ⬜ | `----` | |
+| 04 | 188 | Best Time to Buy and Sell Stock IV (At Most K Transactions) | `Pattern05_DP_on_Stocks` | Hard | ⬜ | `----` | |
+| 05 | 309 | Best Time to Buy and Sell Stock with Cooldown | `Pattern05_DP_on_Stocks` | Medium | ⬜ | `----` | |
+| 06 | 714 | Best Time to Buy and Sell Stock with Transaction Fee | `Pattern05_DP_on_Stocks` | Medium | ⬜ | `----` | |
+
+---
+
 ## Pattern Mastery Checkpoints
 
 | Pattern | Phase | Mastery Condition | Verified Date |
@@ -94,4 +108,5 @@ dp[i][j] = min_(i <= k < j) (dp[i][k] + dp[k + 1][j] + cost(i, j, k))
 | **2D Grid DP** | Phase 2 | Can navigate grid boundaries, multi-choice constraints, and space-optimize to 1 row/variables. | 🟢 Completed (7/7) |
 | **Knapsack Variants** | Phase 3 | Identifies 0/1 vs unbounded knapsack and direction of inner loop iteration. | 🟢 Completed (11/11) |
 | **LCS & String DP** | Phase 4 | Can derive 2D table transitions and reconstruct optimal path. | ⬜ |
-| **Interval DP** | Phase 5 | Can order loops by interval length and find split point k. | ⬜ |
+| **DP on Stocks** | Phase 5 | Master state machine (hold/free), transaction caps, cooldowns, and O(1) space. | 🟡 In Progress (1/6) |
+| **Interval DP** | Phase 6 | Can order loops by interval length and find split point k. | ⬜ |
