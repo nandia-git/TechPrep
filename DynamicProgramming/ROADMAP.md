@@ -92,7 +92,7 @@ dp[i][j] = min_(i <= k < j) (dp[i][k] + dp[k + 1][j] + cost(i, j, k))
 | # | LC # | Problem Name | Pattern Folder | Difficulty | Status | RDCE | Solution Link |
 |---|---|---|---|---|---|---|---|
 | 00 | 78 | Subsets / Subsequence Generation (Prerequisite) | `Pattern04_DP_on_Strings` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem00_Subsets](file:///c:/Study/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem00_Subsets) |
-| 01 | 1143 | Longest Common Subsequence (LCS) | `Pattern04_DP_on_Strings` | Medium | ⬜ | `----` | |
+| 01 | 1143 | Longest Common Subsequence (LCS) | `Pattern04_DP_on_Strings` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem01_LongestCommonSubsequence](file:///c:/Study/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem01_LongestCommonSubsequence) |
 | 02 | — | Print Longest Common Subsequence | `Pattern04_DP_on_Strings` | Medium | ⬜ | `----` | |
 | 03 | — | Longest Common Substring | `Pattern04_DP_on_Strings` | Medium | ⬜ | `----` | |
 | 04 | 516 | Longest Palindromic Subsequence | `Pattern04_DP_on_Strings` | Medium | ⬜ | `----` | |
