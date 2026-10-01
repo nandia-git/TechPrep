@@ -86,6 +86,25 @@ dp[i][j] = min_(i <= k < j) (dp[i][k] + dp[k + 1][j] + cost(i, j, k))
 
 ---
 
+### Phase 4: Dynamic Programming on Strings (Subsequences, LCS & String Alignment)
+*Target: Master 2-sequence alignment, pick vs. non-pick subsequence decisions, 2D string matrices, and space optimization.*
+
+| # | LC # | Problem Name | Pattern Folder | Difficulty | Status | RDCE | Solution Link |
+|---|---|---|---|---|---|---|---|
+| 00 | 78 | Subsets / Subsequence Generation (Prerequisite) | `Pattern04_DP_on_Strings` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem00_Subsets](file:///c:/Study/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem00_Subsets) |
+| 01 | 1143 | Longest Common Subsequence (LCS) | `Pattern04_DP_on_Strings` | Medium | ⬜ | `----` | |
+| 02 | — | Print Longest Common Subsequence | `Pattern04_DP_on_Strings` | Medium | ⬜ | `----` | |
+| 03 | — | Longest Common Substring | `Pattern04_DP_on_Strings` | Medium | ⬜ | `----` | |
+| 04 | 516 | Longest Palindromic Subsequence | `Pattern04_DP_on_Strings` | Medium | ⬜ | `----` | |
+| 05 | 1312 | Minimum Insertion Steps to Make a String Palindrome | `Pattern04_DP_on_Strings` | Medium | ⬜ | `----` | |
+| 06 | 583 | Delete Operation for Two Strings | `Pattern04_DP_on_Strings` | Medium | ⬜ | `----` | |
+| 07 | 1092 | Shortest Common Supersequence | `Pattern04_DP_on_Strings` | Hard | ⬜ | `----` | |
+| 08 | 115 | Distinct Subsequences | `Pattern04_DP_on_Strings` | Hard | ⬜ | `----` | |
+| 09 | 72 | Edit Distance | `Pattern04_DP_on_Strings` | Hard | ⬜ | `----` | |
+| 10 | 44 | Wildcard Matching | `Pattern04_DP_on_Strings` | Hard | ⬜ | `----` | |
+
+---
+
 ### Phase 5: Dynamic Programming on Stocks (State Machine & Multi-Transaction Decisions)
 *Target: Master decision state tuples (day, buy/sell hold state, transaction cap k, cooldown), state machine transitions, and rolling variable space optimization.*
 
@@ -107,6 +126,6 @@ dp[i][j] = min_(i <= k < j) (dp[i][k] + dp[k + 1][j] + cost(i, j, k))
 | **1D Linear DP** | Phase 1 | Can write top-down, bottom-up, and space-optimized O(1) without hesitation. | 🟡 In Progress (5/12) |
 | **2D Grid DP** | Phase 2 | Can navigate grid boundaries, multi-choice constraints, and space-optimize to 1 row/variables. | 🟢 Completed (7/7) |
 | **Knapsack Variants** | Phase 3 | Identifies 0/1 vs unbounded knapsack and direction of inner loop iteration. | 🟢 Completed (11/11) |
-| **LCS & String DP** | Phase 4 | Can derive 2D table transitions and reconstruct optimal path. | ⬜ |
-| **DP on Stocks** | Phase 5 | Master state machine (hold/free), transaction caps, cooldowns, and O(1) space. | 🟡 In Progress (3/6) |
+| **LCS & String DP** | Phase 4 | Can derive 2D table transitions and reconstruct optimal path. | 🟡 In Progress (1/11) |
+| **DP on Stocks** | Phase 5 | Master state machine (hold/free), transaction caps, cooldowns, and O(1) space. | 🟢 Completed (6/6) |
 | **Interval DP** | Phase 6 | Can order loops by interval length and find split point k. | ⬜ |

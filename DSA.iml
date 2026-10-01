@@ -79,6 +79,10 @@
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem09_CoinChangeII" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem10_UnboundedKnapsack" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem11_RodCutting" isTestSource="false" />
+
+      <!-- Pattern 04: DP on Strings -->
+      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern04_DP_on_Strings/Problem00_Subsets" isTestSource="false" />
+
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern05_DP_on_Stocks/Problem01_BestTimeToBuyAndSellStock" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern05_DP_on_Stocks/Problem02_BestTimeToBuyAndSellStockII" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern05_DP_on_Stocks/Problem03_BestTimeToBuyAndSellStockIII" isTestSource="false" />
