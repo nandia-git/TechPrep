@@ -97,7 +97,7 @@ dp[i][j] = min_(i <= k < j) (dp[i][k] + dp[k + 1][j] + cost(i, j, k))
 | 03 | — | Longest Common Substring | `Pattern04_DP_on_Strings` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem03_LongestCommonSubstring](file:///c:/Study/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem03_LongestCommonSubstring) |
 | 04 | 516 | Longest Palindromic Subsequence | `Pattern04_DP_on_Strings` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem04_LongestPalindromicSubsequence](file:///c:/Study/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem04_LongestPalindromicSubsequence) |
 | 05 | 1312 | Minimum Insertion Steps to Make a String Palindrome | `Pattern04_DP_on_Strings` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem05_MinimumInsertionStepsToMakeAStringPalindrome](file:///c:/Study/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem05_MinimumInsertionStepsToMakeAStringPalindrome) |
-| 06 | 583 | Delete Operation for Two Strings | `Pattern04_DP_on_Strings` | Medium | ⬜ | `----` | |
+| 06 | 583 | Delete Operation for Two Strings | `Pattern04_DP_on_Strings` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem06_DeleteOperationForTwoStrings](file:///c:/Study/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem06_DeleteOperationForTwoStrings) |
 | 07 | 1092 | Shortest Common Supersequence | `Pattern04_DP_on_Strings` | Hard | ⬜ | `----` | |
 | 08 | 115 | Distinct Subsequences | `Pattern04_DP_on_Strings` | Hard | ⬜ | `----` | |
 | 09 | 72 | Edit Distance | `Pattern04_DP_on_Strings` | Hard | ⬜ | `----` | |
