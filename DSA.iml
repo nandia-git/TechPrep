@@ -88,6 +88,7 @@
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern04_DP_on_Strings/Problem04_LongestPalindromicSubsequence" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern04_DP_on_Strings/Problem05_MinimumInsertionStepsToMakeAStringPalindrome" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern04_DP_on_Strings/Problem06_DeleteOperationForTwoStrings" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern04_DP_on_Strings/Problem07_ShortestCommonSupersequence" isTestSource="false" />
 
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern05_DP_on_Stocks/Problem01_BestTimeToBuyAndSellStock" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern05_DP_on_Stocks/Problem02_BestTimeToBuyAndSellStockII" isTestSource="false" />
