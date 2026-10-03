@@ -100,7 +100,7 @@ dp[i][j] = min_(i <= k < j) (dp[i][k] + dp[k + 1][j] + cost(i, j, k))
 | 06 | 583 | Delete Operation for Two Strings | `Pattern04_DP_on_Strings` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem06_DeleteOperationForTwoStrings](file:///c:/Study/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem06_DeleteOperationForTwoStrings) |
 | 07 | 1092 | Shortest Common Supersequence | `Pattern04_DP_on_Strings` | Hard | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem07_ShortestCommonSupersequence](file:///c:/Study/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem07_ShortestCommonSupersequence) |
 | 08 | 115 | Distinct Subsequences | `Pattern04_DP_on_Strings` | Hard | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem08_DistinctSubsequences](file:///c:/Study/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem08_DistinctSubsequences) |
-| 09 | 72 | Edit Distance | `Pattern04_DP_on_Strings` | Hard | ⬜ | `----` | |
+| 09 | 72 | Edit Distance | `Pattern04_DP_on_Strings` | Hard | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem09_EditDistance](file:///c:/Study/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem09_EditDistance) |
 | 10 | 44 | Wildcard Matching | `Pattern04_DP_on_Strings` | Hard | ⬜ | `----` | |
 
 ---
@@ -126,6 +126,6 @@ dp[i][j] = min_(i <= k < j) (dp[i][k] + dp[k + 1][j] + cost(i, j, k))
 | **1D Linear DP** | Phase 1 | Can write top-down, bottom-up, and space-optimized O(1) without hesitation. | 🟡 In Progress (5/12) |
 | **2D Grid DP** | Phase 2 | Can navigate grid boundaries, multi-choice constraints, and space-optimize to 1 row/variables. | 🟢 Completed (7/7) |
 | **Knapsack Variants** | Phase 3 | Identifies 0/1 vs unbounded knapsack and direction of inner loop iteration. | 🟢 Completed (11/11) |
-| **LCS & String DP** | Phase 4 | Can derive 2D table transitions and reconstruct optimal path. | 🟡 In Progress (1/11) |
+| **LCS & String DP** | Phase 4 | Can derive 2D table transitions and reconstruct optimal path. | 🟡 In Progress (10/11) |
 | **DP on Stocks** | Phase 5 | Master state machine (hold/free), transaction caps, cooldowns, and O(1) space. | 🟢 Completed (6/6) |
 | **Interval DP** | Phase 6 | Can order loops by interval length and find split point k. | ⬜ |
