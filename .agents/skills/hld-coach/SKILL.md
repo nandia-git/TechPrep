@@ -79,32 +79,75 @@ After the interview discussion and defense, curate the master production bluepri
   - Example: `c:\Study\DSA\HLD\Tier03_RealWorldPlatforms\System09_RideHailingGeospatial\`
 
 #### Step 2: Comprehensive Markdown Notes (`<SystemName>.md`)
-Write a rich, publication-grade `.md` blueprint containing:
+Write a rich, publication-grade `.md` blueprint organized into structured, progressive sections.
+**Crucial Standard (System Design School Model):** Rather than presenting a single overwhelming diagram at the top, every architectural section must include an explanation followed immediately by its own focused visual diagram explaining that specific mechanism in place.
+
 1. **Problem Statement & Scope:** Functional requirements, non-functional requirements (Availability vs Consistency, p99 Latency SLAs).
 2. **The Linguistic Decomposition Matrix:**
    - Table mapping Verbs -> APIs & Contracts, Nouns -> Entities & Single Source of Truth Ownership, Adjectives -> Architectural Forces.
-3. **Capacity Estimation & Math:** Detailed calculations for Read/Write QPS, Peak QPS, Bandwidth (ingress/egress), Storage (5 years), RAM (80/20 cache), and IOPS.
-4. **High-Level Architecture (Mermaid Diagram):** Complete end-to-end data flow (Client -> DNS/Anycast -> CDN/WAF -> L4/L7 LB -> API Gateway -> Services -> Cache -> DB -> Kafka).
-5. **Data Modeling & Storage Engine Selection:**
+3. **Capacity Estimation & Precision Math:**
+   - Detailed calculations for Read/Write QPS, Peak QPS, Bandwidth (ingress/egress), Storage (5 years), RAM (80/20 cache), and IOPS.
+4. **Baseline Architecture (Single Server / Direct Flow):**
+   - High-level explanation of the core concept and simplest direct flow.
+   - **Diagram:** `01_baseline_architecture.svg` (Visualizing client -> service -> direct store baseline).
+5. **Data Partitioning & Scale Strategy:**
+   - Deep explanation of consistent hashing, virtual nodes, shard key derivation, and rebalancing.
+   - **Diagram:** `02_sharding_ring.svg` (Visualizing consistent hash ring / partition routing table).
+6. **Composed End-to-End System Architecture:**
+   - Walkthrough of the entire multi-tier production system: Clients, CDN/WAF, Anycast DNS, API Gateway, Microservices, Caching Layer, Storage Clusters, Message Brokers, and Async Workers.
+   - **Diagram:** `03_composed_architecture.svg` (Clean, tiered visual architecture).
+7. **Data Modeling & Storage Engine Selection:**
    - Detailed database schema tables with Primary Keys, Partition Keys, and Secondary Indexes.
    - Explicit storage engine rationale (e.g., Why ScyllaDB with LSM compaction vs PostgreSQL B+ Tree).
-6. **API Contracts:** RESTful endpoints or gRPC Protobuf definitions with request/response payloads.
-7. **SDE-3 / Staff Deep-Dive Bottlenecks & Platform Invariants:**
-   - Detailed walkthrough of the hardest technical challenge (e.g., Spatial H3 indexing, Fanout mitigation for 100M followers, TrueTime Commit-Wait).
-8. **The Seniority Depth Ladder (L4 vs L5 vs L6+) Comparison Table:**
-   - Side-by-side comparison illustrating how an L4, L5, and L6+ engineer approaches each key component and challenge in this specific system.
-9. **The L6+ Platform Guarantees Layer:**
-   - Fencing tokens, distributed leases, shuffle sharding, cell-based isolation, outbox + CDC deduplication, and hedged requests.
-10. **Failure Modes & SRE Defense Matrix:**
+8. **API Contracts:** RESTful endpoints or gRPC Protobuf definitions with request/response payloads.
+9. **SDE-3 / Staff Deep-Dive: Core Workflows & Data Paths:**
+   - Step-by-step numbered breakdown of the Read-Path vs Write-Path.
+   - **Diagram:** `04_data_flow_paths.svg` (Clean numbered flow markers 1, 2, 3... showing query execution paths).
+10. **The L6+ Platform Guarantees Layer:**
+    - Fencing tokens, distributed leases, shuffle sharding, cell-based isolation, outbox + CDC deduplication, and hedged requests.
+    - **Diagram:** `05_platform_invariants.svg` (Visualizing fencing token increment / outbox CDC pipeline / lease failover).
+11. **The Seniority Depth Ladder (L4 vs L5 vs L6+) Comparison Table:**
+    - Side-by-side comparison illustrating how an L4, L5, and L6+ engineer approaches each key component and challenge in this specific system.
+12. **Failure Modes & SRE Defense Matrix:**
     - Table: Component, Failure Scenario, Impact, Automated SRE Mitigation (Circuit breaker, fallback, dead-letter queue, replica promotion).
-11. **The Ideal Google L6+ / Staff Interview Dialogue (Master Transcript):**
+13. **The Ideal Google L6+ / Staff Interview Dialogue (Master Transcript):**
     - A full, realistic dialogue transcript showing exactly how a Staff candidate drives the 45-minute whiteboard without a template, bypasses boilerplate in 2 minutes, proactively states assumptions, handles interruptions, and defends trade-offs.
-12. **Trade-off Comparison Table:**
+14. **Trade-off Comparison Table:**
     - Table comparing alternative architectural patterns (e.g., Push vs Pull feed generation, 2PC vs Saga).
-13. **STRICT FORMATTING RULE (NO LATEX MATH DELIMITERS):**
+15. **STRICT FORMATTING RULE (NO LATEX MATH DELIMITERS):**
     - **DO NOT USE LaTeX math delimiters or macros:** Never write `...` or `$...$` or LaTeX macros (`\log`, `\le`, `\ge`, `\times`, etc.).
     - Always use clean plain text and code blocks: `O(1)`, `O(log n)`, `QPS = 10,000`, `R + W > N`.
 
-#### Step 3: Roadmap Update
+---
+
+### Step 3: Diagram Engineering Standard (System Design School Visual Framework)
+
+When generating diagrams for each section:
+
+#### 1. Visual Aesthetics & Anti-Overlapping Rules
+- **Light Minimalist Canvas:** Crisp `#f8fafc` background with subtle borders (`#e2e8f0`) and soft drop-shadows (opacity < 0.08).
+- **Strict 2-Line Box Rule (Zero Overlap):**
+  - Component box dimensions: `width="150"` to `170`, `height="56"` to `60`, `rx="10"`.
+  - Line 1: Centered bold **Component Name** (`y="25"`, `font-size="14px"`, `font-weight="700"`, `text-anchor="middle"`, `fill="#0f172a"`).
+  - Line 2: Centered muted **Technology / Role** (`y="43"`, `font-size="11px"`, `fill="#64748b"`, `text-anchor="middle"`).
+  - **NEVER put bullet points or walls of text inside boxes.** All technical specs live in the markdown tables below the diagram.
+- **Clean Orthogonal Connectors & Labeled White Pills:**
+  - Connectors are straight horizontal/vertical paths (`stroke: #2563eb` or `#64748b`, `stroke-width="1.8"`).
+  - Labeled flow markers sit on solid white pill backgrounds (`rect fill="#ffffff" stroke="#cbd5e1" rx="6" height="22"`) so arrows never cross through text.
+- **Visual Tier Containers:** Subsystems (Clients, Gateway, Shards, Databases) are enclosed in clean dashed containers (`stroke: #cbd5e1; stroke-dasharray: 6 4`).
+- **Dual-Layer Standard:** Every SVG is embedded directly (`![Diagram](./01_baseline_architecture.svg)`) and followed by a collapsible `<details>` block with the exact matching styled Mermaid source for copy-pasting into Miro/Excalidraw/Notion.
+
+#### 2. Section Diagram Mapping Matrix
+| Section | SVG Filename | Purpose & Key Focus |
+|---|---|---|
+| **Baseline Architecture** | `01_baseline_architecture.svg` | The simplest direct flow showing baseline entities before scale constraints |
+| **Partitioning & Sharding** | `02_sharding_ring.svg` | Consistent hash ring, virtual nodes, shard routing, and rebalancing mechanics |
+| **Composed System Architecture** | `03_composed_architecture.svg` | Complete multi-tier architecture with Gateway, Services, Caches, DBs, and Brokers |
+| **Read & Write Workflows** | `04_data_flow_paths.svg` | Numbered step-by-step query flows (1, 2, 3...) comparing read and write executions |
+| **Platform Invariants** | `05_platform_invariants.svg` | Distributed leases, fencing tokens, transactional outbox + CDC, or failover flow |
+
+---
+
+#### Step 4: Roadmap Update
 1. Update `c:\Study\DSA\HLD\ROADMAP.md` progress table with `[x]`, status badge, and clickable link to the blueprint folder.
 2. Prompt the user: *"Ready for the next distributed system challenge? Type `HLD NEXT`."*

@@ -106,7 +106,11 @@ When the user submits their whiteboard architecture:
 4. **Curate Master `<SystemName>.md` Blueprint:**
    - Scope, SLAs, Capacity Math.
    - **The Linguistic Decomposition Matrix (Verbs → APIs, Nouns → Owned Entities, Adjectives → Architectural Drivers).**
-   - High-Level Architecture (Mermaid diagram).
+   - **Evolutionary Architecture & Section-by-Section Diagrams (System Design School Standard):**
+     - Visual vector diagrams (`.svg`) for each architectural phase (Baseline `01_baseline_architecture.svg`, Sharding `02_sharding_ring.svg`, Composed `03_composed_architecture.svg`, Flows `04_data_flow_paths.svg`, Invariants `05_platform_invariants.svg`).
+     - Strict 2-line box rule (Title + Tech only; zero bullet points inside boxes; specs in markdown tables).
+     - Clean white pill flow labels with zero line-crossing or text overlap.
+     - Dual-layer delivery: Embedded SVG + expandable `<details>` Mermaid source.
    - Database Schemas & Storage Engine selection rationale.
    - API Contracts (REST/gRPC Protobuf).
    - SDE-3 / Staff Deep Dive into core bottlenecks & distributed invariants.
