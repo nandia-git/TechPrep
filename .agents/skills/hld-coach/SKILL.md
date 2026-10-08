@@ -21,7 +21,11 @@ When the user requests an HLD challenge (e.g., `HLD NEXT`, `/hld`, "give me next
 2. **Present Ambiguous 1-Line Challenge (Simulating Real Google L5/L6+ Prompts):**
    - Example: *"Design YouTube's global video ingestion and adaptive playback pipeline for 500 million Daily Active Users."*
    - Explicitly instruct the user to **take the steering wheel** and drive the interview using the standard 4-stage framework with Staff-level ownership:
-     1. *Scope & SLAs:* Top 3 functional features, latency SLAs (e.g., p99 < 200ms), Availability vs Consistency (CAP/PACELC).
+     1. *Scope, SLAs & Linguistic Decomposition:*
+        - **Verbs → Use Cases & Contracts:** Map operations to APIs and correctness contracts (idempotency, ordering, deduplication).
+        - **Nouns → Entities & Single Source of Truth:** Assign clear service data ownership to prevent conflicting writes.
+        - **Adjectives → Architectural Forces:** Map non-functional constraints to concrete technical solutions.
+        - **The Justified Architecture Law:** Never draw unearned boxes—every component must be forced by an adjective/constraint.
      2. *Capacity Estimation:* QPS, Peak QPS, Bandwidth, 5-Year Storage, RAM (80/20 rule), SSD IOPS.
      3. *High-Level Architecture:* REST/gRPC API signatures, Database Schema (with partition/shard keys), and End-to-End Data Flow diagram.
      4. *SDE-3 / Staff Deep Dive:* Platform invariants, distributed leases vs fencing tokens, cell-based shuffle sharding, storage engine justification (B+ Tree vs LSM), consensus, replication, and failover mechanics.
@@ -48,11 +52,13 @@ Do not just say "Looks good." Challenge the design with real planet-scale failur
    - *"Your primary cache cluster restarts simultaneously. 50,000 requests/sec hit the backend database. How does your architecture prevent a cascading database outage?"*
 7. **Shifting Business Constraints (Staff Test):**
    - *"The business suddenly mandates zero financial discrepancy across regions even if latency increases 5x. How do you pivot the architecture in 2 minutes?"*
+8. **Justified Component Audit:**
+   - *"Why did you include Kafka / Redis here? Which specific adjective or SLA in your requirements demanded it?"*
 
 #### Step 2: Evaluation on the S-D-F-T Rubric
 Evaluate the user's design on 4 senior/staff-level dimensions:
 - **S (Scale & Precision Math):** Realistic numbers for QPS, IOPS, bandwidth, and cache RAM sizing.
-- **D (Data Modeling & Storage Selection):** Justified choice of storage engines (B+ Tree vs LSM, SQL vs NoSQL, shard keys).
+- **D (Data Modeling & Storage Selection):** Justified choice of storage engines (B+ Tree vs LSM, SQL vs NoSQL, shard keys), and clean single-source-of-truth ownership.
 - **F (Failure Resilience & Fault Domains):** Zero single points of failure (SPOF), cell-based blast radius containment, shuffle sharding, exponential backoff with jitter, hedged requests for tail latency.
 - **T (Trade-offs & Active Defense):** Clear reasoning around CAP/PACELC trade-offs tied to business impact (Latency vs Consistency, Fanout-on-write vs Fanout-on-read).
 
@@ -75,25 +81,27 @@ After the interview discussion and defense, curate the master production bluepri
 #### Step 2: Comprehensive Markdown Notes (`<SystemName>.md`)
 Write a rich, publication-grade `.md` blueprint containing:
 1. **Problem Statement & Scope:** Functional requirements, non-functional requirements (Availability vs Consistency, p99 Latency SLAs).
-2. **Capacity Estimation & Math:** Detailed calculations for Read/Write QPS, Peak QPS, Bandwidth (ingress/egress), Storage (5 years), RAM (80/20 cache), and IOPS.
-3. **High-Level Architecture (Mermaid Diagram):** Complete end-to-end data flow (Client -> DNS/Anycast -> CDN/WAF -> L4/L7 LB -> API Gateway -> Services -> Cache -> DB -> Kafka).
-4. **Data Modeling & Storage Engine Selection:**
+2. **The Linguistic Decomposition Matrix:**
+   - Table mapping Verbs -> APIs & Contracts, Nouns -> Entities & Single Source of Truth Ownership, Adjectives -> Architectural Forces.
+3. **Capacity Estimation & Math:** Detailed calculations for Read/Write QPS, Peak QPS, Bandwidth (ingress/egress), Storage (5 years), RAM (80/20 cache), and IOPS.
+4. **High-Level Architecture (Mermaid Diagram):** Complete end-to-end data flow (Client -> DNS/Anycast -> CDN/WAF -> L4/L7 LB -> API Gateway -> Services -> Cache -> DB -> Kafka).
+5. **Data Modeling & Storage Engine Selection:**
    - Detailed database schema tables with Primary Keys, Partition Keys, and Secondary Indexes.
    - Explicit storage engine rationale (e.g., Why ScyllaDB with LSM compaction vs PostgreSQL B+ Tree).
-5. **API Contracts:** RESTful endpoints or gRPC Protobuf definitions with request/response payloads.
-6. **SDE-3 / Staff Deep-Dive Bottlenecks & Platform Invariants:**
+6. **API Contracts:** RESTful endpoints or gRPC Protobuf definitions with request/response payloads.
+7. **SDE-3 / Staff Deep-Dive Bottlenecks & Platform Invariants:**
    - Detailed walkthrough of the hardest technical challenge (e.g., Spatial H3 indexing, Fanout mitigation for 100M followers, TrueTime Commit-Wait).
-7. **The Seniority Depth Ladder (L4 vs L5 vs L6+) Comparison Table:**
+8. **The Seniority Depth Ladder (L4 vs L5 vs L6+) Comparison Table:**
    - Side-by-side comparison illustrating how an L4, L5, and L6+ engineer approaches each key component and challenge in this specific system.
-8. **The L6+ Platform Guarantees Layer:**
+9. **The L6+ Platform Guarantees Layer:**
    - Fencing tokens, distributed leases, shuffle sharding, cell-based isolation, outbox + CDC deduplication, and hedged requests.
-9. **Failure Modes & SRE Defense Matrix:**
-   - Table: Component, Failure Scenario, Impact, Automated SRE Mitigation (Circuit breaker, fallback, dead-letter queue, replica promotion).
-10. **The Ideal Google L6+ / Staff Interview Dialogue (Master Transcript):**
+10. **Failure Modes & SRE Defense Matrix:**
+    - Table: Component, Failure Scenario, Impact, Automated SRE Mitigation (Circuit breaker, fallback, dead-letter queue, replica promotion).
+11. **The Ideal Google L6+ / Staff Interview Dialogue (Master Transcript):**
     - A full, realistic dialogue transcript showing exactly how a Staff candidate drives the 45-minute whiteboard without a template, bypasses boilerplate in 2 minutes, proactively states assumptions, handles interruptions, and defends trade-offs.
-11. **Trade-off Comparison Table:**
+12. **Trade-off Comparison Table:**
     - Table comparing alternative architectural patterns (e.g., Push vs Pull feed generation, 2PC vs Saga).
-12. **STRICT FORMATTING RULE (NO LATEX MATH DELIMITERS):**
+13. **STRICT FORMATTING RULE (NO LATEX MATH DELIMITERS):**
     - **DO NOT USE LaTeX math delimiters or macros:** Never write `...` or `$...$` or LaTeX macros (`\log`, `\le`, `\ge`, `\times`, etc.).
     - Always use clean plain text and code blocks: `O(1)`, `O(log n)`, `QPS = 10,000`, `R + W > N`.
 

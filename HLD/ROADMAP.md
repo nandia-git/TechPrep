@@ -44,6 +44,7 @@ All links below are verified official sources, academic courses, and primary whi
 | **Database & System Internals** | Arpit Bhayani *(Ex-Google/Unacademy)* | Deep dives into Redis, LSM Trees, Kafka, Consistent Hashing | [System Design Playlist](https://www.youtube.com/playlist?list=PLsdq-3Z1EPT27BuTnJ_trF7BsaTpYLqst) \| [Database Engineering Playlist](https://www.youtube.com/playlist?list=PLsdq-3Z1EPT2C-Da7Jscr7NptGcIZgQ2l) |
 | **Backend & Networking Engineering** | Hussein Nasser | Deep TCP/UDP, HTTP/2/3, TLS, Postgres indexing, connection pooling | [YouTube Channel](https://www.youtube.com/@hnasr) |
 | **Designing Data-Intensive Applications (DDIA)** | Martin Kleppmann | The definitive industry textbook for distributed systems | Mandatory reading for SDE-3 (Chapters 1–11) |
+| **System Design School Primer** | SystemDesignSchool.io | Practical interview framework: Linguistic decomposition (Verbs/Nouns/Adjectives) & Justified Architecture | [Primer Guide](https://systemdesignschool.io/primer) |
 
 ### The Essential Whitepapers (Primary Sources)
 * **Google GFS (2003):** [The Google File System](https://research.google/pubs/pub51/)
@@ -238,25 +239,42 @@ All links below are verified official sources, academic courses, and primary whi
 ### Step 6: SDE-3 Interview Framework & Back-of-the-Envelope Math
 *Goal: Execute the 45-minute senior system design interview with absolute mastery.*
 
-- [ ] **6.1 The 4-Stage Interview Execution Protocol (45–60 Mins)**
+- [ ] **6.1 The Linguistic Decomposition Framework (System Design School Protocol)**
+  - **Step 0: Verbs → Use Cases & Correctness Contracts:**
+    - Extract operations: create, read, update, delete, search, notify, stream.
+    - Define correctness invariants: deduplication, ordering guarantees, idempotency, data retention.
+  - **Step 1: Nouns → Entities & Single-Source-of-Truth Ownership:**
+    - Extract domain entities: users, orders, posts, ledger entries.
+    - Establish strict service ownership boundaries: only one service owns write authority to an entity to eliminate conflicting writes.
+  - **Step 2: Adjectives → Constraints & Architectural Forces:**
+    - *Low-latency* → Redis precomputed caching, CDNs.
+    - *Highly Available* → Asynchronous Kafka buffer, active-active replication, health checks.
+    - *Reliable / Durable* → Write-Ahead Logs (WAL), retries with exponential backoff & full jitter, dead-letter queues.
+    - *Scalable* → Horizontal stateless services, consistent hashing with virtual nodes.
+  - **The Justified Architecture Law:**
+    - Never draw unearned components. Every box on the canvas must be forced by an explicit adjective or SLA.
+
+- [ ] **6.2 The 4-Stage Senior/Staff Interview Execution Protocol (45–60 Mins)**
   ```text
-  1. Scope & Ambiguity Resolution (5–7 mins):
-     - Functional requirements (top 3 features).
-     - Non-functional requirements (Scale, Latency SLAs, Availability vs Consistency).
+  1. Scope, Ambiguity & Linguistic Decomposition (5–7 mins):
+     - Functional use cases (Verbs) and ownership boundaries (Nouns).
+     - Non-functional forces (Adjectives): Latency SLAs (p99), Availability vs Consistency (CAP/PACELC).
      - Explicitly define out-of-scope boundaries.
 
   2. Capacity Estimation & Scale Math (5 mins):
-     - Calculate QPS, Peak QPS, Bandwidth (ingress/egress), Storage (5 years), RAM (80/20 rule).
+     - Calculate QPS, Peak QPS, Bandwidth (ingress/egress), Storage (5 years), RAM (80/20 rule), IOPS.
 
   3. High-Level Architecture & API Contracts (12–15 mins):
      - REST/gRPC API signatures with request/response payloads.
      - Core Database Schema (Entities, Primary keys, Foreign keys, Shard keys).
      - End-to-end data flow diagram (Client -> Edge -> App -> Cache -> DB -> Queue).
 
-  4. SDE-3 Deep Dive & Adversarial Stress Testing (18–20 mins):
-     - Address bottlenecks, SPOFs, partition tolerance, and tail latency mitigation.
+  4. SDE-3 / Staff Deep Dive & Adversarial Stress Testing (18–20 mins):
+     - Platform invariants: Distributed leases vs fencing tokens, cell-based shuffle sharding.
+     - Storage engine justification: B+ Tree vs LSM, tombstone read timeouts, compaction stalls.
+     - Failure resilience: Network partitions, clock skew / TrueTime, cascading retry storms, hedged requests.
   ```
-- [ ] **6.2 Back-of-the-Envelope Math Cheatsheet**
+- [ ] **6.3 Back-of-the-Envelope Math Cheatsheet**
   - **Time Conversions:**
     - 1 Day = 86,400 seconds (approx 10^5 seconds).
     - 1 Million requests/day = ~12 requests/second.

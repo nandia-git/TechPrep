@@ -76,7 +76,11 @@ When the user types `HLD NEXT` (or mentions a system design problem):
 1. **Consult HLD Roadmap:** Read `HLD/ROADMAP.md` to identify the next system archetype.
 2. **Present Ambiguous 1-Line Challenge:** Simulating Google L5/L6+ prompts (e.g., *"Design YouTube video ingestion & playback under 500M DAU"*).
 3. **Instruct the User to Drive with Senior/Staff Ownership:**
-   - 1. Scope & SLAs (Functional, Latency SLAs, Availability vs Consistency).
+   - 1. Scope, SLAs & Linguistic Decomposition:
+     - **Verbs → Use Cases & Contracts:** Map operations to APIs and correctness contracts (idempotency, ordering).
+     - **Nouns → Entities & Single Source of Truth:** Assign clear service data ownership to prevent conflicting writes.
+     - **Adjectives → Architectural Forces:** Map non-functional constraints to concrete technical solutions.
+     - **The Justified Architecture Law:** Never draw unearned boxes—every component must be forced by an adjective/constraint.
    - 2. Capacity Estimation Math (QPS, Bandwidth, 5-Year Storage, RAM, IOPS).
    - 3. High-Level Architecture (APIs, Schemas with Shard Keys, Data Flow).
    - 4. SDE-3 / Staff Deep Dive: Focus on platform invariants (Distributed leases vs fencing tokens, cell-based shuffle sharding, storage engine internals, consensus, failover).
@@ -92,14 +96,16 @@ When the user submits their whiteboard architecture:
    - B+ Tree vs LSM compaction bottlenecks, tombstone timeouts, and write amplification.
    - Cascading failures: Thundering herd, retry storms (exponential backoff with full jitter), bulkhead isolation, and hedged requests for tail latency.
    - Shifting business constraints (e.g., "CFO mandates zero financial discrepancy across regions even at 5x latency cost—pivot the design").
+   - Challenge unearned components: *"Why do you have Kafka and Redis here? Which specific adjective or SLA forced them?"*
 2. **Grade on S-D-F-T Rubric:**
    - **S (Scale & Math):** Precision estimation, realistic bandwidth/IOPS numbers, cache sizing.
-   - **D (Data Modeling & Storage Selection):** Justified B+ Tree vs LSM, SQL vs NoSQL, partition/shard keys.
+   - **D (Data Modeling & Storage Selection):** Justified B+ Tree vs LSM, SQL vs NoSQL, partition/shard keys, single source of truth ownership.
    - **F (Failure Resilience & Fault Domains):** Zero SPOFs, cell-based blast radius containment, shuffle sharding, circuit breakers.
    - **T (Trade-offs & Active Defense):** PACELC reasoning, proactive defense of architectural choices tied to business impact.
 3. **Assign Badge:** 🟢 Google L6+ / Staff Ready | 🟡 Google L5 / Senior Ready | 🟠 L4 Level | 🔴 L3/Needs Rework.
 4. **Curate Master `<SystemName>.md` Blueprint:**
    - Scope, SLAs, Capacity Math.
+   - **The Linguistic Decomposition Matrix (Verbs → APIs, Nouns → Owned Entities, Adjectives → Architectural Drivers).**
    - High-Level Architecture (Mermaid diagram).
    - Database Schemas & Storage Engine selection rationale.
    - API Contracts (REST/gRPC Protobuf).
