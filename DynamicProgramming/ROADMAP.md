@@ -40,7 +40,7 @@ dp[i][j] = min_(i <= k < j) (dp[i][k] + dp[k + 1][j] + cost(i, j, k))
 | 01 | 70 | Climbing Stairs | `Pattern01_1D_DP` | Easy | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem01_ClimbingStairs](file:///c:/Study/DSA/DynamicProgramming/Pattern01_1D_DP/Problem01_ClimbingStairs) |
 | 02 | — | Frog Jump (GfG / AtCoder Frog 1) | `Pattern01_1D_DP` | Easy/Med | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem02_FrogJump](file:///c:/Study/DSA/DynamicProgramming/Pattern01_1D_DP/Problem02_FrogJump) |
 | 03 | — | Frog Jump with K Jumps (GfG / AtCoder Frog 2) | `Pattern01_1D_DP` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem03_FrogJumpWithKJumps](file:///c:/Study/DSA/DynamicProgramming/Pattern01_1D_DP/Problem03_FrogJumpWithKJumps) |
-| 04 | 746 | Min Cost Climbing Stairs | `Pattern01_1D_DP` | Easy | ⬜ | `----` | |
+| 04 | 746 | Min Cost Climbing Stairs | `Pattern01_1D_DP` | Easy | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem04_MinCostClimbingStairs](file:///c:/Study/DSA/DynamicProgramming/Pattern01_1D_DP/Problem04_MinCostClimbingStairs) |
 | 05 | 198 | House Robber | `Pattern01_1D_DP` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem05_HouseRobber](file:///c:/Study/DSA/DynamicProgramming/Pattern01_1D_DP/Problem05_HouseRobber) |
 | 06 | 213 | House Robber II (Circular) | `Pattern01_1D_DP` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem06_HouseRobberII](file:///c:/Study/DSA/DynamicProgramming/Pattern01_1D_DP/Problem06_HouseRobberII) |
 | 07 | 91 | Decode Ways | `Pattern01_1D_DP` | Medium | ⬜ | `----` | |
@@ -102,6 +102,7 @@ dp[i][j] = min_(i <= k < j) (dp[i][k] + dp[k + 1][j] + cost(i, j, k))
 | 08 | 115 | Distinct Subsequences | `Pattern04_DP_on_Strings` | Hard | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem08_DistinctSubsequences](file:///c:/Study/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem08_DistinctSubsequences) |
 | 09 | 72 | Edit Distance | `Pattern04_DP_on_Strings` | Hard | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem09_EditDistance](file:///c:/Study/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem09_EditDistance) |
 | 10 | 44 | Wildcard Matching | `Pattern04_DP_on_Strings` | Hard | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem10_WildcardMatching](file:///c:/Study/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem10_WildcardMatching) |
+| 11 | 2484 | Count Palindromic Subsequences (Length 5) | `Pattern04_DP_on_Strings` | Hard | 🟢 Solved | `R✅ D⚠️ C⚠️ E✅` | [Problem11_CountPalindromicSubsequences](file:///c:/Study/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem11_CountPalindromicSubsequences) |
 
 ---
 
@@ -123,9 +124,9 @@ dp[i][j] = min_(i <= k < j) (dp[i][k] + dp[k + 1][j] + cost(i, j, k))
 
 | Pattern | Phase | Mastery Condition | Verified Date |
 |---|---|---|---|
-| **1D Linear DP** | Phase 1 | Can write top-down, bottom-up, and space-optimized O(1) without hesitation. | 🟡 In Progress (6/12) |
+| **1D Linear DP** | Phase 1 | Can write top-down, bottom-up, and space-optimized O(1) without hesitation. | 🟡 In Progress (7/12) |
 | **2D Grid DP** | Phase 2 | Can navigate grid boundaries, multi-choice constraints, and space-optimize to 1 row/variables. | 🟢 Completed (7/7) |
 | **Knapsack Variants** | Phase 3 | Identifies 0/1 vs unbounded knapsack and direction of inner loop iteration. | 🟢 Completed (11/11) |
-| **LCS & String DP** | Phase 4 | Can derive 2D table transitions and reconstruct optimal path. | 🟢 Completed (11/11) |
+| **LCS & String DP** | Phase 4 | Can derive 2D table transitions and reconstruct optimal path. | 🟢 Completed (12/12) |
 | **DP on Stocks** | Phase 5 | Master state machine (hold/free), transaction caps, cooldowns, and O(1) space. | 🟢 Completed (6/6) |
 | **Interval DP** | Phase 6 | Can order loops by interval length and find split point k. | ⬜ |
