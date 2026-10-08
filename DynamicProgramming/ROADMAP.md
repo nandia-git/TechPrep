@@ -43,7 +43,7 @@ dp[i][j] = min_(i <= k < j) (dp[i][k] + dp[k + 1][j] + cost(i, j, k))
 | 04 | 746 | Min Cost Climbing Stairs | `Pattern01_1D_DP` | Easy | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem04_MinCostClimbingStairs](file:///c:/Study/DSA/DynamicProgramming/Pattern01_1D_DP/Problem04_MinCostClimbingStairs) |
 | 05 | 198 | House Robber | `Pattern01_1D_DP` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem05_HouseRobber](file:///c:/Study/DSA/DynamicProgramming/Pattern01_1D_DP/Problem05_HouseRobber) |
 | 06 | 213 | House Robber II (Circular) | `Pattern01_1D_DP` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem06_HouseRobberII](file:///c:/Study/DSA/DynamicProgramming/Pattern01_1D_DP/Problem06_HouseRobberII) |
-| 07 | 91 | Decode Ways | `Pattern01_1D_DP` | Medium | ⬜ | `----` | |
+| 07 | 91 | Decode Ways | `Pattern01_1D_DP` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem07_DecodeWays](file:///c:/Study/DSA/DynamicProgramming/Pattern01_1D_DP/Problem07_DecodeWays) |
 | 08 | 139 | Word Break | `Pattern01_1D_DP` | Medium | 🟢 Solved | `R✅ D✅ C✅ E✅` | [Problem08_WordBreak](file:///c:/Study/DSA/DynamicProgramming/Pattern01_1D_DP/Problem08_WordBreak) |
 | 09 | 300 | Longest Increasing Subsequence (LIS) | `Pattern01_1D_DP` | Medium | ⬜ | `----` | |
 | 10 | 322 | Coin Change (Fewest Coins) | `Pattern01_1D_DP` | Medium | ⬜ | `----` | |
@@ -124,7 +124,7 @@ dp[i][j] = min_(i <= k < j) (dp[i][k] + dp[k + 1][j] + cost(i, j, k))
 
 | Pattern | Phase | Mastery Condition | Verified Date |
 |---|---|---|---|
-| **1D Linear DP** | Phase 1 | Can write top-down, bottom-up, and space-optimized O(1) without hesitation. | 🟡 In Progress (7/12) |
+| **1D Linear DP** | Phase 1 | Can write top-down, bottom-up, and space-optimized O(1) without hesitation. | 🟡 In Progress (8/12) |
 | **2D Grid DP** | Phase 2 | Can navigate grid boundaries, multi-choice constraints, and space-optimize to 1 row/variables. | 🟢 Completed (7/7) |
 | **Knapsack Variants** | Phase 3 | Identifies 0/1 vs unbounded knapsack and direction of inner loop iteration. | 🟢 Completed (11/11) |
 | **LCS & String DP** | Phase 4 | Can derive 2D table transitions and reconstruct optimal path. | 🟢 Completed (12/12) |
