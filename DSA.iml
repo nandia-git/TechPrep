@@ -64,6 +64,7 @@
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern01_1D_DP/Problem06_HouseRobberII" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern01_1D_DP/Problem07_DecodeWays" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern01_1D_DP/Problem08_WordBreak" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern01_1D_DP/Problem09_LongestIncreasingSubsequence" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern02_2D_Grid_DP/Problem01_NinjasTraining" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern02_2D_Grid_DP/Problem02_UniquePaths" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern02_2D_Grid_DP/Problem03_UniquePathsII" isTestSource="false" />
