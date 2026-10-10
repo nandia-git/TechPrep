@@ -15,11 +15,17 @@ This skill governs the end-to-end interactive coaching and curation workflow for
 ## The Three Operating Modes
 
 ### Mode 1: Interactive Challenge & Grilling Mode
-When the user requests an LLD challenge (e.g., `LLD NEXT`, `/lld`, "start LLD problem", or specifies an LLD topic):
+When the user requests an LLD challenge (e.g., `LLD NEXT`, `/lld`, "what next in systemdesign", "start LLD problem", or specifies an LLD topic):
 
-1. **Consult LLD Roadmap:** Read `c:\Study\DSA\LLD\ROADMAP.md` to identify the next unsolved challenge in sequence.
-2. **Present Challenge (90–120 Min Production Simulation):**
-   - **Problem Title & Tier:** (e.g., `Tier 3 (SDE-3 Production Bar): High-Throughput In-Memory Cache`)
+1. **Consult Curriculum & Tracker:** 
+   - Check `c:\Study\DSA\CURRICULUM_TRACKER.md` for active topic and pending spaced retrieval drills.
+   - If a spaced retrieval is due, prioritize that 10-minute retrieval challenge first.
+   - Cross-reference with `c:\Study\DSA\CURRICULUM_HLD_LLD.md` and `c:\Study\DSA\LLD\ROADMAP.md` for assigned concepts and resources.
+2. **Determine Current Step (Learn vs Attempt vs Build):**
+   - If starting a new topic, present curated ₹0 study resources (Concept & Coding, AlgoMaster, Refactoring.Guru) and wait for the user to signal readiness.
+   - If attempting, present the challenge from a blank page under time targets (45 min OO / 90–120 min Machine Coding).
+3. **Present Challenge (Production Simulation):**
+   - **Problem Title & Tier:** (e.g., `Sprint 1 Week 3: Multi-Floor Parking Lot & Vending Machine`)
    - **Problem Statement & Business Requirements:** Core use cases, inputs/outputs.
    - **SDE-3 Concurrency & Scale Constraints:**
      - Target throughput (e.g., 500k ops/sec).
@@ -106,4 +112,5 @@ Write self-contained, compilable Java code:
 2. Compile and run with the JBR JDK to verify `100% PASS`.
 3. Clean up compiled `.class` files (`Remove-Item .../*.class`).
 4. Update `c:\Study\DSA\LLD\ROADMAP.md` progress table with `[x]`, status badge, and clickable link.
-5. Prompt the user: *"Ready for the next LLD challenge? Type `LLD NEXT`."*
+5. Update `c:\Study\DSA\CURRICULUM_TRACKER.md`: mark week stage as completed, record solve badge, log hardest edge cases, and schedule a spaced retrieval drill 3–7 days out.
+6. Prompt the user: *"Ready for the next challenge or mutation drill? Type `what next in systemdesign` or `LLD NEXT`."*

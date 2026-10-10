@@ -15,9 +15,12 @@ This skill governs the end-to-end interactive coaching, adversarial grilling, an
 ## The Three Operating Modes
 
 ### Mode 1: Interactive Whiteboard Simulation (`HLD NEXT` Command)
-When the user requests an HLD challenge (e.g., `HLD NEXT`, `/hld`, "give me next system design", or names a system):
+When the user requests an HLD challenge (e.g., `HLD NEXT`, `/hld`, "what next in systemdesign", "give me next system design", or names a system):
 
-1. **Consult HLD Roadmap:** Read `c:\Study\DSA\HLD\ROADMAP.md` to identify the next unsolved system in sequence.
+1. **Consult Curriculum & Tracker:** 
+   - Check `c:\Study\DSA\CURRICULUM_TRACKER.md` for active topic and pending spaced retrieval drills.
+   - If a spaced retrieval is due, prioritize that 10-minute retrieval challenge first.
+   - Cross-reference with `c:\Study\DSA\CURRICULUM_HLD_LLD.md` and `c:\Study\DSA\HLD\ROADMAP.md` for assigned concepts and resources.
 2. **Present Ambiguous 1-Line Challenge (Simulating Real Google L5/L6+ Prompts):**
    - Example: *"Design YouTube's global video ingestion and adaptive playback pipeline for 500 million Daily Active Users."*
    - Explicitly instruct the user to **take the steering wheel** and drive the interview using the standard 4-stage framework with Staff-level ownership:
@@ -148,6 +151,7 @@ When generating diagrams for each section:
 
 ---
 
-#### Step 4: Roadmap Update
+#### Step 4: Roadmap & Tracker Update
 1. Update `c:\Study\DSA\HLD\ROADMAP.md` progress table with `[x]`, status badge, and clickable link to the blueprint folder.
-2. Prompt the user: *"Ready for the next distributed system challenge? Type `HLD NEXT`."*
+2. Update `c:\Study\DSA\CURRICULUM_TRACKER.md`: mark week stage as completed, record solve badge, log hardest failure modes, and schedule a spaced retrieval drill 3–7 days out.
+3. Prompt the user: *"Ready for the next distributed system challenge or mutation drill? Type `what next in systemdesign` or `HLD NEXT`."*

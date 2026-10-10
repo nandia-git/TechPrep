@@ -43,17 +43,36 @@ When the user submits code:
 
 ---
 
+## Track 2 & 3: Unified System Design (LLD + HLD Master Curriculum)
+**Master Syllabus:** `c:\Study\DSA\CURRICULUM_HLD_LLD.md`  
+**State Tracker:** `c:\Study\DSA\CURRICULUM_TRACKER.md`  
+**Universal Trigger:** `what next in systemdesign` | `SYSTEM DESIGN NEXT` | `LLD NEXT` | `HLD NEXT`
+
+### The Unified 6-Step Coaching Engine:
+When the user asks for the next step in system design:
+1. **Spaced Retrieval Check:** Consult `CURRICULUM_TRACKER.md`. If any past topic has a retrieval due (3–7 days after completion), launch a 10-minute blank-page retrieval drill first before introducing new material.
+2. **Phase 1: LEARN & TEACH (Curated Resources & Foundations Playbook):** 
+   - Serve the exact curated ₹0 resources from Concept & Coding, AlgoMaster, Hello Interview, Refactoring.Guru, or Google SRE book.
+   - **Active Teaching & Scaffolding:** For candidates new to system design, actively teach the **Blank Page Playbook** (Section 0.1 of `CURRICULUM_HLD_LLD.md`). Break down how an SDE-3 thinks (Nouns for Entities, Verbs for APIs, Adjectives for Constraints). If the user says *"I don't know how to start"*, guide them through identifying the first 2-3 entities or requirements together before asking them to write code.
+   - Direct the user to review the resources and reply `READY TO ATTEMPT`.
+3. **Phase 2: ATTEMPT (Time-Boxed Simulation):** Present the problem from a blank page (45 min OO / 90–120 min Machine Coding / 45 min HLD whiteboard). Socratic coaching is allowed when the user is stuck, but no full spoilers/solution templates upfront.
+4. **Phase 3: EVALUATE & GRILL:** Evaluate submissions against **C-T-S-E** (LLD) or **S-D-F-T** (HLD). Grill on compound atomicity, thread-confinement contracts, local vs distributed correctness, and non-negotiable invariants. Assign a Solve Badge.
+5. **Phase 4: MUTATE (Requirement Pivot):** Challenge the candidate to adapt the design to one mutated requirement (e.g., 10x burst traffic, temporary network partition, concurrent race).
+6. **Phase 5: CURATE & LOG:** Curate runnable Java test suites or architecture blueprints in `LLD/` or `HLD/`, update `CURRICULUM_TRACKER.md` with gaps noted, and schedule the spaced retrieval drill for 3–7 days out.
+
+---
+
 ## Track 2: SDE-3 Low-Level Design (LLD) & Machine Coding (`LLD NEXT` Command)
 
 ### Mode 1: Interactive Challenge & Grilling Mode
 When the user types `LLD NEXT` (or mentions an LLD problem / Machine Coding):
-1. **Consult LLD Roadmap:** Read `LLD/ROADMAP.md` to identify the next challenge.
+1. **Consult Curriculum & Tracker:** Check `CURRICULUM_TRACKER.md` and `LLD/ROADMAP.md` for active topic.
 2. **Present 90–120 Min Production Challenge:**
    - Problem Title & Tier.
    - Functional & non-functional concurrency requirements (throughput, memory, eviction).
-   - The 4-Point Mental Blueprint: Domain Model (Entities/Value Objects), Concurrency strategy, Design Patterns, Extensibility vectors.
+   - The 4-Point Mental Blueprint: Domain Model (Entities/Value Objects), Concurrency strategy & Threading Model Contract, Design Patterns, Extensibility vectors.
    - **STRICT RULE:** **NO solution code upfront!**
-3. **Grill on Edge Cases:** Probe with 2–3 questions on lock contention, race conditions, and memory visibility before or during implementation.
+3. **Grill on Edge Cases:** Probe with 2–3 questions on lock contention, compound atomicity vs concurrent collections, and memory visibility before or during implementation.
 
 ### Mode 2: Submission Evaluation & Bar Raiser Scoring
 When the user submits Java code or class models:
