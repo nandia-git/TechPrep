@@ -85,11 +85,11 @@ Write a standalone, self-contained Java class matching `<ProblemName>.java`:
 #### Step 5: IDE Configuration & Verification
 1. Automatically edit `C:\Study\DSA\DSA.iml` to add the new folder as a source folder:
    ```xml
-   <sourceFolder url="file://$MODULE_DIR$/<Topic>/<PatternFolder>/Problem<XX>_<ProblemName>" isTestSource="false" />
+   <sourceFolder url="file://$MODULE_DIR$/DSA/<Topic>/<PatternFolder>/Problem<XX>_<ProblemName>" isTestSource="false" />
    ```
 2. Compile and run with the JBR JDK to verify all tests pass (`100% PASS`).
 3. Clean up compiled `.class` files (`Remove-Item .../*.class`).
-4. Update `<Topic>/ROADMAP.md` progress table with `[x]`, status badge, RDCE score, and clickable link to the solution folder.
+4. Update `DSA/<Topic>/ROADMAP.md` progress table with `[x]`, status badge, RDCE score, and clickable link to the solution folder.
 5. Prompt the user: *"Ready for the next challenge? Type `NEXT`."*
 
 ---
@@ -100,11 +100,11 @@ Whenever the user submits a problem and solution from a different topic (e.g., G
    - Identify the primary `<Topic>` (e.g., `Graphs`, `DynamicProgramming`, `Trees`, `MonotonicStack`, `Heaps`, `Intervals`).
    - Classify the algorithmic subtopic into a standardized pattern folder: `<PatternFolder>` (e.g., `Pattern01_BFS_DFS`, `Pattern02_TopologicalSort`, `Pattern01_1D_DP`, `Pattern02_2D_Grid_DP`, etc.).
 2. **Auto-Assign Folder & Problem Number:**
-   - Target directory: `C:\Study\DSA\<Topic>\<PatternFolder>\Problem<XX>_<ProblemName>\`
+   - Target directory: `C:\Study\DSA\DSA\<Topic>\<PatternFolder>\Problem<XX>_<ProblemName>\`
    - Automatically increment `<XX>` based on existing problem directories in that pattern folder (starts at `Problem01`).
 3. **Execute Full 5-Step Curation Pipeline:**
    - **Step 1:** R-D-C-E Rubric grading & badge assignment (🟢/🟡/🟠/🔴).
    - **Step 2:** Comprehensive `.md` notes tailored to the topic's mental models (e.g., state transitions, base cases, DAG invariants, visited sets).
    - **Step 3:** Standalone, runnable Java test suite (`.java`) with user code, canonical code, visual tracer, and 10–15 unit tests.
    - **Step 4:** Register new `<sourceFolder>` in `C:\Study\DSA\DSA.iml`.
-   - **Step 5:** Compile & run with JBR JDK (`100% PASS`), clean up `.class` files, and initialize or update `C:\Study\DSA\<Topic>\ROADMAP.md`.
+   - **Step 5:** Compile & run with JBR JDK (`100% PASS`), clean up `.class` files, and initialize or update `C:\Study\DSA\DSA\<Topic>\ROADMAP.md`.

@@ -4,107 +4,107 @@
     <exclude-output />
     <content url="file://$MODULE_DIR$">
       <!-- Pattern 01: Exact Search -->
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem01_BinarySearch" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem02_SearchInsertPosition" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem03_SqrtX" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem04_ValidPerfectSquare" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem05_FindSmallestLetterGreaterThanTarget" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem06_ArrangingCoins" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem07_GuessNumberHigherOrLower" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem08_MissingNumber" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem09_IntersectionOfTwoArrays" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem10_IntersectionOfTwoArraysII" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem11_FairCandySwap" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem12_CheckIfNAndItsDoubleExist" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern01_ExactSearch/Problem13_MinimumCommonValue" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern01_ExactSearch/Problem01_BinarySearch" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern01_ExactSearch/Problem02_SearchInsertPosition" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern01_ExactSearch/Problem03_SqrtX" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern01_ExactSearch/Problem04_ValidPerfectSquare" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern01_ExactSearch/Problem05_FindSmallestLetterGreaterThanTarget" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern01_ExactSearch/Problem06_ArrangingCoins" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern01_ExactSearch/Problem07_GuessNumberHigherOrLower" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern01_ExactSearch/Problem08_MissingNumber" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern01_ExactSearch/Problem09_IntersectionOfTwoArrays" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern01_ExactSearch/Problem10_IntersectionOfTwoArraysII" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern01_ExactSearch/Problem11_FairCandySwap" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern01_ExactSearch/Problem12_CheckIfNAndItsDoubleExist" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern01_ExactSearch/Problem13_MinimumCommonValue" isTestSource="false" />
 
       <!-- Pattern 02: Boundary Search -->
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem01_FirstBadVersion" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem02_FindTheDistanceValueBetweenTwoArrays" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem03_KthMissingPositiveNumber" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem04_FindTargetIndicesAfterSortingArray" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem05_LongestSubsequenceWithLimitedSum" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem06_MaximumCountOfPositiveIntegerAndNegativeInteger" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem07_CountPairsWhoseSumIsLessThanTarget" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem08_FindFirstAndLastPositionOfElement" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem09_FindRightInterval" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem10_Heaters" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem11_HIndexII" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem12_FindKClosestElements" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern02_BoundarySearch/Problem13_TwoSumIIInputArrayIsSorted" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern02_BoundarySearch/Problem01_FirstBadVersion" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern02_BoundarySearch/Problem02_FindTheDistanceValueBetweenTwoArrays" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern02_BoundarySearch/Problem03_KthMissingPositiveNumber" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern02_BoundarySearch/Problem04_FindTargetIndicesAfterSortingArray" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern02_BoundarySearch/Problem05_LongestSubsequenceWithLimitedSum" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern02_BoundarySearch/Problem06_MaximumCountOfPositiveIntegerAndNegativeInteger" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern02_BoundarySearch/Problem07_CountPairsWhoseSumIsLessThanTarget" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern02_BoundarySearch/Problem08_FindFirstAndLastPositionOfElement" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern02_BoundarySearch/Problem09_FindRightInterval" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern02_BoundarySearch/Problem10_Heaters" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern02_BoundarySearch/Problem11_HIndexII" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern02_BoundarySearch/Problem12_FindKClosestElements" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern02_BoundarySearch/Problem13_TwoSumIIInputArrayIsSorted" isTestSource="false" />
 
       <!-- Pattern 03: Rotated Sorted Array -->
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern03_RotatedSortedArray/Problem15_SearchInRotatedSortedArray" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern03_RotatedSortedArray/Problem16_FindMinimumInRotatedSortedArray" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern03_RotatedSortedArray/Problem17_SearchInRotatedSortedArrayII" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern03_RotatedSortedArray/Problem18_FindMinimumInRotatedSortedArrayII" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern03_RotatedSortedArray/Problem19_SingleElementInASortedArray" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern03_RotatedSortedArray/Problem20_FindRotationCountInRotatedSortedArray" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern03_RotatedSortedArray/Problem15_SearchInRotatedSortedArray" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern03_RotatedSortedArray/Problem16_FindMinimumInRotatedSortedArray" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern03_RotatedSortedArray/Problem17_SearchInRotatedSortedArrayII" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern03_RotatedSortedArray/Problem18_FindMinimumInRotatedSortedArrayII" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern03_RotatedSortedArray/Problem19_SingleElementInASortedArray" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern03_RotatedSortedArray/Problem20_FindRotationCountInRotatedSortedArray" isTestSource="false" />
 
       <!-- Pattern 04: Peak & Mountain -->
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern04_PeakAndMountain/Problem21_FindPeakElement" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern04_PeakAndMountain/Problem22_PeakIndexInAMountainArray" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern04_PeakAndMountain/Problem23_FindInMountainArray" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern04_PeakAndMountain/Problem24_MaximumValueAtAGivenIndexInABoundedArray" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern04_PeakAndMountain/Problem21_FindPeakElement" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern04_PeakAndMountain/Problem22_PeakIndexInAMountainArray" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern04_PeakAndMountain/Problem23_FindInMountainArray" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern04_PeakAndMountain/Problem24_MaximumValueAtAGivenIndexInABoundedArray" isTestSource="false" />
 
       <!-- Pattern 05: Answer Space -->
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern05_AnswerSpace/Problem01_SpecialArrayWithXElementsGreaterThanOrEqualX" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern05_AnswerSpace/Problem25_KokoEatingBananas" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern05_AnswerSpace/Problem01_SpecialArrayWithXElementsGreaterThanOrEqualX" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern05_AnswerSpace/Problem25_KokoEatingBananas" isTestSource="false" />
 
       <!-- Pattern 07: Matrix 2D -->
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern07_Matrix2D/Problem01_TheKWeakestRowsInAMatrix" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern07_Matrix2D/Problem02_CountNegativeNumbersInASortedMatrix" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern07_Matrix2D/Problem01_TheKWeakestRowsInAMatrix" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern07_Matrix2D/Problem02_CountNegativeNumbersInASortedMatrix" isTestSource="false" />
 
       <!-- Dynamic Programming -->
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern01_1D_DP/Problem01_ClimbingStairs" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern01_1D_DP/Problem02_FrogJump" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern01_1D_DP/Problem03_FrogJumpWithKJumps" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern01_1D_DP/Problem04_MinCostClimbingStairs" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern01_1D_DP/Problem05_HouseRobber" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern01_1D_DP/Problem06_HouseRobberII" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern01_1D_DP/Problem07_DecodeWays" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern01_1D_DP/Problem08_WordBreak" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern01_1D_DP/Problem09_LongestIncreasingSubsequence" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern02_2D_Grid_DP/Problem01_NinjasTraining" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern02_2D_Grid_DP/Problem02_UniquePaths" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern02_2D_Grid_DP/Problem03_UniquePathsII" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern02_2D_Grid_DP/Problem04_MinimumPathSum" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern02_2D_Grid_DP/Problem05_Triangle" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern02_2D_Grid_DP/Problem06_MinimumFallingPathSum" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern02_2D_Grid_DP/Problem07_CherryPickupII" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem01_SubsetSumEqualToTarget" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem02_PartitionEqualSubsetSum" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem03_PartitionSetWithMinimumDifference" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem04_CountSubsetsWithSumK" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem05_CountPartitionsWithGivenDifference" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem06_Knapsack01" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem07_TargetSum" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem08_CoinChange" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem09_CoinChangeII" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem10_UnboundedKnapsack" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem11_RodCutting" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern01_1D_DP/Problem01_ClimbingStairs" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern01_1D_DP/Problem02_FrogJump" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern01_1D_DP/Problem03_FrogJumpWithKJumps" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern01_1D_DP/Problem04_MinCostClimbingStairs" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern01_1D_DP/Problem05_HouseRobber" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern01_1D_DP/Problem06_HouseRobberII" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern01_1D_DP/Problem07_DecodeWays" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern01_1D_DP/Problem08_WordBreak" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern01_1D_DP/Problem09_LongestIncreasingSubsequence" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern02_2D_Grid_DP/Problem01_NinjasTraining" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern02_2D_Grid_DP/Problem02_UniquePaths" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern02_2D_Grid_DP/Problem03_UniquePathsII" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern02_2D_Grid_DP/Problem04_MinimumPathSum" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern02_2D_Grid_DP/Problem05_Triangle" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern02_2D_Grid_DP/Problem06_MinimumFallingPathSum" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern02_2D_Grid_DP/Problem07_CherryPickupII" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem01_SubsetSumEqualToTarget" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem02_PartitionEqualSubsetSum" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem03_PartitionSetWithMinimumDifference" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem04_CountSubsetsWithSumK" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem05_CountPartitionsWithGivenDifference" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem06_Knapsack01" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem07_TargetSum" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem08_CoinChange" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem09_CoinChangeII" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem10_UnboundedKnapsack" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern03_Knapsack_Subsets/Problem11_RodCutting" isTestSource="false" />
 
       <!-- Pattern 04: DP on Strings -->
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern04_DP_on_Strings/Problem00_Subsets" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern04_DP_on_Strings/Problem01_LongestCommonSubsequence" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern04_DP_on_Strings/Problem02_PrintLongestCommonSubsequence" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern04_DP_on_Strings/Problem03_LongestCommonSubstring" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern04_DP_on_Strings/Problem04_LongestPalindromicSubsequence" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern04_DP_on_Strings/Problem05_MinimumInsertionStepsToMakeAStringPalindrome" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern04_DP_on_Strings/Problem06_DeleteOperationForTwoStrings" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern04_DP_on_Strings/Problem07_ShortestCommonSupersequence" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern04_DP_on_Strings/Problem08_DistinctSubsequences" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern04_DP_on_Strings/Problem09_EditDistance" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern04_DP_on_Strings/Problem10_WildcardMatching" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern04_DP_on_Strings/Problem11_CountPalindromicSubsequences" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem00_Subsets" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem01_LongestCommonSubsequence" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem02_PrintLongestCommonSubsequence" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem03_LongestCommonSubstring" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem04_LongestPalindromicSubsequence" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem05_MinimumInsertionStepsToMakeAStringPalindrome" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem06_DeleteOperationForTwoStrings" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem07_ShortestCommonSupersequence" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem08_DistinctSubsequences" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem09_EditDistance" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem10_WildcardMatching" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern04_DP_on_Strings/Problem11_CountPalindromicSubsequences" isTestSource="false" />
 
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern05_DP_on_Stocks/Problem01_BestTimeToBuyAndSellStock" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern05_DP_on_Stocks/Problem02_BestTimeToBuyAndSellStockII" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern05_DP_on_Stocks/Problem03_BestTimeToBuyAndSellStockIII" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern05_DP_on_Stocks/Problem04_BestTimeToBuyAndSellStockIV" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern05_DP_on_Stocks/Problem05_BestTimeToBuyAndSellStockWithCooldown" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/DynamicProgramming/Pattern05_DP_on_Stocks/Problem06_BestTimeToBuyAndSellStockWithTransactionFee" isTestSource="false" />
-      <sourceFolder url="file://$MODULE_DIR$/BinarySearch/Pattern09_HardVariants/Problem01_PartitionArrayIntoTwoArraysToMinimizeSumDifference" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern05_DP_on_Stocks/Problem01_BestTimeToBuyAndSellStock" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern05_DP_on_Stocks/Problem02_BestTimeToBuyAndSellStockII" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern05_DP_on_Stocks/Problem03_BestTimeToBuyAndSellStockIII" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern05_DP_on_Stocks/Problem04_BestTimeToBuyAndSellStockIV" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern05_DP_on_Stocks/Problem05_BestTimeToBuyAndSellStockWithCooldown" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern05_DP_on_Stocks/Problem06_BestTimeToBuyAndSellStockWithTransactionFee" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern09_HardVariants/Problem01_PartitionArrayIntoTwoArraysToMinimizeSumDifference" isTestSource="false" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
