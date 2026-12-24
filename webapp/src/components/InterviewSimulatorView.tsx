@@ -48,44 +48,114 @@ const MODES: Record<
   },
 };
 
+const DRAFT_KEY = 'sde3_academy_sim_draft_v1';
+
+interface SimulatorDraft {
+  mode: Mode;
+  secondsLeft: number;
+  running: boolean;
+  savedAtMs: number;
+  promptTitle: string;
+  verbs: string;
+  nouns: string;
+  adjectives: string;
+  invariants: string;
+  rubricType: 'HLD' | 'LLD';
+  scores: Record<string, number>;
+}
+
+function defaultScoresFor(type: 'HLD' | 'LLD'): Record<string, number> {
+  return type === 'HLD' ? { S: 3, D: 3, F: 3, T: 3 } : { C: 3, T: 3, S: 3, E: 3 };
+}
+
+function loadDraft(): SimulatorDraft | null {
+  try {
+    const raw = sessionStorage.getItem(DRAFT_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<SimulatorDraft>;
+    const mode: Mode = parsed.mode && MODES[parsed.mode] ? parsed.mode : 'hld45';
+    const rubricType: 'HLD' | 'LLD' = parsed.rubricType === 'LLD' ? 'LLD' : 'HLD';
+    let secondsLeft = typeof parsed.secondsLeft === 'number' ? parsed.secondsLeft : MODES[mode].totalSeconds;
+    const running = Boolean(parsed.running);
+    if (running && typeof parsed.savedAtMs === 'number') {
+      const elapsedSec = Math.max(0, Math.floor((Date.now() - parsed.savedAtMs) / 1000));
+      secondsLeft = Math.max(0, secondsLeft - elapsedSec);
+    }
+    return {
+      mode,
+      secondsLeft,
+      running: running && secondsLeft > 0,
+      savedAtMs: Date.now(),
+      promptTitle: parsed.promptTitle ?? '',
+      verbs: parsed.verbs ?? '',
+      nouns: parsed.nouns ?? '',
+      adjectives: parsed.adjectives ?? '',
+      invariants: parsed.invariants ?? '',
+      rubricType,
+      scores: parsed.scores && Object.keys(parsed.scores).length > 0 ? parsed.scores : defaultScoresFor(rubricType),
+    };
+  } catch {
+    return null;
+  }
+}
+
 export const InterviewSimulatorView: React.FC<InterviewSimulatorViewProps> = ({
   onSaveRubric,
   savedRubrics,
 }) => {
-  const [mode, setMode] = useState<Mode>('hld45');
-  const [secondsLeft, setSecondsLeft] = useState(MODES.hld45.totalSeconds);
-  const [running, setRunning] = useState(false);
+  const [initialDraft] = useState<SimulatorDraft | null>(loadDraft);
+  const [mode, setMode] = useState<Mode>(initialDraft?.mode ?? 'hld45');
+  const [secondsLeft, setSecondsLeft] = useState(initialDraft?.secondsLeft ?? MODES.hld45.totalSeconds);
+  const [running, setRunning] = useState(initialDraft?.running ?? false);
 
   // Blank-page canvas state
-  const [promptTitle, setPromptTitle] = useState('');
-  const [verbs, setVerbs] = useState('');
-  const [nouns, setNouns] = useState('');
-  const [adjectives, setAdjectives] = useState('');
-  const [invariants, setInvariants] = useState('');
+  const [promptTitle, setPromptTitle] = useState(initialDraft?.promptTitle ?? '');
+  const [verbs, setVerbs] = useState(initialDraft?.verbs ?? '');
+  const [nouns, setNouns] = useState(initialDraft?.nouns ?? '');
+  const [adjectives, setAdjectives] = useState(initialDraft?.adjectives ?? '');
+  const [invariants, setInvariants] = useState(initialDraft?.invariants ?? '');
 
   // Rubric state (1-4 scale)
-  const [rubricType, setRubricType] = useState<'HLD' | 'LLD'>('HLD');
-  const [scores, setScores] = useState<Record<string, number>>({
-    S: 3,
-    D: 3,
-    F: 3,
-    T: 3,
-  });
+  const [rubricType, setRubricType] = useState<'HLD' | 'LLD'>(initialDraft?.rubricType ?? 'HLD');
+  const [scores, setScores] = useState<Record<string, number>>(
+    initialDraft?.scores ?? defaultScoresFor('HLD')
+  );
   const [savedToast, setSavedToast] = useState(false);
 
-  useEffect(() => {
+  const handleModeChange = (nextMode: Mode) => {
+    setMode(nextMode);
     setRunning(false);
-    setSecondsLeft(MODES[mode].totalSeconds);
-    setRubricType(mode === 'hld45' ? 'HLD' : 'LLD');
-  }, [mode]);
+    setSecondsLeft(MODES[nextMode].totalSeconds);
+    const nextRubric: 'HLD' | 'LLD' = nextMode === 'hld45' ? 'HLD' : 'LLD';
+    setRubricType(nextRubric);
+    setScores(defaultScoresFor(nextRubric));
+  };
+
+  const handleRubricTypeChange = (nextType: 'HLD' | 'LLD') => {
+    setRubricType(nextType);
+    setScores(defaultScoresFor(nextType));
+  };
 
   useEffect(() => {
-    if (rubricType === 'HLD') {
-      setScores({ S: 3, D: 3, F: 3, T: 3 });
-    } else {
-      setScores({ C: 3, T: 3, S: 3, E: 3 });
+    try {
+      const draft: SimulatorDraft = {
+        mode,
+        secondsLeft,
+        running,
+        savedAtMs: Date.now(),
+        promptTitle,
+        verbs,
+        nouns,
+        adjectives,
+        invariants,
+        rubricType,
+        scores,
+      };
+      sessionStorage.setItem(DRAFT_KEY, JSON.stringify(draft));
+    } catch {
+      // ignore storage errors
     }
-  }, [rubricType]);
+  }, [mode, secondsLeft, running, promptTitle, verbs, nouns, adjectives, invariants, rubricType, scores]);
 
   useEffect(() => {
     if (!running) return;
@@ -156,7 +226,7 @@ export const InterviewSimulatorView: React.FC<InterviewSimulatorViewProps> = ({
             {(Object.keys(MODES) as Mode[]).map((mKey) => (
               <button
                 key={mKey}
-                onClick={() => setMode(mKey)}
+                onClick={() => handleModeChange(mKey)}
                 className={`px-3.5 py-2 rounded-lg text-xs font-semibold border transition ${
                   mode === mKey
                     ? 'bg-indigo-600 text-white border-indigo-600'
@@ -272,7 +342,7 @@ export const InterviewSimulatorView: React.FC<InterviewSimulatorViewProps> = ({
           </div>
           <div className="flex items-center gap-2">
             <button
-              onClick={() => setRubricType('HLD')}
+              onClick={() => handleRubricTypeChange('HLD')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${
                 rubricType === 'HLD' ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
               }`}
@@ -280,7 +350,7 @@ export const InterviewSimulatorView: React.FC<InterviewSimulatorViewProps> = ({
               HLD (S-D-F-T)
             </button>
             <button
-              onClick={() => setRubricType('LLD')}
+              onClick={() => handleRubricTypeChange('LLD')}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold ${
                 rubricType === 'LLD' ? 'bg-indigo-600 text-white' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300'
               }`}
