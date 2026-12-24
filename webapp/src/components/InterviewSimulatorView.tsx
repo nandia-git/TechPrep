@@ -128,11 +128,14 @@ export const InterviewSimulatorView: React.FC<InterviewSimulatorViewProps> = ({
     setRunning(false);
     setSecondsLeft(MODES[nextMode].totalSeconds);
     const nextRubric: 'HLD' | 'LLD' = nextMode === 'hld45' ? 'HLD' : 'LLD';
-    setRubricType(nextRubric);
-    setScores(defaultScoresFor(nextRubric));
+    if (nextRubric !== rubricType) {
+      setRubricType(nextRubric);
+      setScores(defaultScoresFor(nextRubric));
+    }
   };
 
   const handleRubricTypeChange = (nextType: 'HLD' | 'LLD') => {
+    if (nextType === rubricType) return;
     setRubricType(nextType);
     setScores(defaultScoresFor(nextType));
   };
