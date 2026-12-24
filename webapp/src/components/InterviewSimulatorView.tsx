@@ -123,6 +123,7 @@ export const InterviewSimulatorView: React.FC<InterviewSimulatorViewProps> = ({
   const [savedToast, setSavedToast] = useState(false);
 
   const handleModeChange = (nextMode: Mode) => {
+    if (nextMode === mode) return;
     setMode(nextMode);
     setRunning(false);
     setSecondsLeft(MODES[nextMode].totalSeconds);
