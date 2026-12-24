@@ -12,18 +12,28 @@ const defaultProgress: UserProgress = {
   rubricScores: {},
 };
 
-export function useProgress() {
-  const [progress, setProgress] = useState<UserProgress>(() => {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        return { ...defaultProgress, ...JSON.parse(raw) };
-      }
-    } catch {
-      // ignore storage errors
+function readStoredProgress(): UserProgress {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      return { ...defaultProgress, ...JSON.parse(raw) };
     }
-    return defaultProgress;
-  });
+  } catch {
+    // ignore storage errors
+  }
+  return defaultProgress;
+}
+
+function writeStoredProgress(next: UserProgress) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export function useProgress() {
+  const [progress, setProgress] = useState<UserProgress>(readStoredProgress);
 
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     try {
@@ -35,12 +45,16 @@ export function useProgress() {
   });
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
-    } catch {
-      // ignore
-    }
-  }, [progress]);
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === STORAGE_KEY) {
+        setProgress(readStoredProgress());
+      } else if (e.key === THEME_KEY && e.newValue) {
+        setDarkMode(e.newValue === 'dark');
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
 
   useEffect(() => {
     const root = document.documentElement;
@@ -56,58 +70,84 @@ export function useProgress() {
     }
   }, [darkMode]);
 
-  const toggleComplete = useCallback((lessonId: string) => {
+  const mutateProgress = useCallback((updater: (latest: UserProgress) => UserProgress) => {
     setProgress((prev) => {
-      const next = { ...prev.completedLessons };
-      if (next[lessonId]) {
-        delete next[lessonId];
-      } else {
-        next[lessonId] = new Date().toISOString();
-      }
-      return { ...prev, completedLessons: next };
+      const latest = readStoredProgress();
+      const base = latest === defaultProgress ? prev : latest;
+      const next = updater(base);
+      writeStoredProgress(next);
+      return next;
     });
   }, []);
 
-  const recordQuizScore = useCallback((lessonId: string, score: number, total: number) => {
-    setProgress((prev) => ({
-      ...prev,
-      quizScores: {
-        ...prev.quizScores,
-        [lessonId]: { score, total },
-      },
-    }));
-  }, []);
+  const toggleComplete = useCallback(
+    (lessonId: string) => {
+      mutateProgress((prev) => {
+        const next = { ...prev.completedLessons };
+        if (next[lessonId]) {
+          delete next[lessonId];
+        } else {
+          next[lessonId] = new Date().toISOString();
+        }
+        return { ...prev, completedLessons: next };
+      });
+    },
+    [mutateProgress]
+  );
 
-  const toggleBookmark = useCallback((lessonId: string) => {
-    setProgress((prev) => {
-      const exists = prev.bookmarks.includes(lessonId);
-      return {
+  const recordQuizScore = useCallback(
+    (lessonId: string, score: number, total: number) => {
+      mutateProgress((prev) => ({
         ...prev,
-        bookmarks: exists
-          ? prev.bookmarks.filter((id) => id !== lessonId)
-          : [...prev.bookmarks, lessonId],
-      };
-    });
-  }, []);
+        quizScores: {
+          ...prev.quizScores,
+          [lessonId]: { score, total },
+        },
+      }));
+    },
+    [mutateProgress]
+  );
 
-  const updateNote = useCallback((lessonId: string, text: string) => {
-    setProgress((prev) => ({
-      ...prev,
-      notes: { ...prev.notes, [lessonId]: text },
-    }));
-  }, []);
+  const toggleBookmark = useCallback(
+    (lessonId: string) => {
+      mutateProgress((prev) => {
+        const exists = prev.bookmarks.includes(lessonId);
+        return {
+          ...prev,
+          bookmarks: exists
+            ? prev.bookmarks.filter((id) => id !== lessonId)
+            : [...prev.bookmarks, lessonId],
+        };
+      });
+    },
+    [mutateProgress]
+  );
 
-  const saveRubricScore = useCallback((key: string, scores: Record<string, number>) => {
-    setProgress((prev) => ({
-      ...prev,
-      rubricScores: {
-        ...prev.rubricScores,
-        [key]: { scores, updatedAt: new Date().toISOString() },
-      },
-    }));
-  }, []);
+  const updateNote = useCallback(
+    (lessonId: string, text: string) => {
+      mutateProgress((prev) => ({
+        ...prev,
+        notes: { ...prev.notes, [lessonId]: text },
+      }));
+    },
+    [mutateProgress]
+  );
+
+  const saveRubricScore = useCallback(
+    (key: string, scores: Record<string, number>) => {
+      mutateProgress((prev) => ({
+        ...prev,
+        rubricScores: {
+          ...prev.rubricScores,
+          [key]: { scores, updatedAt: new Date().toISOString() },
+        },
+      }));
+    },
+    [mutateProgress]
+  );
 
   const resetProgress = useCallback(() => {
+    writeStoredProgress(defaultProgress);
     setProgress(defaultProgress);
   }, []);
 
