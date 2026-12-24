@@ -53,48 +53,62 @@ class MiniKafkaBroker {
     }
 }
 
-// Resilience4j-style Lock-Free Circuit Breaker (CLOSED -> OPEN -> HALF_OPEN)
+// Resilience4j-style Lock-Free Circuit Breaker with atomic Snapshot CAS & HALF_OPEN probe timeout!
 class CircuitBreaker {
     enum State { CLOSED, OPEN, HALF_OPEN }
 
+    private record Snapshot(State state, int consecutiveFailures, long stateChangedAtMs) {}
+
     private final int failureThreshold;
     private final long openCooldownMs;
-    private final AtomicReference<State> state = new AtomicReference<>(State.CLOSED);
-    private final AtomicInteger consecutiveFailures = new AtomicInteger(0);
-    private volatile long openedAtMs = 0;
+    private final long halfOpenProbeTimeoutMs;
+    private final AtomicReference<Snapshot> ref = new AtomicReference<>(new Snapshot(State.CLOSED, 0, 0L));
 
-    CircuitBreaker(int failureThreshold, long openCooldownMs) {
+    CircuitBreaker(int failureThreshold, long openCooldownMs, long halfOpenProbeTimeoutMs) {
         this.failureThreshold = failureThreshold;
         this.openCooldownMs = openCooldownMs;
+        this.halfOpenProbeTimeoutMs = halfOpenProbeTimeoutMs;
     }
 
     public boolean allowCall(long nowMs) {
-        State cur = state.get();
-        if (cur == State.CLOSED) return true;
-        if (cur == State.OPEN && (nowMs - openedAtMs) >= openCooldownMs) {
-            return state.compareAndSet(State.OPEN, State.HALF_OPEN); // Exactly 1 probe request allowed!
+        while (true) {
+            Snapshot cur = ref.get();
+            if (cur.state() == State.CLOSED) return true;
+            if (cur.state() == State.OPEN) {
+                if ((nowMs - cur.stateChangedAtMs()) < openCooldownMs) return false;
+                // Exactly ONE thread wins CAS OPEN -> HALF_OPEN!
+                if (ref.compareAndSet(cur, new Snapshot(State.HALF_OPEN, cur.consecutiveFailures(), nowMs))) {
+                    return true;
+                }
+            } else { // HALF_OPEN: prevent permanent deadlock if previous probe crashed/timed out!
+                if ((nowMs - cur.stateChangedAtMs()) < halfOpenProbeTimeoutMs) return false;
+                if (ref.compareAndSet(cur, new Snapshot(State.HALF_OPEN, cur.consecutiveFailures(), nowMs))) {
+                    return true;
+                }
+            }
         }
-        return false;
     }
 
-    public void recordSuccess() {
-        consecutiveFailures.set(0);
-        state.set(State.CLOSED);
+    public void recordSuccess(long nowMs) {
+        ref.set(new Snapshot(State.CLOSED, 0, nowMs));
     }
 
     public void recordFailure(long nowMs) {
-        if (consecutiveFailures.incrementAndGet() >= failureThreshold || state.get() == State.HALF_OPEN) {
-            openedAtMs = nowMs;
-            state.set(State.OPEN);
-        }
+        ref.updateAndGet(cur -> {
+            int nextFails = cur.consecutiveFailures() + 1;
+            if (cur.state() == State.HALF_OPEN || nextFails >= failureThreshold) {
+                return new Snapshot(State.OPEN, nextFails, nowMs);
+            }
+            return new Snapshot(State.CLOSED, nextFails, cur.stateChangedAtMs());
+        });
     }
 
-    public State currentState() { return state.get(); }
+    public State currentState() { return ref.get().state(); }
 }
 
 public class MiniKafkaCircuitBreakerDemo {
-    public static void main(String[] args) {
-        // 1. Mini-Kafka test
+    public static void main(String[] args) throws InterruptedException {
+        // 1. Mini-Kafka test + 16-thread concurrent producer test
         MiniKafkaBroker kafka = new MiniKafkaBroker();
         kafka.createTopic("orders", 4);
         int p1 = kafka.publish("orders", "order-42", "CREATED");
@@ -110,20 +124,47 @@ public class MiniKafkaCircuitBreakerDemo {
             throw new AssertionError("Committed offset not respected!");
         }
 
-        // 2. Circuit Breaker test
-        CircuitBreaker cb = new CircuitBreaker(2, 1000);
+        // 2. Circuit Breaker test: 32 threads race for single HALF_OPEN probe + crashed probe timeout recovery!
+        CircuitBreaker cb = new CircuitBreaker(2, 1000, 5000);
         cb.recordFailure(100);
         cb.recordFailure(200);
         if (cb.currentState() != CircuitBreaker.State.OPEN || cb.allowCall(500)) {
             throw new AssertionError("Circuit should be OPEN and fast-failing!");
         }
-        if (!cb.allowCall(1300) || cb.currentState() != CircuitBreaker.State.HALF_OPEN) {
-            throw new AssertionError("Expected single HALF_OPEN probe after cooldown!");
+
+        ExecutorService pool = Executors.newFixedThreadPool(32);
+        CountDownLatch ready = new CountDownLatch(32);
+        CountDownLatch start = new CountDownLatch(1);
+        CountDownLatch done = new CountDownLatch(32);
+        AtomicInteger probeWinners = new AtomicInteger(0);
+        for (int i = 0; i < 32; i++) {
+            pool.submit(() -> {
+                ready.countDown();
+                try {
+                    start.await();
+                    if (cb.allowCall(1300)) probeWinners.incrementAndGet();
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                } finally {
+                    done.countDown();
+                }
+            });
         }
-        cb.recordSuccess();
+        ready.await();
+        start.countDown();
+        done.await();
+        pool.shutdown();
+
+        if (probeWinners.get() != 1 || cb.currentState() != CircuitBreaker.State.HALF_OPEN) {
+            throw new AssertionError("Expected exactly 1 HALF_OPEN probe winner, got " + probeWinners.get());
+        }
+        // Simulate hung probe that never called recordSuccess/recordFailure -> after probeTimeoutMs (5000ms), new probe allowed!
+        if (cb.allowCall(3000)) throw new AssertionError("Should still block before probe timeout");
+        if (!cb.allowCall(6500)) throw new AssertionError("Hung HALF_OPEN probe must expire after probeTimeoutMs!");
+        cb.recordSuccess(6600);
         if (cb.currentState() != CircuitBreaker.State.CLOSED) {
             throw new AssertionError("Circuit should recover to CLOSED on probe success!");
         }
-        System.out.println("PASS [MiniKafkaCircuitBreakerDemo]: Partition ordering + offset commit + CircuitBreaker CLOSED/OPEN/HALF_OPEN verified.");
+        System.out.println("PASS [MiniKafkaCircuitBreakerDemo]: Partition ordering + 32-thread single-probe CAS + hung-probe timeout recovery verified.");
     }
 }

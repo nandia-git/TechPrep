@@ -128,7 +128,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
     { key: 'walkthrough', label: 'Walkthrough', icon: <BookOpen className="w-4 h-4" />, count: lesson.steps.length },
     { key: 'diagrams', label: 'Diagrams', icon: <GitBranch className="w-4 h-4" />, count: lesson.diagrams.length },
     { key: 'ladder', label: 'L4 / L5 / L6+', icon: <Layers className="w-4 h-4" /> },
-    { key: 'lab', label: 'Hands-On Lab', icon: <Terminal className="w-4 h-4" />, count: lesson.handsOnLab.files.length },
+    { key: 'lab', label: 'Hands-On Lab', icon: <Terminal className="w-4 h-4" />, count: lesson.handsOnLab.files.length > 0 ? lesson.handsOnLab.files.length : undefined },
     { key: 'quiz', label: 'Quiz', icon: <HelpCircle className="w-4 h-4" />, count: lesson.quiz.length },
     { key: 'pushback', label: 'Pushback Drill', icon: <Flame className="w-4 h-4" />, count: lesson.pushbacks.length },
   ];

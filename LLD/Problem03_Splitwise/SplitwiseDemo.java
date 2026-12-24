@@ -41,10 +41,38 @@ class ExactSplitStrategy implements SplitStrategy {
     }
 }
 
+class PercentSplitStrategy implements SplitStrategy {
+    @Override
+    public Map<String, Long> computeShares(long totalPaise, List<SplitInput> inputs) {
+        long bpsSum = 0;
+        for (SplitInput in : inputs) {
+            if (in.value() < 0) throw new IllegalArgumentException("Negative percentage bps");
+            bpsSum += in.value();
+        }
+        if (bpsSum != 10_000L) {
+            throw new IllegalArgumentException("Percent basis points must sum to 10000 (100.00%), got " + bpsSum);
+        }
+        Map<String, Long> shares = new LinkedHashMap<>();
+        long allocated = 0;
+        for (SplitInput in : inputs) {
+            long share = (totalPaise * in.value()) / 10_000L;
+            shares.merge(in.userId(), share, Long::sum);
+            allocated += share;
+        }
+        // Distribute any integer-division remainder paise deterministically so sum == totalPaise strictly!
+        long rem = totalPaise - allocated;
+        for (int i = 0; i < inputs.size() && rem > 0; i++, rem--) {
+            shares.merge(inputs.get(i).userId(), 1L, Long::sum);
+        }
+        return shares;
+    }
+}
+
 class SplitwiseService {
     private final Map<SplitType, SplitStrategy> strategies = Map.of(
         SplitType.EQUAL, new EqualSplitStrategy(),
-        SplitType.EXACT, new ExactSplitStrategy()
+        SplitType.EXACT, new ExactSplitStrategy(),
+        SplitType.PERCENT, new PercentSplitStrategy()
     );
     // netBalance > 0 means user is OWED money; < 0 means user OWES money
     private final Map<String, Long> netBalances = new HashMap<>();
@@ -98,6 +126,15 @@ public class SplitwiseDemo {
         if (plan.size() > 2 || totalSettled != 73_33L) {
             throw new AssertionError("Unexpected settlement plan: " + plan);
         }
-        System.out.println("PASS [SplitwiseDemo]: Zero-paise-loss split + simplified debts -> " + plan);
+        // Verify PERCENT strategy (basis points: 10000 = 100%) with zero-paise-loss remainder handling
+        SplitwiseService pctSvc = new SplitwiseService();
+        pctSvc.addExpense("Alice", 100_01L, SplitType.PERCENT, List.of(
+            new SplitInput("Alice", 3333), new SplitInput("Bob", 3333), new SplitInput("Charlie", 3334)
+        ));
+        List<Settlement> pctPlan = pctSvc.simplifyDebts();
+        long pctTotal = pctPlan.stream().mapToLong(Settlement::amountPaise).sum();
+        if (pctTotal != 66_67L) throw new AssertionError("Percent split paise mismatch: " + pctPlan);
+
+        System.out.println("PASS [SplitwiseDemo]: EQUAL, EXACT & PERCENT zero-paise-loss splits + simplified debts -> " + plan);
     }
 }

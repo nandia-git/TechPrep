@@ -64,6 +64,9 @@ class ThreadSafeLruCache<K, V> {
                 return;
             }
             if (map.size() == capacity) {
+                purgeExpiredUnlocked(clock.millis());
+            }
+            if (map.size() == capacity) {
                 Node<K, V> lru = tail.prev;
                 removeNode(lru);
                 map.remove(lru.key);
@@ -79,6 +82,18 @@ class ThreadSafeLruCache<K, V> {
     public int size() {
         lock.lock();
         try { return map.size(); } finally { lock.unlock(); }
+    }
+
+    private void purgeExpiredUnlocked(long nowMs) {
+        Node<K, V> cur = tail.prev;
+        while (cur != head) {
+            Node<K, V> prev = cur.prev;
+            if (nowMs >= cur.expiresAtMs) {
+                removeNode(cur);
+                map.remove(cur.key);
+            }
+            cur = prev;
+        }
     }
 
     private void moveToFront(Node<K, V> n) { removeNode(n); addToFront(n); }
@@ -100,6 +115,23 @@ public class LruCacheDemo {
         cache.put(3, "C", 60_000); // evicts 2
         if (cache.get(2).isPresent() || cache.get(1).isEmpty()) {
             throw new AssertionError("LRU eviction order failed!");
+        }
+
+        // TTL expiry test with deterministic controllable clock: expired entry purged BEFORE live entry evicted
+        var nowRef = new java.util.concurrent.atomic.AtomicLong(1_000L);
+        Clock testClock = new Clock() {
+            @Override public ZoneId getZone() { return ZoneOffset.UTC; }
+            @Override public Clock withZone(ZoneId z) { return this; }
+            @Override public Instant instant() { return Instant.ofEpochMilli(nowRef.get()); }
+            @Override public long millis() { return nowRef.get(); }
+        };
+        ThreadSafeLruCache<String, String> ttlCache = new ThreadSafeLruCache<>(2, testClock);
+        ttlCache.put("live", "L", 60_000);   // LRU, but long TTL
+        ttlCache.put("short", "S", 500);     // MRU, but short TTL
+        nowRef.addAndGet(600);               // "short" is now expired!
+        ttlCache.put("fresh", "F", 60_000);  // Must purge expired "short" instead of evicting live "live"!
+        if (ttlCache.get("short").isPresent() || ttlCache.get("live").isEmpty() || ttlCache.get("fresh").isEmpty()) {
+            throw new AssertionError("TTL purge-before-evict invariant failed!");
         }
 
         // Concurrency stress test: 32 threads hammered get/put simultaneously

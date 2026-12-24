@@ -2,6 +2,8 @@ package lld.featureflag;
 
 import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.concurrent.*;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.zip.CRC32;
 
@@ -53,7 +55,7 @@ class FeatureFlagEngine {
 }
 
 public class FeatureFlagEngineDemo {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws InterruptedException {
         FeatureFlagEngine engine = new FeatureFlagEngine();
         Rule indiaProOrRollout = new AndRule(List.of(
             new CountryRule(Set.of("IN")),
@@ -81,6 +83,34 @@ public class FeatureFlagEngineDemo {
         if (enabledCount < 180 || enabledCount > 320) {
             throw new AssertionError("Rollout % skewed: " + enabledCount + "/1000");
         }
-        System.out.println("PASS [FeatureFlagEngineDemo]: Boolean AST + lock-free hot reload + deterministic rollout (" + enabledCount + "/1000).");
+
+        // Multi-threaded lock-free stress test: 32 readers evaluate while writer hot-reloads 50 snapshots!
+        ExecutorService pool = Executors.newFixedThreadPool(33);
+        AtomicBoolean failed = new AtomicBoolean(false);
+        CountDownLatch done = new CountDownLatch(33);
+        Rule alwaysOff = new PercentageRolloutRule("upi-turbo", 0);
+
+        pool.submit(() -> {
+            try {
+                for (int i = 0; i < 50; i++) {
+                    engine.reloadConfig(Map.of("upi-turbo", (i % 2 == 0) ? indiaProOrRollout : alwaysOff));
+                }
+            } catch (Throwable t) { failed.set(true); } finally { done.countDown(); }
+        });
+        for (int r = 0; r < 32; r++) {
+            final int id = r;
+            pool.submit(() -> {
+                try {
+                    UserContext u = new UserContext("reader-" + id, "IN", "PRO");
+                    for (int i = 0; i < 2000; i++) {
+                        engine.isEnabled("upi-turbo", u); // Must never throw or see torn state
+                    }
+                } catch (Throwable t) { failed.set(true); } finally { done.countDown(); }
+            });
+        }
+        done.await();
+        pool.shutdown();
+        if (failed.get()) throw new AssertionError("Concurrent hot-reload stress test failed!");
+        System.out.println("PASS [FeatureFlagEngineDemo]: Boolean AST + 32-thread lock-free hot-reload stress + deterministic rollout (" + enabledCount + "/1000).");
     }
 }

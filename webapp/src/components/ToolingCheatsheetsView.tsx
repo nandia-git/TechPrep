@@ -1,5 +1,6 @@
 import React from 'react';
 import { CodeBlock } from './CodeBlock';
+import { RichText } from './RichText';
 import { Wrench, Cpu, Database, Layers, Terminal } from 'lucide-react';
 
 export const ToolingCheatsheetsView: React.FC = () => {
@@ -33,7 +34,7 @@ export const ToolingCheatsheetsView: React.FC = () => {
               <tr>
                 <td className="px-4 py-3 font-semibold text-slate-900 dark:text-white">HLD Whiteboard</td>
                 <td className="px-4 py-3 font-mono text-xs">Excalidraw / Eraser.io / Google Draw</td>
-                <td className="px-4 py-3">Practice shortcuts (`R` rect, `A` arrow, `T` text, `Cmd+D` duplicate). Keep boxes to 2 lines (Name + Tech). Put numbered flow arrows (`1. Write`, `2. Outbox`).</td>
+                <td className="px-4 py-3"><RichText text="Practice shortcuts (`R` rect, `A` arrow, `T` text, `Cmd+D` duplicate). Keep boxes to 2 lines (Name + Tech). Put numbered flow arrows (`1. Write`, `2. Outbox`)." /></td>
               </tr>
               <tr>
                 <td className="px-4 py-3 font-semibold text-slate-900 dark:text-white">Diagrams-as-Code</td>
@@ -43,12 +44,12 @@ export const ToolingCheatsheetsView: React.FC = () => {
               <tr>
                 <td className="px-4 py-3 font-semibold text-slate-900 dark:text-white">Java Machine Coding IDE</td>
                 <td className="px-4 py-3 font-mono text-xs">IntelliJ IDEA Community / VS Code</td>
-                <td className="px-4 py-3">Pre-configure Java 17/21 SDK, live templates (`psvm`, `sout`), and auto-import. Keep a 4-package mental template: `model/`, `strategy/`, `repository/`, `service/`.</td>
+                <td className="px-4 py-3"><RichText text="Pre-configure Java 17/21 SDK, live templates (`psvm`, `sout`), and auto-import. Keep a 4-package mental template: `model/`, `strategy/`, `repository/`, `service/`." /></td>
               </tr>
               <tr>
                 <td className="px-4 py-3 font-semibold text-slate-900 dark:text-white">Local HLD Hands-On Lab</td>
                 <td className="px-4 py-3 font-mono text-xs">Docker Compose (Postgres + Redis + Kafka)</td>
-                <td className="px-4 py-3">Test `EXPLAIN ANALYZE`, MVCC isolation anomalies (`SELECT FOR UPDATE`), Redis Lua rate-limiting scripts, and Kafka consumer group rebalancing locally.</td>
+                <td className="px-4 py-3"><RichText text="Test `EXPLAIN ANALYZE`, MVCC isolation anomalies (`SELECT FOR UPDATE`), Redis Lua rate-limiting scripts, and Kafka consumer group rebalancing locally." /></td>
               </tr>
               <tr>
                 <td className="px-4 py-3 font-semibold text-slate-900 dark:text-white">Load & Latency Testing</td>
@@ -113,7 +114,7 @@ export const ToolingCheatsheetsView: React.FC = () => {
               <tr>
                 <td className="px-4 py-2.5 font-semibold text-slate-900 dark:text-white">Financial Ledger, Bookings, Inventory</td>
                 <td className="px-4 py-2.5 font-mono text-xs">PostgreSQL / MySQL (B+Tree, ACID)</td>
-                <td className="px-4 py-2.5">Strong ACID transactions, unique constraints, `SELECT FOR UPDATE`, MVCC, predictable point/range reads.</td>
+                <td className="px-4 py-2.5"><RichText text="Strong ACID transactions, unique constraints, `SELECT FOR UPDATE`, MVCC, predictable point/range reads." /></td>
               </tr>
               <tr>
                 <td className="px-4 py-2.5 font-semibold text-slate-900 dark:text-white">High-Write Time-Series / Chat / Telemetry</td>
@@ -154,7 +155,7 @@ export const ToolingCheatsheetsView: React.FC = () => {
         <CodeBlock
           language="bash"
           title="Compile & Run All TechPrep Java 17 LLD Labs"
-          code={`# From /home/ubuntu/repos/TechPrep:
+          code={`# From <repo-root>:
 rm -rf /tmp/lld-out && mkdir -p /tmp/lld-out
 javac -d /tmp/lld-out $(find LLD -name "*.java")
 

@@ -37,7 +37,7 @@ class ParkingSpot {
     void leave() { this.parkedVehicle = null; }
 }
 
-record ParkingTicket(String ticketId, String plateNumber, String spotId, Instant entryTime) {}
+record ParkingTicket(String ticketId, String plateNumber, VehicleType vehicleType, String spotId, Instant entryTime) {}
 
 interface SpotAllocationStrategy {
     Optional<ParkingSpot> findSpot(List<ParkingSpot> spots, VehicleType type);
@@ -75,7 +75,7 @@ class ParkingLotService {
     private final PricingStrategy pricingStrategy;
     private final Clock clock;
     private final ReentrantLock allocationLock = new ReentrantLock(true);
-    private final Map<String, ParkingTicket> activeTickets = new ConcurrentHashMap<>();
+    private final Map<String, ParkingTicket> activeTickets = new HashMap<>();
     private final Map<String, ParkingSpot> spotById = new HashMap<>();
 
     ParkingLotService(List<ParkingSpot> spots, SpotAllocationStrategy allocationStrategy,
@@ -96,7 +96,7 @@ class ParkingLotService {
             ParkingSpot spot = spotOpt.get();
             spot.park(vehicle);
             String ticketId = "TKT-" + UUID.randomUUID().toString().substring(0, 8);
-            ParkingTicket ticket = new ParkingTicket(ticketId, vehicle.plateNumber(), spot.spotId, clock.instant());
+            ParkingTicket ticket = new ParkingTicket(ticketId, vehicle.plateNumber(), vehicle.type(), spot.spotId, clock.instant());
             activeTickets.put(ticketId, ticket);
             return Optional.of(ticket);
         } finally {
@@ -104,7 +104,7 @@ class ParkingLotService {
         }
     }
 
-    public long exit(String ticketId, VehicleType vehicleType) {
+    public long exit(String ticketId) {
         allocationLock.lock();
         try {
             ParkingTicket ticket = activeTickets.remove(ticketId);
@@ -112,7 +112,7 @@ class ParkingLotService {
             ParkingSpot spot = spotById.get(ticket.spotId());
             spot.leave();
             Duration parked = Duration.between(ticket.entryTime(), clock.instant());
-            return pricingStrategy.calculateFeePaise(vehicleType, parked);
+            return pricingStrategy.calculateFeePaise(ticket.vehicleType(), parked);
         } finally {
             allocationLock.unlock();
         }
@@ -161,7 +161,7 @@ public class ParkingLotDemo {
         if (winners.get() != 1) {
             throw new AssertionError("INVARIANT VIOLATED: Expected 1 winner, got " + winners.get());
         }
-        long feePaise = lot.exit(issued.get(0).ticketId(), VehicleType.CAR);
+        long feePaise = lot.exit(issued.get(0).ticketId());
         if (feePaise != 50_00L) throw new AssertionError("Unexpected fee: " + feePaise);
         System.out.println("PASS [ParkingLotDemo]: 40 concurrent cars raced for 1 spot -> exactly 1 won; exit fee = " + feePaise + " paise.");
     }

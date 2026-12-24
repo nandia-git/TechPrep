@@ -24,13 +24,15 @@ class TokenBucketRateLimiter implements RateLimiter {
 
     @Override
     public boolean allowRequest(String clientId) {
-        long now = System.nanoTime();
         AtomicReference<BucketState> ref = buckets.computeIfAbsent(
-            clientId, k -> new AtomicReference<>(new BucketState(capacity, now))
+            clientId, k -> new AtomicReference<>(new BucketState(capacity, System.nanoTime()))
         );
         while (true) {
             BucketState cur = ref.get();
-            double elapsed = Math.max(0, now - cur.lastRefillNanos());
+            // Read System.nanoTime() INSIDE the CAS loop and clamp monotonic >= cur.lastRefillNanos()
+            // so a preempted thread retrying CAS can NEVER rewind lastRefillNanos backwards!
+            long now = Math.max(cur.lastRefillNanos(), System.nanoTime());
+            double elapsed = now - cur.lastRefillNanos();
             double refilled = Math.min(capacity, cur.tokens() + elapsed * refillPerNano);
             if (refilled < 1.0) {
                 return false;
@@ -39,7 +41,7 @@ class TokenBucketRateLimiter implements RateLimiter {
             if (ref.compareAndSet(cur, next)) {
                 return true;
             }
-            // CAS contention -> retry immediately
+            // CAS contention -> retry immediately with fresh monotonic timestamp
         }
     }
 }

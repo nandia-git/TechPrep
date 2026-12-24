@@ -32,12 +32,14 @@ export const CalculatorsView: React.FC = () => {
   const dailyStorageBytes = dauMillions * 1e6 * writesPerUserDay * payloadKB * 1000;
   const totalStorageBytes = dailyStorageBytes * 365 * retentionYears;
   const replicatedStorageBytes = totalStorageBytes * 3;
-  const cacheRamBytes = dailyStorageBytes * readWriteRatio * 0.2 * 0.05; // hot working set approx
+  // 80/20 rule: cache top 20% of daily hot working set (capped at 20% of total retention data)
+  const cacheRamBytes = Math.min(totalStorageBytes * 0.2, dailyStorageBytes * 0.2 * Math.min(7, Math.max(1, Math.log2(readWriteRatio + 1))));
   const dbShardsNeeded = Math.max(1, Math.ceil(peakWriteQps / 5000));
 
-  // LLM KV-Cache State
+  // LLM KV-Cache State (Weights and KV-Cache have INDEPENDENT precisions in production vLLM/TRT-LLM!)
   const [modelPreset, setModelPreset] = useState<'7b' | '70b' | '405b'>('70b');
-  const [precisionBytes, setPrecisionBytes] = useState(2); // FP16=2, FP8=1, INT4=0.5
+  const [weightPrecisionBytes, setWeightPrecisionBytes] = useState(2); // FP16=2, FP8=1, INT4 AWQ=0.5
+  const [kvPrecisionBytes, setKvPrecisionBytes] = useState(2); // Production KV-Cache is FP16 (2B) or FP8 (1B), NOT INT4!
   const [seqLen, setSeqLen] = useState(4096);
   const [batchSize, setBatchSize] = useState(32);
 
@@ -47,13 +49,15 @@ export const CalculatorsView: React.FC = () => {
     '405b': { paramsB: 405, layers: 126, kvHeads: 8, headDim: 128, label: 'Llama-3 405B (GQA)' },
   };
   const m = presets[modelPreset];
-  const weightsGB = m.paramsB * precisionBytes;
-  // KV cache per token = 2 (K+V) * layers * kvHeads * headDim * precisionBytes
-  const kvBytesPerToken = 2 * m.layers * m.kvHeads * m.headDim * precisionBytes;
+  const weightsGB = m.paramsB * weightPrecisionBytes;
+  // KV cache per token = 2 (K+V) * layers * kvHeads * headDim * kvPrecisionBytes
+  const kvBytesPerToken = 2 * m.layers * m.kvHeads * m.headDim * kvPrecisionBytes;
   const kvPerReqMB = (kvBytesPerToken * seqLen) / 1e6;
   const totalKvGB = (kvBytesPerToken * seqLen * batchSize) / 1e9;
   const totalVramGB = weightsGB + totalKvGB;
-  const h100Count = Math.max(1, Math.ceil((totalVramGB * 1.15) / 80)); // 15% activation/overhead headroom
+  const rawGpus = Math.max(1, Math.ceil((totalVramGB * 1.15) / 80)); // 15% activation/overhead headroom
+  // Tensor Parallelism requires power-of-2 GPUs up to 8 (matching 8 KV heads) or multi-node multiples of 8
+  const h100Count = rawGpus <= 1 ? 1 : rawGpus <= 2 ? 2 : rawGpus <= 4 ? 4 : rawGpus <= 8 ? 8 : Math.ceil(rawGpus / 8) * 8;
   const monthlyGpuCostUsd = h100Count * 3.0 * 730; // ~$3/hr H100 estimate
 
   // S3 Erasure Coding State
@@ -214,7 +218,7 @@ export const CalculatorsView: React.FC = () => {
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-semibold text-slate-600 dark:text-slate-300">Weight & KV Precision</label>
+              <label className="text-xs font-semibold text-slate-600 dark:text-slate-300">Model Weight Quantization</label>
               <div className="grid grid-cols-3 gap-2">
                 {[
                   { label: 'FP16 / BF16 (2B)', val: 2 },
@@ -223,9 +227,33 @@ export const CalculatorsView: React.FC = () => {
                 ].map((p) => (
                   <button
                     key={p.label}
-                    onClick={() => setPrecisionBytes(p.val)}
+                    onClick={() => setWeightPrecisionBytes(p.val)}
                     className={`py-2 px-2 rounded-lg text-xs font-semibold border transition ${
-                      precisionBytes === p.val
+                      weightPrecisionBytes === p.val
+                        ? 'bg-indigo-600 text-white border-indigo-600'
+                        : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
+                    }`}
+                  >
+                    {p.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <label className="text-xs font-semibold text-slate-600 dark:text-slate-300">
+                KV-Cache Precision (AWQ INT4 weights still keep KV in FP16/FP8)
+              </label>
+              <div className="grid grid-cols-2 gap-2">
+                {[
+                  { label: 'FP16 / BF16 KV (2B)', val: 2 },
+                  { label: 'FP8 KV-Cache (1B)', val: 1 },
+                ].map((p) => (
+                  <button
+                    key={p.label}
+                    onClick={() => setKvPrecisionBytes(p.val)}
+                    className={`py-2 px-2 rounded-lg text-xs font-semibold border transition ${
+                      kvPrecisionBytes === p.val
                         ? 'bg-indigo-600 text-white border-indigo-600'
                         : 'border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300'
                     }`}
@@ -278,7 +306,7 @@ export const CalculatorsView: React.FC = () => {
                 { label: 'KV-Cache / Request', val: `${kvPerReqMB.toFixed(1)} MB` },
                 { label: 'Total Batch KV-Cache', val: `${totalKvGB.toFixed(1)} GB`, highlight: true },
                 { label: 'Total VRAM Required', val: `${totalVramGB.toFixed(1)} GB`, highlight: true },
-                { label: 'Min H100 (80GB) GPUs', val: `${h100Count} GPUs`, highlight: true },
+                { label: 'Min H100 (80GB) TP-Aligned', val: `${h100Count} GPUs (TP=${Math.min(8, h100Count)})`, highlight: true },
                 { label: 'Est. Monthly GPU Cost', val: `$${Math.round(monthlyGpuCostUsd).toLocaleString()}/mo` },
                 { label: 'PagedAttention Win', val: 'Saves ~60-80% KV waste' },
               ].map((stat) => (

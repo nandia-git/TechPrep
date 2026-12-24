@@ -29,15 +29,19 @@ class ShowSeat {
         return status;
     }
 
+    SeatHold applyHoldUnlocked(String showId, String userId, Instant now, Duration ttl) {
+        SeatHold hold = new SeatHold("HLD-" + UUID.randomUUID().toString().substring(0, 8),
+            showId, seatId, userId, now.plus(ttl));
+        this.status = SeatStatus.HELD;
+        this.activeHold = hold;
+        return hold;
+    }
+
     Optional<SeatHold> tryHold(String showId, String userId, Instant now, Duration ttl) {
         lock.lock();
         try {
             if (effectiveStatus(now) != SeatStatus.AVAILABLE) return Optional.empty();
-            SeatHold hold = new SeatHold("HLD-" + UUID.randomUUID().toString().substring(0, 8),
-                showId, seatId, userId, now.plus(ttl));
-            this.status = SeatStatus.HELD;
-            this.activeHold = hold;
-            return Optional.of(hold);
+            return Optional.of(applyHoldUnlocked(showId, userId, now, ttl));
         } finally {
             lock.unlock();
         }
@@ -73,14 +77,50 @@ class BookingService {
         shows.put(showId, seatMap);
     }
 
+    private ShowSeat requireSeat(String showId, String seatId) {
+        Map<String, ShowSeat> seatMap = shows.get(showId);
+        if (seatMap == null) throw new IllegalArgumentException("Unknown showId: " + showId);
+        ShowSeat seat = seatMap.get(seatId);
+        if (seat == null) throw new IllegalArgumentException("Unknown seatId: " + seatId + " in show " + showId);
+        return seat;
+    }
+
     Optional<SeatHold> holdSeat(String showId, String seatId, String userId, Duration ttl) {
-        ShowSeat seat = shows.get(showId).get(seatId);
-        return seat.tryHold(showId, userId, clock.instant(), ttl);
+        return requireSeat(showId, seatId).tryHold(showId, userId, clock.instant(), ttl);
+    }
+
+    // Deadlock-free atomic multi-seat hold: ALWAYS sort seatIds lexicographically before locking!
+    List<SeatHold> holdSeats(String showId, List<String> seatIds, String userId, Duration ttl) {
+        if (seatIds == null || seatIds.isEmpty()) throw new IllegalArgumentException("seatIds cannot be empty");
+        List<String> sortedIds = seatIds.stream().distinct().sorted().toList();
+        List<ShowSeat> targets = sortedIds.stream().map(id -> requireSeat(showId, id)).toList();
+
+        List<ShowSeat> acquired = new ArrayList<>(targets.size());
+        try {
+            for (ShowSeat seat : targets) {
+                seat.lock.lock();
+                acquired.add(seat);
+            }
+            Instant now = clock.instant();
+            for (ShowSeat seat : targets) {
+                if (seat.effectiveStatus(now) != SeatStatus.AVAILABLE) {
+                    return List.of(); // All-or-nothing atomicity
+                }
+            }
+            List<SeatHold> holds = new ArrayList<>(targets.size());
+            for (ShowSeat seat : targets) {
+                holds.add(seat.applyHoldUnlocked(showId, userId, now, ttl));
+            }
+            return holds;
+        } finally {
+            for (int i = acquired.size() - 1; i >= 0; i--) {
+                acquired.get(i).lock.unlock();
+            }
+        }
     }
 
     Optional<Booking> confirmBooking(String showId, String seatId, String holdId, String userId) {
-        ShowSeat seat = shows.get(showId).get(seatId);
-        return seat.confirmHold(holdId, userId, clock.instant());
+        return requireSeat(showId, seatId).confirmHold(holdId, userId, clock.instant());
     }
 }
 
@@ -97,7 +137,7 @@ public class BookMyShowDemo {
     public static void main(String[] args) throws InterruptedException {
         MutableClock clock = new MutableClock(Instant.parse("2026-01-01T12:00:00Z"));
         BookingService service = new BookingService(clock);
-        service.createShow("COLDPLAY-MUM", List.of("A1"));
+        service.createShow("COLDPLAY-MUM", List.of("A1", "A2", "A3", "A4"));
 
         // 1. 50-thread race for the same seat A1
         int threads = 50;
@@ -148,6 +188,38 @@ public class BookMyShowDemo {
         if (service.holdSeat("COLDPLAY-MUM", "A1", "U-HACKER", Duration.ofMinutes(10)).isPresent()) {
             throw new AssertionError("Booked seat was re-held!");
         }
-        System.out.println("PASS [BookMyShowDemo]: 50-thread race -> 1 hold; lazy TTL expiry verified; booking " + confirmed.bookingId() + " immutable.");
+        // 4. Deadlock-free multi-seat concurrent race: threads request [A4, A2, A3] vs [A2, A4, A3]
+        ExecutorService multiPool = Executors.newFixedThreadPool(20);
+        CountDownLatch mStart = new CountDownLatch(1);
+        CountDownLatch mDone = new CountDownLatch(20);
+        AtomicInteger multiWins = new AtomicInteger(0);
+        for (int i = 0; i < 20; i++) {
+            final int idx = i;
+            List<String> req = (idx % 2 == 0) ? List.of("A4", "A2", "A3") : List.of("A2", "A4", "A3");
+            multiPool.submit(() -> {
+                try {
+                    mStart.await();
+                    if (!service.holdSeats("COLDPLAY-MUM", req, "GRP-" + idx, Duration.ofMinutes(5)).isEmpty()) {
+                        multiWins.incrementAndGet();
+                    }
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                } finally {
+                    mDone.countDown();
+                }
+            });
+        }
+        mStart.countDown();
+        mDone.await();
+        multiPool.shutdown();
+        if (multiWins.get() != 1) throw new AssertionError("Multi-seat atomic race failed: wins=" + multiWins.get());
+
+        // 5. Invalid show/seat throws IllegalArgumentException (never NPE)
+        try {
+            service.holdSeat("UNKNOWN", "A1", "U1", Duration.ofMinutes(5));
+            throw new AssertionError("Expected IllegalArgumentException for unknown show");
+        } catch (IllegalArgumentException expected) { /* ok */ }
+
+        System.out.println("PASS [BookMyShowDemo]: 50-thread single-seat race + 20-thread sorted multi-seat race + lazy TTL expiry verified; booking " + confirmed.bookingId() + " immutable.");
     }
 }
