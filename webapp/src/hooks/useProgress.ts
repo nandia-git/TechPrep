@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import type { UserProgress } from '../types/curriculum';
 
 const STORAGE_KEY = 'sde3_academy_progress_v1';
@@ -12,7 +12,7 @@ const defaultProgress: UserProgress = {
   rubricScores: {},
 };
 
-function readStoredProgress(): UserProgress {
+function readStoredProgress(fallback: UserProgress = defaultProgress): UserProgress {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
@@ -21,7 +21,7 @@ function readStoredProgress(): UserProgress {
   } catch {
     // ignore storage errors
   }
-  return defaultProgress;
+  return fallback;
 }
 
 function writeStoredProgress(next: UserProgress) {
@@ -33,7 +33,9 @@ function writeStoredProgress(next: UserProgress) {
 }
 
 export function useProgress() {
-  const [progress, setProgress] = useState<UserProgress>(readStoredProgress);
+  const [progress, setProgress] = useState<UserProgress>(() => readStoredProgress());
+  const progressRef = useRef<UserProgress>(progress);
+  progressRef.current = progress;
 
   const [darkMode, setDarkMode] = useState<boolean>(() => {
     try {
@@ -71,13 +73,11 @@ export function useProgress() {
   }, [darkMode]);
 
   const mutateProgress = useCallback((updater: (latest: UserProgress) => UserProgress) => {
-    setProgress((prev) => {
-      const latest = readStoredProgress();
-      const base = latest === defaultProgress ? prev : latest;
-      const next = updater(base);
-      writeStoredProgress(next);
-      return next;
-    });
+    const base = readStoredProgress(progressRef.current);
+    const next = updater(base);
+    progressRef.current = next;
+    writeStoredProgress(next);
+    setProgress(next);
   }, []);
 
   const toggleComplete = useCallback(
@@ -147,6 +147,7 @@ export function useProgress() {
   );
 
   const resetProgress = useCallback(() => {
+    progressRef.current = defaultProgress;
     writeStoredProgress(defaultProgress);
     setProgress(defaultProgress);
   }, []);
