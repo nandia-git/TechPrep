@@ -105,6 +105,20 @@
       <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern05_DP_on_Stocks/Problem05_BestTimeToBuyAndSellStockWithCooldown" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/DSA/DynamicProgramming/Pattern05_DP_on_Stocks/Problem06_BestTimeToBuyAndSellStockWithTransactionFee" isTestSource="false" />
       <sourceFolder url="file://$MODULE_DIR$/DSA/BinarySearch/Pattern09_HardVariants/Problem01_PartitionArrayIntoTwoArraysToMinimizeSumDifference" isTestSource="false" />
+
+      <!-- SDE-3 Java 17 LLD & Machine Coding Labs -->
+      <sourceFolder url="file://$MODULE_DIR$/LLD/Problem01_ParkingLot" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/LLD/Problem02_BookMyShow" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/LLD/Problem03_Splitwise" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/LLD/Problem04_LruCache" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/LLD/Problem05_RateLimiter" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/LLD/Problem06_TransactionalKVStore" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/LLD/Problem07_RideDispatch" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/LLD/Problem08_FeatureFlagEngine" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/LLD/Problem09_TaskScheduler" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/LLD/Problem10_OrderMatchingEngine" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/LLD/Problem11_PaymentStateMachine" isTestSource="false" />
+      <sourceFolder url="file://$MODULE_DIR$/LLD/Problem12_MiniKafkaAndCircuitBreaker" isTestSource="false" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
