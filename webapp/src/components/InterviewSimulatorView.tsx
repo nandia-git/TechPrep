@@ -126,8 +126,14 @@ export const InterviewSimulatorView: React.FC<InterviewSimulatorViewProps> = ({
       : 'Needs Rework';
 
   const handleSaveScorecard = () => {
-    const label = `${rubricType}: ${promptTitle.trim() || 'Practice Drill'}`;
-    onSaveRubric(label, scores);
+    const baseLabel = `${rubricType}: ${promptTitle.trim() || 'Practice Drill'}`;
+    let key = baseLabel;
+    let attempt = 2;
+    while (Object.prototype.hasOwnProperty.call(savedRubrics, key)) {
+      key = `${baseLabel} (#${attempt})`;
+      attempt += 1;
+    }
+    onSaveRubric(key, { ...scores });
     setSavedToast(true);
     setTimeout(() => setSavedToast(false), 2000);
   };
