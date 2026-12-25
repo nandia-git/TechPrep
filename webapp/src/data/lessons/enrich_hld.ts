@@ -653,7 +653,7 @@ COMMIT;`,
     extraLabFiles: [
       {
         filename: 'geo_dispatch_lua.lua',
-        language: 'text',
+        language: 'lua',
         description: 'Production Lua script for atomic Redis execution',
         code: `-- Atomic Redis Lua Script: Accept Ride Offer (prevents 2 drivers winning 1 ride OR 1 driver winning 2 rides!)
 -- KEYS[1] = ride:{rideId}:state   KEYS[2] = driver:{driverId}:state
@@ -1156,7 +1156,7 @@ ORDER BY (campaign_id, window_start); -- Fast range scan for Advertiser Dashboar
     extraLabFiles: [
       {
         filename: 'zanzibar_tuples.proto',
-        language: 'text',
+        language: 'protobuf',
         description: 'Production Protobuf contract schema',
         code: `syntax = "proto3";
 package authz.zanzibar;

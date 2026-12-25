@@ -251,7 +251,7 @@ CREATE TABLE chunks (
     extraLabFiles: [
       {
         filename: 'cdn_edge_headers.conf',
-        language: 'text',
+        language: 'nginx',
         description: 'Production Edge CDN Cache-Control & Request-Collapsing config',
         code: `# Immutable HLS Video Segments: cache forever at Edge & Origin Shield!
 location ~* \.(m4s|ts)$ {
@@ -351,7 +351,7 @@ location ~* \.m3u8$ {
     extraLabFiles: [
       {
         filename: 'vllm_prod_serving.yaml',
-        language: 'text',
+        language: 'yaml',
         description: 'Production vLLM serving manifest for 4x H100',
         code: `# Production vLLM Serving Spec for Llama-3 70B on 4x H100 (80GB)
 # Weights (FP8 = 70GB) + KV-Cache headroom (~210GB across 4 GPUs)
@@ -665,7 +665,7 @@ ASOF JOIN user_feature_snapshots f
     extraLabFiles: [
       {
         filename: 'agent_policy_gate.ts',
-        language: 'text',
+        language: 'typescript',
         description: 'Deterministic Policy & HITL Gate outside the LLM',
         code: `// Deterministic Policy Gate (lives OUTSIDE the LLM — cannot be prompt-injected!)
 export interface ToolPolicyDecision {

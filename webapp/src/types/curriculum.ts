@@ -49,7 +49,7 @@ export interface DepthLadderRow {
 
 export interface CodeFile {
   filename: string;
-  language: 'java' | 'sql' | 'bash' | 'json' | 'text';
+  language: 'java' | 'sql' | 'bash' | 'json' | 'yaml' | 'typescript' | 'lua' | 'nginx' | 'protobuf' | 'text';
   description: string;
   code: string;
 }
